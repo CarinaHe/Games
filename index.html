@@ -66,13 +66,15 @@ b{font:700 31px/1 Caveat,cursive;text-wrap:balance}
   </button>
 </main>
 <script>
-for (const k of document.querySelectorAll(".karte")) {
-  k.addEventListener("click", () => {
-    const a = (ADRESSEN[k.dataset.spiel] || "").trim();
-    if (a) window.open(a, "_blank", "noopener");
+document.querySelectorAll(".karte").forEach(function (k) {
+  k.style.cursor = "pointer";
+  k.addEventListener("click", function (e) {
+    e.preventDefault();
+    var a = (ADRESSEN[k.dataset.spiel] || "").trim();
+    if (a) window.open(a, "_blank");
     else alert("Für dieses Spiel ist noch keine Adresse eingetragen.");
   });
-}
+});
 </script>
 </body>
 </html>
