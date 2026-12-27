@@ -69,7 +69,7 @@ b{font:700 31px/1 Caveat,cursive;text-wrap:balance}
 for (const k of document.querySelectorAll(".karte")) {
   k.addEventListener("click", () => {
     const a = (ADRESSEN[k.dataset.spiel] || "").trim();
-    if (a) location.href = a;
+    if (a) window.open(a, "_blank", "noopener");
     else alert("Für dieses Spiel ist noch keine Adresse eingetragen.");
   });
 }
