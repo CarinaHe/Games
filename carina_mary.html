@@ -38,9 +38,31 @@ button{font:inherit;cursor:pointer;min-height:44px}
 .zettel{background:#fffdf5;color:#22183a;border:2px solid #22183a;border-radius:18px;box-shadow:6px 6px 0 #22183a;padding:clamp(14px,3vw,26px);max-width:480px;transform:rotate(-.6deg)}
 .zettel h2{font-family:Caveat,cursive;font-size:clamp(28px,5vw,40px);margin:0 0 6px}
 .zettel p{margin:0 0 12px}.zettel .knopf{margin:4px}
-.jetztknopf{display:block;margin:12px auto 0;font-size:21px;padding:14px 48px;touch-action:manipulation}
+.jetztknopf{display:block;margin:12px auto 0;font-size:21px;padding:14px 48px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .hilfe{max-width:900px;margin:8px auto 0;color:var(--leise);font-size:14px}
 .puh{animation:puh 1.4s ease-out forwards;transform-box:fill-box}@keyframes puh{from{opacity:0;transform:translateY(8px)}20%{opacity:1}to{opacity:0;transform:translateY(-36px)}}
+#t1Schweif,#t2Schweif{transform-origin:-72px -112px;animation:schweif 3.4s ease-in-out infinite}#t2Schweif{animation-duration:4.6s}@keyframes schweif{50%{transform:rotate(9deg)}}
+.hochrunter{display:flex;gap:16px;justify-content:center;margin-top:12px}
+.pick{animation:pick 2.8s ease-in-out infinite}g:nth-of-type(2n) .pick{animation-delay:-1.3s}@keyframes pick{0%,60%,100%{transform:none}70%,84%{transform:translateX(4px) scale(.86)}77%{transform:translateX(1px)}}
+@media(min-width:900px){[data-v=herde] .szene{max-width:min(1200px,calc((100vh - 175px)*1.875))}}
+/* Handy hoch: Karten liegen über dem ganzen Bildschirm, sonst wären sie abgeschnitten */
+@media (orientation:portrait) and (max-width:760px){
+  .deckblatt{position:fixed;z-index:5}.zettel{max-height:calc(100dvh - 180px);overflow:auto}
+  .kopf{position:relative;z-index:6}.kopf h1{font-size:28px;line-height:1.1;text-align:left}.anzeige>div{white-space:nowrap;flex:none;font-size:14px;padding:4px 10px}
+  .zurueck{flex:none;white-space:nowrap;background:#fffdf5;color:#22183a;border-color:#22183a;font-size:15px;padding:6px 14px}
+  .hochrunter .jetztknopf{padding:18px 26px;flex:1;white-space:nowrap}
+}
+/* Handy quer: Szene füllt den Bildschirm, Knöpfe liegen darüber */
+@media (orientation:landscape) and (max-height:500px){
+  .kopf{position:absolute;z-index:3;top:8px;left:max(12px,calc(50vw - 115dvh + 20px));padding:0}.kopf h1{display:none}
+  .zurueck{background:#fffdf5;color:#22183a;border-color:#22183a;min-height:36px;padding:3px 14px;font-size:14px}
+  .band{padding:4px 8px;position:relative}
+  .szene,[data-v=herde] .szene{max-width:calc((100vh - 8px)*2.3);max-width:calc((100dvh - 8px)*2.3)}[data-v=herde] .szene{max-width:calc((100dvh - 8px)*1.875)}
+  .anzeige{position:absolute;z-index:2;top:12px;right:max(18px,calc(50vw - 115dvh + 18px));margin:0}.anzeige div{font-size:14px;padding:2px 10px}
+  .hilfe{display:none}.deckblatt{z-index:4;padding:4px}.zettel{max-width:620px;max-height:100%;overflow:auto;padding:12px 20px;transform:none}.zettel p{margin-bottom:6px}
+  .jetztknopf{position:absolute;z-index:2;bottom:10px;left:50%;transform:translateX(-50%);margin:0;padding:10px 44px;opacity:.93}
+  .hochrunter{position:absolute;z-index:2;right:max(18px,calc(50vw - 115dvh + 18px));bottom:12px;margin:0;flex-direction:column}.hochrunter .jetztknopf{position:static;transform:none;padding:16px 26px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -56,8 +78,13 @@ button{font:inherit;cursor:pointer;min-height:44px}
     <h1>Carina und Marrys Abenteuer</h1>
     <svg id="buehne" viewBox="0 0 1000 300" role="img" aria-label="Carina mit ihrem Schimmel Nash und Mary mit ihrem schwarzen Pferd Puk auf einer Wiese">
       <defs><linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f5"/><stop offset="1" stop-color="#e7f6df"/></linearGradient></defs>
-      <rect width="1000" height="300" fill="url(#himmel)"/><circle cx="880" cy="56" r="34" fill="#ffd54a"/>
-      <path d="M0 230q250-26 500 0t500 0V300H0Z" fill="#8fd06a"/><path d="M0 255q250-18 500 0t500 0V300H0Z" fill="#7cc05a"/>
+      <rect width="1000" height="300" fill="url(#himmel)"/><circle cx="478" cy="52" r="46" fill="#fff3c4" opacity=".7"/><circle cx="478" cy="52" r="30" fill="#ffd54a"/>
+      <g fill="#fff" opacity=".9"><path d="M60 62q4-18 24-16q10-20 32-10q20-6 24 12q16 2 14 14H62z"/><path d="M880 48q4-14 20-12q10-16 28-6q18-4 20 12q12 2 10 10H880z"/></g>
+      <path d="M0 196q140-46 300-16t330-14t370 6V300H0Z" fill="#b4dba0"/><path d="M0 222q250-26 500 0t500 0V300H0Z" fill="#92cc78"/>
+      <g fill="#b98a58" stroke="#22183a" stroke-width="2"><rect x="-5" y="204" width="1010" height="7"/><rect x="-5" y="222" width="1010" height="7"/><rect x="20" y="196" width="9" height="46" rx="2"/><rect x="115" y="196" width="9" height="46" rx="2"/><rect x="210" y="196" width="9" height="46" rx="2"/><rect x="305" y="196" width="9" height="46" rx="2"/><rect x="400" y="196" width="9" height="46" rx="2"/><rect x="495" y="196" width="9" height="46" rx="2"/><rect x="590" y="196" width="9" height="46" rx="2"/><rect x="685" y="196" width="9" height="46" rx="2"/><rect x="780" y="196" width="9" height="46" rx="2"/><rect x="875" y="196" width="9" height="46" rx="2"/><rect x="970" y="196" width="9" height="46" rx="2"/></g>
+      <path d="M0 244q250-14 500 0t500 0V300H0Z" fill="#7cc05a"/>
+      <g fill="none" stroke="#5a9e42" stroke-width="2.4" stroke-linecap="round"><path d="M40 288q-2-8-6-11M40 288q2-8 5-12M250 291q-2-8-6-11M250 291q2-8 5-12M500 288q-2-8-6-11M500 288q2-8 5-12M700 292q-2-8-6-11M700 292q2-8 5-12M960 287q-2-8-6-11M960 287q2-8 5-12"/></g>
+      <g stroke="#22183a" stroke-width="1.2"><circle cx="70" cy="280" r="4" fill="#fff"/><circle cx="470" cy="283" r="4" fill="#e8385f"/><circle cx="486" cy="276" r="3.5" fill="#fff"/><circle cx="680" cy="286" r="4" fill="#ffd54a"/><circle cx="930" cy="278" r="4" fill="#e8385f"/></g>
       <g id="buehneFig"></g>
     </svg>
     <div class="auswahl">
@@ -74,12 +101,10 @@ button{font:inherit;cursor:pointer;min-height:44px}
   <div class="szene">
     <svg id="pSvg" viewBox="0 0 1200 520" role="img" aria-label="Von oben: Mary führt das breite schwarze Pferd Puk über einen Weg. Auf dem Weg liegt Fressbares; zieh Puk rechtzeitig nach oben oder unten weg.">
       <rect width="1200" height="520" fill="#7cc05a"/>
-      <rect y="105" width="1200" height="310" fill="#cdb086"/>
-      <path d="M0 105h1200M0 415h1200" stroke="#9c7b4f" stroke-width="4"/>
       <g id="pBoden" transform="translate(0,0)"></g>
       <g id="pFeld"></g>
-      <path id="pSeil" d="" fill="none" stroke="#6a4a2b" stroke-width="3"/>
       <g id="pPuk"></g>
+      <path id="pSeil" d="" fill="none" stroke="#22183a" stroke-width="5.5" stroke-linecap="round"/><path id="pSeil2" d="" fill="none" stroke="#e8b04a" stroke-width="2.6" stroke-linecap="round"/>
       <g id="pMary"></g>
       <g id="pBlasen"></g>
     </svg>
@@ -87,7 +112,7 @@ button{font:inherit;cursor:pointer;min-height:44px}
     <div class="deckblatt" id="pSieg" hidden><div class="zettel"><h2>Gewonnen!</h2><p id="pSiegText"></p><button class="knopf" id="pNochmal">Nochmal</button> <button class="knopf zart" id="pZurueck">Zu den Spielen</button></div></div>
     <div class="deckblatt" id="pAus" hidden><div class="zettel"><h2>Oje …</h2><p id="pAusText"></p><button class="knopf" id="pNochmal2">Nochmal</button> <button class="knopf zart" id="pZurueck2">Zu den Spielen</button></div></div>
   </div>
-  <div style="display:flex;gap:16px;justify-content:center;margin-top:12px">
+  <div class="hochrunter">
     <button class="knopf jetztknopf" id="pHoch" style="margin:0">▲ Hoch</button>
     <button class="knopf jetztknopf" id="pRunter" style="margin:0">▼ Runter</button>
   </div>
@@ -123,13 +148,17 @@ button{font:inherit;cursor:pointer;min-height:44px}
 <section data-v="herde" class="band">
   <div class="anzeige"><div>Angebunden: <b id="hZahl">0 / 5</b></div></div>
   <div class="szene">
-    <svg id="hSvg" viewBox="0 0 1200 600" role="img" aria-label="Innenhof eines Bauernhofs von oben: zwei Anbindebalken mit Anbindestellen. Die Pferde werden im rechten Winkel zur Wand angebunden. Bring Puk, Nash, Scotty, Runa und Sophie hin, ohne dass sich feindliche Nachbarn treffen.">
-      <rect width="1200" height="600" fill="#cdb086"/>
-      <rect x="20" y="20" width="1160" height="560" rx="14" fill="none" stroke="#8a6a44" stroke-width="10"/>
-      <rect x="40" y="40" width="1120" height="64" fill="#b89a70"/><path d="M40 104h1120" stroke="#8a6a44" stroke-width="4"/>
-      <rect x="110" y="114" width="540" height="12" rx="6" fill="#8a6a44"/>
-      <rect x="750" y="114" width="360" height="12" rx="6" fill="#8a6a44"/>
-      <rect x="520" y="572" width="160" height="16" fill="#8a6a44" stroke="#22183a" stroke-width="3"/>
+    <svg id="hSvg" viewBox="0 0 1200 640" role="img" aria-label="Innenhof eines Bauernhofs von oben: zwei Anbindebalken mit Anbindestellen. Die Pferde werden im rechten Winkel zur Wand angebunden. Bring Puk, Nash, Scotty, Runa und Sophie hin, ohne dass sich feindliche Nachbarn treffen.">
+      <defs><pattern id="hZiegel" width="26" height="22" patternUnits="userSpaceOnUse"><rect width="26" height="22" fill="#b9553c"/><path d="M0 0V11Q6.5 18 13 11Q19.5 18 26 11V0" fill="#cb6a4e" stroke="#8a3a28" stroke-width="1.6"/><path d="M-13 11V22Q-6.5 29 0 22Q6.5 29 13 22Q19.5 29 26 22V11" fill="none" stroke="#8a3a28" stroke-width="1.6"/></pattern><pattern id="hPflaster" width="84" height="56" patternUnits="userSpaceOnUse"><rect width="84" height="56" fill="#c3ab88"/><g fill="#d3bd9b" stroke="#b1976f" stroke-width="1.6"><rect x="2" y="2" width="24" height="24" rx="7"/><rect x="30" y="2" width="28" height="24" rx="8"/><rect x="62" y="2" width="20" height="24" rx="7"/><rect x="-10" y="30" width="24" height="24" rx="7"/><rect x="18" y="30" width="22" height="24" rx="7"/><rect x="44" y="30" width="26" height="24" rx="8"/><rect x="74" y="30" width="24" height="24" rx="7"/></g><g fill="#c9b18d"><rect x="32" y="4" width="24" height="20" rx="6"/><rect x="20" y="32" width="18" height="20" rx="6"/></g></pattern></defs>
+      <rect width="1200" height="640" fill="url(#hPflaster)"/>
+      <path d="M0 92H1200V112H0Z" fill="#22183a" opacity=".22"/><rect x="-4" y="-4" width="1208" height="98" fill="url(#hZiegel)" stroke="#22183a" stroke-width="3"/><path d="M0 8H1200" stroke="#8a3a28" stroke-width="12"/><path d="M0 5H1200" stroke="#dc8468" stroke-width="4"/><path d="M0 91H1200" stroke="#6b7488" stroke-width="7"/>
+      <path d="M13 100V627H478" fill="none" stroke="#22183a" stroke-width="26"/><path d="M13 100V627H478" fill="none" stroke="#a9a3b0" stroke-width="21"/><path d="M13 100V627H478" fill="none" stroke="#8b8496" stroke-width="21" stroke-dasharray="2.5 31"/><path d="M13 100V627H478" fill="none" stroke="#c6c1cc" stroke-width="4"/><path d="M1187 100V627H722" fill="none" stroke="#22183a" stroke-width="26"/><path d="M1187 100V627H722" fill="none" stroke="#a9a3b0" stroke-width="21"/><path d="M1187 100V627H722" fill="none" stroke="#8b8496" stroke-width="21" stroke-dasharray="2.5 31"/><path d="M1187 100V627H722" fill="none" stroke="#c6c1cc" stroke-width="4"/>
+      <g stroke="#22183a" stroke-width="2.6"><path d="M490 622L528 566L536 571L500 627Z" fill="#a8703f"/><path d="M710 622L672 566L664 571L700 627Z" fill="#a8703f"/><circle cx="488" cy="626" r="14" fill="#8b8496"/><circle cx="712" cy="626" r="14" fill="#8b8496"/></g>
+      <rect x="112" y="118" width="536" height="14" rx="7" fill="#22183a" opacity=".2" transform="translate(4,7)"/><rect x="112" y="112" width="536" height="15" rx="7.5" fill="#a8703f" stroke="#22183a" stroke-width="2.6"/><path d="M126 117H628" stroke="#d09a64" stroke-width="2.6" stroke-linecap="round"/><circle cx="116" cy="119.5" r="11" fill="#7a4e2a" stroke="#22183a" stroke-width="2.6"/><circle cx="114" cy="117.5" r="5" fill="#b98356"/><circle cx="644" cy="119.5" r="11" fill="#7a4e2a" stroke="#22183a" stroke-width="2.6"/><circle cx="642" cy="117.5" r="5" fill="#b98356"/><rect x="732" y="118" width="356" height="14" rx="7" fill="#22183a" opacity=".2" transform="translate(4,7)"/><rect x="732" y="112" width="356" height="15" rx="7.5" fill="#a8703f" stroke="#22183a" stroke-width="2.6"/><path d="M746 117H1068" stroke="#d09a64" stroke-width="2.6" stroke-linecap="round"/><circle cx="736" cy="119.5" r="11" fill="#7a4e2a" stroke="#22183a" stroke-width="2.6"/><circle cx="734" cy="117.5" r="5" fill="#b98356"/><circle cx="1084" cy="119.5" r="11" fill="#7a4e2a" stroke="#22183a" stroke-width="2.6"/><circle cx="1082" cy="117.5" r="5" fill="#b98356"/>
+      <g transform="translate(1108,352)"><rect x="-30" y="-52" width="68" height="118" rx="10" fill="#22183a" opacity=".18"/><rect x="-36" y="-60" width="68" height="118" rx="9" fill="#8b8496" stroke="#22183a" stroke-width="3"/><rect x="-26" y="-50" width="48" height="98" rx="6" fill="#6fb7dd" stroke="#22183a" stroke-width="2"/><path d="M-16-34q9-6 18 0t16 0M-14-8q9-6 18 0t14 0M-18 22q9-6 18 0t16 0" stroke="#c5e8f7" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+      <g transform="translate(60,170)"><ellipse cx="4" cy="6" rx="22" ry="20" fill="#22183a" opacity=".18"/><circle r="20" fill="#c9743c" stroke="#22183a" stroke-width="2.6"/><circle r="14" fill="#4f8a4f" stroke="#22183a" stroke-width="1.6"/><g fill="#ff9eb5" stroke="#22183a" stroke-width="1.2"><circle cx="-7" cy="-5" r="5.5"/><circle cx="7" cy="-6" r="5.5"/><circle cx="0" cy="7" r="5.5"/></g><g fill="#ffd54a"><circle cx="-7" cy="-5" r="1.8"/><circle cx="7" cy="-6" r="1.8"/><circle cy="7" r="1.8"/></g></g><g transform="translate(60,222)"><ellipse cx="4" cy="6" rx="22" ry="20" fill="#22183a" opacity=".18"/><circle r="20" fill="#c9743c" stroke="#22183a" stroke-width="2.6"/><circle r="14" fill="#4f8a4f" stroke="#22183a" stroke-width="1.6"/><g fill="#fff" stroke="#22183a" stroke-width="1.2"><circle cx="-7" cy="-5" r="5.5"/><circle cx="7" cy="-6" r="5.5"/><circle cx="0" cy="7" r="5.5"/></g><g fill="#ffd54a"><circle cx="-7" cy="-5" r="1.8"/><circle cx="7" cy="-6" r="1.8"/><circle cy="7" r="1.8"/></g></g><g transform="translate(690,166)"><ellipse cx="4" cy="6" rx="22" ry="20" fill="#22183a" opacity=".18"/><circle r="20" fill="#c9743c" stroke="#22183a" stroke-width="2.6"/><circle r="14" fill="#4f8a4f" stroke="#22183a" stroke-width="1.6"/><g fill="#c9a3f0" stroke="#22183a" stroke-width="1.2"><circle cx="-7" cy="-5" r="5.5"/><circle cx="7" cy="-6" r="5.5"/><circle cx="0" cy="7" r="5.5"/></g><g fill="#ffd54a"><circle cx="-7" cy="-5" r="1.8"/><circle cx="7" cy="-6" r="1.8"/><circle cy="7" r="1.8"/></g></g><g transform="translate(1146,170)"><ellipse cx="4" cy="6" rx="22" ry="20" fill="#22183a" opacity=".18"/><circle r="20" fill="#c9743c" stroke="#22183a" stroke-width="2.6"/><circle r="14" fill="#4f8a4f" stroke="#22183a" stroke-width="1.6"/><g fill="#ff9eb5" stroke="#22183a" stroke-width="1.2"><circle cx="-7" cy="-5" r="5.5"/><circle cx="7" cy="-6" r="5.5"/><circle cx="0" cy="7" r="5.5"/></g><g fill="#ffd54a"><circle cx="-7" cy="-5" r="1.8"/><circle cx="7" cy="-6" r="1.8"/><circle cy="7" r="1.8"/></g></g>
+      <g transform="translate(74,420)"><ellipse cx="6" cy="8" rx="40" ry="30" fill="#22183a" opacity=".16"/><path d="M-36 4C-42-14-22-20-14-26C2-34 18-26 24-20C40-14 42 2 34 14C28 30 6 28-6 28C-24 30-34 18-36 4Z" fill="#e8c65a" stroke="#22183a" stroke-width="2.6"/><path d="M-24-6l18 8M-14-18l12 14M6-24l2 16M22-12l-14 12M28 6l-20-2M12 20l-6-14M-12 20l8-12M-26 12l18-6" stroke="#b98a2e" stroke-width="2.6" stroke-linecap="round"/></g>
+      <g transform="translate(82,540) rotate(-30)"><ellipse cx="3" cy="5" rx="21" ry="14" fill="#22183a" opacity=".16"/><path d="M-10-9L-29-6L-25-1L-31 1L-25 4L-28 8L-10 9Z" fill="#fff" stroke="#22183a" stroke-width="2.2" stroke-linejoin="round"/><path d="M17 0C15-10 4-15-5-14C-15-13-20-7-20 0C-20 7-15 13-5 14C4 15 15 10 17 0Z" fill="#fff" stroke="#22183a" stroke-width="2.2"/><path d="M-13-8Q0-13 9-6Q0-3-13-8ZM-13 8Q0 13 9 6Q0 3-13 8Z" fill="#22183a" opacity=".13"/><path d="M-13-7Q-2-3 9-6M-13 7Q-2 3 9 6" stroke="#22183a" stroke-width="1.6" fill="none"/><g class="pick"><path d="M24-4L34 0L24 4Z" fill="#f0a23a" stroke="#22183a" stroke-width="1.6"/><circle cx="19" r="8" fill="#fff" stroke="#22183a" stroke-width="2.2"/><path d="M13 0q2-3 4 0t4 0t4 0" stroke="#e8385f" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle cx="21" cy="-5.5" r="1.3" fill="#22183a"/><circle cx="21" cy="5.5" r="1.3" fill="#22183a"/></g></g><g transform="translate(1120,500) rotate(200)"><ellipse cx="3" cy="5" rx="21" ry="14" fill="#22183a" opacity=".16"/><path d="M-10-9L-29-6L-25-1L-31 1L-25 4L-28 8L-10 9Z" fill="#c9743c" stroke="#22183a" stroke-width="2.2" stroke-linejoin="round"/><path d="M17 0C15-10 4-15-5-14C-15-13-20-7-20 0C-20 7-15 13-5 14C4 15 15 10 17 0Z" fill="#c9743c" stroke="#22183a" stroke-width="2.2"/><path d="M-13-8Q0-13 9-6Q0-3-13-8ZM-13 8Q0 13 9 6Q0 3-13 8Z" fill="#22183a" opacity=".13"/><path d="M-13-7Q-2-3 9-6M-13 7Q-2 3 9 6" stroke="#22183a" stroke-width="1.6" fill="none"/><g class="pick"><path d="M24-4L34 0L24 4Z" fill="#f0a23a" stroke="#22183a" stroke-width="1.6"/><circle cx="19" r="8" fill="#c9743c" stroke="#22183a" stroke-width="2.2"/><path d="M13 0q2-3 4 0t4 0t4 0" stroke="#e8385f" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle cx="21" cy="-5.5" r="1.3" fill="#22183a"/><circle cx="21" cy="5.5" r="1.3" fill="#22183a"/></g></g><g transform="translate(1090,560) rotate(150)"><ellipse cx="3" cy="5" rx="21" ry="14" fill="#22183a" opacity=".16"/><path d="M-10-9L-29-6L-25-1L-31 1L-25 4L-28 8L-10 9Z" fill="#fff" stroke="#22183a" stroke-width="2.2" stroke-linejoin="round"/><path d="M17 0C15-10 4-15-5-14C-15-13-20-7-20 0C-20 7-15 13-5 14C4 15 15 10 17 0Z" fill="#fff" stroke="#22183a" stroke-width="2.2"/><path d="M-13-8Q0-13 9-6Q0-3-13-8ZM-13 8Q0 13 9 6Q0 3-13 8Z" fill="#22183a" opacity=".13"/><path d="M-13-7Q-2-3 9-6M-13 7Q-2 3 9 6" stroke="#22183a" stroke-width="1.6" fill="none"/><g class="pick"><path d="M24-4L34 0L24 4Z" fill="#f0a23a" stroke="#22183a" stroke-width="1.6"/><circle cx="19" r="8" fill="#fff" stroke="#22183a" stroke-width="2.2"/><path d="M13 0q2-3 4 0t4 0t4 0" stroke="#e8385f" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle cx="21" cy="-5.5" r="1.3" fill="#22183a"/><circle cx="21" cy="5.5" r="1.3" fill="#22183a"/></g></g><g transform="translate(690,300) rotate(70)"><ellipse cx="3" cy="5" rx="21" ry="14" fill="#22183a" opacity=".16"/><path d="M-10-9L-29-6L-25-1L-31 1L-25 4L-28 8L-10 9Z" fill="#fff" stroke="#22183a" stroke-width="2.2" stroke-linejoin="round"/><path d="M17 0C15-10 4-15-5-14C-15-13-20-7-20 0C-20 7-15 13-5 14C4 15 15 10 17 0Z" fill="#fff" stroke="#22183a" stroke-width="2.2"/><path d="M-13-8Q0-13 9-6Q0-3-13-8ZM-13 8Q0 13 9 6Q0 3-13 8Z" fill="#22183a" opacity=".13"/><path d="M-13-7Q-2-3 9-6M-13 7Q-2 3 9 6" stroke="#22183a" stroke-width="1.6" fill="none"/><g class="pick"><path d="M24-4L34 0L24 4Z" fill="#f0a23a" stroke="#22183a" stroke-width="1.6"/><circle cx="19" r="8" fill="#fff" stroke="#22183a" stroke-width="2.2"/><path d="M13 0q2-3 4 0t4 0t4 0" stroke="#e8385f" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle cx="21" cy="-5.5" r="1.3" fill="#22183a"/><circle cx="21" cy="5.5" r="1.3" fill="#22183a"/></g></g>
       <g id="hSpots"></g>
       <g id="hFeld"></g>
       <g id="hFx"></g>
@@ -171,31 +200,7 @@ const $=id=>document.getElementById(id);
 const S=' stroke="#22183a" stroke-width="2.4" stroke-linejoin="round"';
 const Sm=' stroke="#22183a" stroke-width="2" stroke-linejoin="round"';
 // --- Carina stehend (blauer Pulli, blonder Dutt), Gehbeine c1/c2 ---
-function figurCarina(p){
-  return '<g id="'+p+'1"><path d="M-11-72H-1V-5H-15Z" fill="#c9b99a"'+Sm+'/><path d="M-17-6h17v5h-17z" fill="#fff"'+Sm+'/></g>'+
-    '<g id="'+p+'2"><path d="M1-72H11L15-5H1Z" fill="#c9b99a"'+Sm+'/><path d="M0-6h18v5h-18z" fill="#fff"'+Sm+'/></g>'+
-    '<path d="M-14-66Q-17-92-13-112Q0-119 13-112Q17-92 14-66Z" fill="#5b8dd6"'+Sm+'/>'+
-    '<path d="M-14-70h28" stroke="#3f6fb8" stroke-width="3"/>'+
-    '<g id="'+p+'Arm"><rect x="13" y="-112" width="8" height="48" rx="4" fill="#5b8dd6"'+Sm+'/><circle cx="17" cy="-62" r="3.5" fill="#f2c9a5"'+Sm+'/></g>'+
-    '<rect x="-21" y="-112" width="8" height="48" rx="4" fill="#5b8dd6"'+Sm+'/><circle cx="-17" cy="-62" r="3.5" fill="#f2c9a5"'+Sm+'/>'+
-    '<rect x="-4" y="-122" width="8" height="10" fill="#f2c9a5"/>'+
-    '<circle cx="-11" cy="-136" r="8" fill="#ffe07a"'+Sm+'/>'+
-    '<circle cy="-132" r="13" fill="#f2c9a5"'+Sm+'/>'+
-    '<path d="M-13-129Q-15-147 1-147Q14-147 13-137Q7-141 1-141Q-8-141-13-129Z" fill="#ffe07a"'+Sm+'/>'+
-    '<circle cx="7" cy="-134" r="1.8" fill="#22183a"/><path d="M5-126q4 2.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>';
-}
 // --- Mary stehend: größer, dunkle Locken, beerenfarben ---
-function figurMary(p){
-  let curls=""; [[-11,-168,7],[1,-172,7],[-16,-158,6],[-17,-146,5.5],[9,-168,6],[-4,-170,6],[13,-156,5.5]].forEach(c=>curls+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="#3a241a"'+Sm+'/>');
-  return '<g id="'+p+'1"><rect x="-11" y="-92" width="10" height="88" rx="2" fill="#3a3550"'+Sm+'/><path d="M-15-6h16v5h-16z" fill="#fff"'+Sm+'/></g>'+
-    '<g id="'+p+'2"><rect x="1" y="-92" width="10" height="88" rx="2" fill="#3a3550"'+Sm+'/><path d="M0-6h17v5h-17z" fill="#fff"'+Sm+'/></g>'+
-    '<path d="M-16-86Q-19-116-14-140Q0-148 14-140Q19-116 16-86Z" fill="#9a4f86"'+Sm+'/>'+
-    '<rect x="-23" y="-140" width="8" height="54" rx="4" fill="#9a4f86"'+Sm+'/><rect x="15" y="-140" width="8" height="54" rx="4" fill="#9a4f86"'+Sm+'/>'+
-    '<circle cx="-19" cy="-84" r="3.6" fill="#e3b58f"'+Sm+'/><circle cx="19" cy="-84" r="3.6" fill="#e3b58f"'+Sm+'/>'+
-    '<rect x="-4" y="-150" width="8" height="12" fill="#e3b58f"/>'+
-    '<circle cy="-162" r="13" fill="#e3b58f"'+Sm+'/>'+curls+
-    '<circle cx="7" cy="-164" r="1.8" fill="#22183a"/><path d="M5-156q4 2.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>';
-}
 // --- Reiter(in), sitzend, Blick nach rechts; Ursprung (0,0) = Sitz im Sattel ---
 
 // ein Bein: leicht konisch, mit Huf und angedeutetem Gelenk
@@ -207,94 +212,17 @@ function bein(id,x,len,fill,huf,knie){
     '<path d="M'+(x-4.5)+' '+(t*0.5)+' q4.5 2.5 9 0" stroke="'+knie+'" stroke-width="1.6" fill="none" opacity=".45" stroke-linecap="round"/></g>';
 }
 // Nash: eleganter Schimmel, ängstlich
-function figurNash(p){
-  const koerper="#fbfbfd", schatten="#e6e7ee", maehne="#cdd0da", huf="#5a5f7a";
-  const BODY="M-70-128 C-40-139 -10-135 12-132 C38-131 55-151 64-176 C70-185 87-185 93-176 C101-169 109-159 115-149 C117-143 112-136 105-137 C96-139 87-141 80-145 C74-149 70-139 64-127 C58-114 56-95 52-82 C50-73 28-69 0-69 C-30-69 -52-74 -60-82 C-71-91 -75-109 -79-115 C-81-121 -76-126 -70-128 Z";
-  return '<g>'+
-    // Schweif
-    '<path d="M-68-96 C-98-94 -108-58 -92-22 C-98-48 -84-74 -70-80 C-82-64 -82-38 -72-24 C-80-52 -68-80 -60-90 Z" fill="'+maehne+'"'+S+'/>'+
-    bein(p+"P1",-54,78,koerper,huf,"#c8cad4")+bein(p+"P2",-38,76,koerper,huf,"#c8cad4")+
-    '<path d="'+BODY+'" fill="'+koerper+'"'+S+'/>'+
-    '<path d="M50-80 C20-72 -30-72 -58-82 C-48-64 14-60 48-70 Z" fill="'+schatten+'"/>'+
-    bein(p+"P3",28,82,koerper,huf,"#c8cad4")+bein(p+"P4",44,80,koerper,huf,"#c8cad4")+
-    // Mähne am Hals
-    '<path d="M16-130 C34-142 52-160 63-178 C58-156 48-132 36-116 C30-124 22-128 16-130 Z" fill="'+maehne+'"'+S+'/>'+
-    // Schopf
-    '<path d="M90-178 q9 8 4 20 q-7-6-10-14z" fill="'+maehne+'"'+S+'/>'+
-    // Ohr
-    '<path d="M74-176 l-2-15 10 9z" fill="'+koerper+'"'+S+'/>'+
-    // Auge (groß, ängstlich), Nüster, besorgtes Maul
-    '<circle cx="99" cy="-157" r="6" fill="#fff"'+S+'/><circle cx="101" cy="-156" r="2.6" fill="#22183a"/>'+
-    '<path d="M92-166 q7-5 13 1" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>'+
-    '<ellipse cx="108" cy="-143" rx="2" ry="2.6" fill="#22183a"/>'+
-    '<path d="M101-137 q6 3 10 -1" stroke="#22183a" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+
-    // Schweißtropfen
-    '<path d="M84-170 q-4 8 0 10 q4-2 0-10z" fill="#8fd3ff" stroke="#22183a" stroke-width="1.3"/>'+
-    '</g>';
-}
 // Puk: schwarz, breit, gemütlich/verfressen
-function figurPuk(p){
-  const koerper="#36313f", schatten="#27232f", maehne="#1a1722", huf="#4a4558";
-  const BODY="M-86-122 C-48-138 -4-132 20-129 C46-128 62-148 70-170 C76-178 92-178 98-170 C106-164 114-154 120-144 C122-138 117-131 111-132 C101-134 92-136 85-140 C79-144 75-132 69-119 C62-104 60-86 54-70 C48-54 18-49 -18-51 C-56-53 -82-63 -90-82 C-98-100 -94-114 -86-122 Z";
-  return '<g>'+
-    '<path d="M-84-92 C-114-90 -124-54 -106-18 C-112-46 -98-70 -84-76 C-96-58 -96-30 -86-16 C-94-46 -82-74 -74-86 Z" fill="'+maehne+'"'+S+'/>'+
-    bein(p+"Q1",-62,62,koerper,huf,"#4a4558")+bein(p+"Q2",-42,60,koerper,huf,"#4a4558")+
-    '<path d="'+BODY+'" fill="'+koerper+'"'+S+'/>'+
-    '<path d="M52-66 C18-54 -28-54 -62-66 C-50-44 20-40 50-54 Z" fill="'+schatten+'"/>'+
-    bein(p+"Q3",30,66,koerper,huf,"#4a4558")+bein(p+"Q4",46,64,koerper,huf,"#4a4558")+
-    '<path d="M22-128 C42-142 62-160 70-172 C64-150 52-126 40-110 C34-118 28-124 22-128 Z" fill="'+maehne+'"'+S+'/>'+
-    '<path d="M96-172 q9 8 4 20 q-7-6-10-14z" fill="'+maehne+'"'+S+'/>'+
-    '<path d="M80-170 l-2-15 10 9z" fill="'+koerper+'"'+S+'/>'+
-    // schläfriges Auge
-    '<path d="M96-150 q6-4 11 1" stroke="#22183a" stroke-width="2.2" fill="none" stroke-linecap="round"/>'+
-    '<ellipse cx="114" cy="-136" rx="2.2" ry="2.8" fill="#1a1722"/>'+
-    '</g>';
-}
 
 // --- Puk von oben (Vogelperspektive), Blick nach rechts ---
-function pukOben(){
-  const k="#36313f",m="#1b1826",s2=' stroke="#22183a" stroke-width="2.4" stroke-linejoin="round"';
-  return '<path d="M-68 0q-30-6-40 0q10 6 40 0z" fill="'+m+'"'+s2+'/>'+
-    '<ellipse cx="-34" cy="-34" rx="9" ry="6" fill="'+m+'"'+s2+'/><ellipse cx="-34" cy="34" rx="9" ry="6" fill="'+m+'"'+s2+'/>'+
-    '<ellipse cx="36" cy="-34" rx="9" ry="6" fill="'+m+'"'+s2+'/><ellipse cx="36" cy="34" rx="9" ry="6" fill="'+m+'"'+s2+'/>'+
-    '<ellipse cx="0" cy="0" rx="72" ry="40" fill="'+k+'"'+s2+'/>'+
-    '<path d="M-10 0q40-6 70 0q-30 6-70 0z" fill="'+m+'" opacity=".6"/>'+
-    '<ellipse cx="86" cy="0" rx="24" ry="19" fill="'+k+'"'+s2+'/>'+
-    '<path d="M70-16l-4-12 12 6zM70 16l-4 12 12-6z" fill="'+k+'"'+s2+'/>'+
-    '<circle cx="92" cy="-8" r="2.4" fill="#22183a"/><circle cx="92" cy="8" r="2.4" fill="#22183a"/>'+
-    '<path d="M104-6q6 2 0 4" stroke="#22183a" stroke-width="2" fill="none"/>';
-}
 // --- Mary von oben, führt (Blick nach rechts) ---
-function maryOben(){
-  const s2=' stroke="#22183a" stroke-width="2.4" stroke-linejoin="round"';
-  let curls=""; [[-6,-12,5],[-10,0,5],[-6,12,5],[2,-10,4.5],[2,10,4.5]].forEach(c=>curls+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="#3a241a"'+s2+'/>');
-  return '<ellipse cx="-4" cy="0" rx="15" ry="19" fill="#9a4f86"'+s2+'/>'+
-    '<circle cx="8" cy="0" r="12" fill="#e3b58f"'+s2+'/>'+curls+
-    '<circle cx="16" cy="-4" r="1.6" fill="#22183a"/><circle cx="16" cy="4" r="1.6" fill="#22183a"/>';
-}
 
 // --- allgemeines Pferd von oben (Vogelperspektive), Blick nach rechts ---
-function pferdOben(o){
-  const s2=' stroke="#22183a" stroke-width="2.4" stroke-linejoin="round"';
-  const k=o.k,m=o.m,gr=o.gr||1,b=+((o.br||40*gr)/gr).toFixed(1),bb=+(b-6).toFixed(1);
-  let extra="";
-  if(o.fluffy) extra='<circle cx="104" cy="0" r="7" fill="'+m+'"'+s2+'/><path d="M-10 0q46-9 90 0q-44 9-90 0z" fill="'+m+'"/>';
-  return '<g transform="scale('+gr+')">'+
-    '<path d="M-68 0q-30-6-42 0q12 6 42 0z" fill="'+m+'"'+s2+'/>'+
-    '<ellipse cx="-34" cy="-'+bb+'" rx="9" ry="6" fill="'+m+'"'+s2+'/><ellipse cx="-34" cy="'+bb+'" rx="9" ry="6" fill="'+m+'"'+s2+'/>'+
-    '<ellipse cx="36" cy="-'+bb+'" rx="9" ry="6" fill="'+m+'"'+s2+'/><ellipse cx="36" cy="'+bb+'" rx="9" ry="6" fill="'+m+'"'+s2+'/>'+
-    '<ellipse cx="0" cy="0" rx="72" ry="'+b+'" fill="'+k+'"'+s2+'/>'+
-    '<path d="M-14 0q44-8 84 0q-40 8-84 0z" fill="'+m+'" opacity=".45"/>'+extra+
-    '<ellipse cx="86" cy="0" rx="24" ry="19" fill="'+k+'"'+s2+'/>'+
-    '<path d="M70-16l-4-12 12 6zM70 16l-4 12 12-6z" fill="'+k+'"'+s2+'/>'+
-    '<circle cx="92" cy="-8" r="2.4" fill="#22183a"/><circle cx="92" cy="8" r="2.4" fill="#22183a"/>'+
-    '</g>';
-}
 // ---------- Reitfiguren: Pferd mit Gelenken, Sattel, Reiterin sitzt AUF dem Rücken ----------
 // Hufe bei y=0, Sitzfläche bei (2,-131), Blick nach rechts
 const NASH_O={k:"#fbfbfd",f:"#dfe1ea",s:"#e3e5ee",m:"#c3c7d6",ml:"#eceef5",huf:"#5a5f7a",decke:"#8052b8",dl:"#e3cdf7",zaum:"#7a4a2b",d:0,angst:true};
 const PUK_O={k:"#413b4d",f:"#2d2837",s:"#332e3e",m:"#1b1824",ml:"#5d566e",huf:"#7b7590",decke:"#a06a3c",dl:"#ecd0a4",zaum:"#c08a4e",d:9,angst:false};
-function reitpferd(p,o){
+function reitpferd(p,o,ohneSattel){
   const d=o.d,w=d*.22,F=(c)=>' fill="'+c+'"'+S;
   const huf=(y)=>'<path d="M'+(-5-w)+' '+y+'H'+(6+w)+'L'+(9+w)+' '+(y+10)+'H'+(-7-w)+'Z"'+F(o.huf)+'/>';
   // Vorderbein: Schulter -> Knie -> Huf; Hinterbein: Hüfte -> Sprunggelenk -> Huf
@@ -322,22 +250,48 @@ function reitpferd(p,o){
     (o.angst?'<path d="M71-166q-4 8 0 10q4-2 0-10z" fill="#8fd3ff" stroke="#22183a" stroke-width="1.3"/>':'')+
     // Zaumzeug
     '<path d="M72-178Q74-158 91-137M99-156L91-137" fill="none" stroke="'+o.zaum+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="91" cy="-137" r="3" fill="#ffd54a" stroke="#22183a" stroke-width="1.4"/>'+
-    // Gurt, Satteldecke, Sattel
+    (ohneSattel?'':  // Gurt, Satteldecke, Sattel
     '<path d="M8-98L10-'+(69.5-d)+'" stroke="'+o.zaum+'" stroke-width="5"/>'+
     '<path d="M-25-127Q0-120 27-129L25-100Q23-95 17-95H-14Q-22-95-23-101Z"'+F(o.decke)+'/><path d="M-19-103Q-18-100-13-100H15Q20-100 21-104" stroke="'+o.dl+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
-    '<path d="M-20-135C-13-136-8-129 1-128.5C10-128 15-137 23-138C26-133 24-127 20-124C8-119-8-119-19-123C-23-127-23-132-20-135Z" fill="#7a4a2b"'+S+'/>';
+    '<path d="M-20-135C-13-136-8-129 1-128.5C10-128 15-137 23-138C26-133 24-127 20-124C8-119-8-119-19-123C-23-127-23-132-20-135Z" fill="#7a4a2b"'+S+'/>');
+}
+// Kopf von Carina oder Mary, Mitte bei (0,0), Blick nach rechts
+function kopfVon(wer){
+  const M=wer==="mary",haut=M?"#e3b58f":"#f2c9a5",rot=M?"#d98f78":"#f29a9a",t="#22183a";
+  const L=(x,y,q)=>'<circle cx="'+x+'" cy="'+y+'" r="'+q+'" fill="#3a241a"'+Sm+'/><path d="M'+(x-q*.45)+' '+(y-q*.1)+'q'+(q*.35)+' '+(-q*.55)+' '+(q*.9)+' '+(-q*.2)+'" stroke="#7a5140" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+  const gesicht='<path d="M10.5 2.2q3.6-.6 3.4 1.6q-.6 1.8-3 1.4z" fill="'+haut+'"/><circle cx="6.6" cy="-1.6" r="1.9" fill="'+t+'"/><circle cx="7.3" cy="-2.3" r=".6" fill="#fff"/><path d="M4-6.4q3-1.8 6 0" stroke="'+(M?"#3a241a":"#b98a2e")+'" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="4" cy="4.4" r="2.6" fill="'+rot+'" opacity=".55"/><path d="M5 6.6q3.6 2.8 6.4-.4" stroke="'+t+'" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+  const hals='<path d="M-4 9V20Q1 24 5 20V9Z" fill="'+haut+'"'+Sm+'/>',rund='<circle r="13" fill="'+haut+'"'+Sm+'/>';
+  if(M)return L(-15,16,5.5)+L(-9,20,5)+hals+rund+gesicht+L(-17,8,6)+L(-16,-1,6.5)+L(-13,-9,7)+L(12.5,-8,4.6)+L(8,-12,6)+L(-6,-13,7)+L(1,-14,7);
+  return '<path d="M-10-7C-19-11-24-3-21 4C-18 9-11 7-10 1Z" fill="#ffe07a"'+Sm+'/><path d="M-18-3q-2 4 1 7" stroke="#e0b84a" stroke-width="1.5" fill="none" stroke-linecap="round"/>'+hals+rund+gesicht+
+    '<path d="M-12.5 6C-16-4-14-16 0-16.5C11-17 16-10 13.5-3C9-5.5 6-8 3.5-10.5C1-6-4-3.5-7.5-3C-7 1-8.5 4.5-12.5 6Z" fill="#ffe07a"'+Sm+'/><path d="M-9-7Q-4-13 3-13M-10-1Q-7-6-2-8" stroke="#e0b84a" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="-11.5" cy="-5" r="2.8" fill="#e8385f" stroke="'+t+'" stroke-width="1.4"/>';
+}
+// Carina oder Mary stehend, Füße bei y=0, Blick nach rechts; vordere Hand hält den Führstrick bei (24,-80)
+function stehend(wer){
+  const M=wer==="mary",h=M?14:0,hose=M?"#4b4470":"#c9b99a",hd=M?"#3b355c":"#b3a383",top=M?"#9a4f86":"#5b8dd6",dunkel=M?"#7f3e6e":"#4a78bd",haut=M?"#e3b58f":"#f2c9a5",t="#22183a",y=v=>v-h;
+  const glied=(d,b,c)=>'<path d="'+d+'" fill="none" stroke="'+t+'" stroke-width="'+(b+4)+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+b+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  const hand=(a,b)=>'<circle cx="'+a+'" cy="'+b+'" r="3.8" fill="'+haut+'"'+Sm+'/>';
+  const stiefel=(x)=>'<path d="M'+(x-7)+'-28H'+(x+6)+'L'+(x+5)+'-10Q'+(x+15)+'-8 '+(x+15)+' 0H'+(x-7)+'Z" fill="#3b2a24"'+Sm+'/><path d="M'+(x-7)+'-22H'+(x+5.5)+'" stroke="#7a5a48" stroke-width="1.8"/>';
+  return glied("M9 "+y(-102)+"L20 "+y(-90)+"L33 "+y(-94),6,dunkel)+hand(35,y(-94.5))+
+    glied("M5 "+y(-62)+"L8-40L8-24",9.5,hd)+stiefel(8)+glied("M-5 "+y(-62)+"L-7-40L-6-24",10,hose)+stiefel(-6)+
+    '<path d="M-13 '+y(-56)+'C-12 '+y(-74)+'-14 '+y(-92)+'-10 '+y(-105)+'C-5 '+y(-112)+' 9 '+y(-112)+' 13 '+y(-104)+'C15 '+y(-90)+' 13 '+y(-74)+' 14 '+y(-57)+'Q0 '+y(-52)+'-13 '+y(-56)+'Z" fill="'+top+'"'+Sm+'/>'+
+    '<path d="M-12.5 '+y(-61)+'Q0 '+y(-57)+' 13.5 '+y(-62)+'M5 '+y(-107)+'Q7 '+y(-82)+' 6 '+y(-60)+'" stroke="'+dunkel+'" stroke-width="2.2" fill="none"/>'+
+    glied("M-4 "+y(-101)+"L-3 "+y(-83)+"L20 "+y(-80),7,top)+hand(23,y(-80))+
+    '<g transform="translate(2,'+y(-126)+')">'+kopfVon(wer)+'</g>';
+}
+// Startbild: Nash schaut zu Carina, Puk zu Mary
+function startszene(){
+  const G=274,pf=(p,o,x,s)=>'<g transform="translate('+x+','+G+') scale('+(-s)+','+s+')">'+reitpferd(p,o,true)+'</g>';
+  const strick=(px,s,mx,hy)=>{const x=px-91*s,y=G-137*s,a=mx+24*s,b=G-hy*s;return '<path d="M'+x+' '+y+'Q'+((x+a)/2)+' '+(Math.max(y,b)+26)+' '+a+' '+b+'" fill="none" stroke="#22183a" stroke-width="5.5" stroke-linecap="round"/><path d="M'+x+' '+y+'Q'+((x+a)/2)+' '+(Math.max(y,b)+26)+' '+a+' '+b+'" fill="none" stroke="#e8b04a" stroke-width="2.6" stroke-linecap="round"/>';};
+  const wer=(w,x,s)=>'<ellipse cx="'+(x+3)+'" cy="'+(G+1)+'" rx="26" ry="5" fill="#22183a" opacity=".16"/><g transform="translate('+x+','+G+') scale('+s+')">'+stehend(w)+'</g>';
+  const schatten=(x,b)=>'<ellipse cx="'+x+'" cy="'+(G+1)+'" rx="'+b+'" ry="8" fill="#22183a" opacity=".16"/>';
+  return schatten(335,92)+pf("t1",NASH_O,335,1.18)+wer("carina",128,1.18)+strick(335,1.18,128,80)+schatten(810,102)+pf("t2",PUK_O,810,1.27)+wer("mary",588,1.18)+strick(810,1.27,588,88);
 }
 // Reiterin; art "zuegel" (beide Hände vorn) oder "bogen" (Bogenarm gestreckt, andere Hand an der Sehne)
 function reitmensch(wer,art){
   const M=wer==="mary",hose=M?"#4b4470":"#c9b99a",top=M?"#9a4f86":"#5b8dd6",dunkel=M?"#7f3e6e":"#4a78bd",haut=M?"#e3b58f":"#f2c9a5",tinte="#22183a";
   const glied=(d,b,c)=>'<path d="'+d+'" fill="none" stroke="'+tinte+'" stroke-width="'+(b+4)+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+b+'" stroke-linecap="round" stroke-linejoin="round"/>';
   const hand=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="3.7" fill="'+haut+'"'+Sm+'/>';
-  const locken=[[-11,-168,7],[1,-172,7],[-16,-158,6],[-17,-146,5.5],[9,-168,6],[-4,-170,6],[13,-156,5.5]].map(c=>'<circle cx="'+c[0]+'" cy="'+(c[1]+30)+'" r="'+c[2]+'" fill="#3a241a"'+Sm+'/>').join("");
-  // Kopf genau wie am Startbild
-  const kopf='<g transform="translate(5,-60) scale(.86) translate(0,132)"><rect x="-4" y="-122" width="8" height="12" fill="'+haut+'"'+Sm+'/>'+
-    (M?'':'<circle cx="-11" cy="-136" r="8" fill="#ffe07a"'+Sm+'/>')+'<circle cy="-132" r="13" fill="'+haut+'"'+Sm+'/>'+
-    (M?locken:'<path d="M-13-129Q-15-147 1-147Q14-147 13-137Q7-141 1-141Q-8-141-13-129Z" fill="#ffe07a"'+Sm+'/>')+
-    '<circle cx="7" cy="-134" r="1.8" fill="'+tinte+'"/><path d="M5-126q4 2.5 7 0" stroke="'+tinte+'" stroke-width="2" fill="none" stroke-linecap="round"/></g>';
+  const kopf='<g transform="translate(5,-60) scale(.88)">'+kopfVon(wer)+'</g>';
   const Z=art==="zuegel";
   return (Z?glied("M7-37L15-23L31-20",6,dunkel)+hand(33,-20):glied("M6-38L40-31",6,dunkel)+hand(43,-30))+
     '<ellipse cx="-3" cy="-2" rx="11" ry="7" fill="'+hose+'"'+Sm+'/>'+
@@ -365,6 +319,58 @@ function galopp(p,phi,st){
   dreh("Schweif",st*(9+6*Math.sin(phi+1))+(1-st)*2*Math.sin(phi*.3),-72,-112);
   dreh("Mensch",st*(4+2.5*Math.sin(phi)),2,-131);
   return {hoch:st*(5+5*Math.sin(phi*1+.6)),neig:st*2.6*Math.sin(phi)};
+}
+// ---------- Figuren von oben: Blick nach rechts, Rumpfmitte bei (0,0) ----------
+// o: k Fell, l Glanz, s Schatten, m Mähne, ml Mähnenglanz, h Halfter, gr Länge, br halbe Breite in Bildpunkten, fluffy = viel Mähne
+function pferdOben(p,o){
+  const gr=o.gr||1,b=(o.br||40)/gr,n=v=>v.toFixed(1),St=' stroke="#22183a" stroke-width="'+n(2.4/gr)+'" stroke-linejoin="round"';
+  const rumpf='M-70 0C-70 '+n(-b*.42)+' -64 '+n(-b*.9)+' -40 '+n(-b*.94)+'C-28 '+n(-b*.93)+' -20 '+n(-b)+' -5 '+n(-b)+'C10 '+n(-b)+' 18 '+n(-b*.9)+' 32 '+n(-b*.84)+'C47 '+n(-b*.76)+' 58 '+n(-b*.4)+' 58 0C58 '+n(b*.4)+' 47 '+n(b*.76)+' 32 '+n(b*.84)+'C18 '+n(b*.9)+' 10 '+n(b)+' -5 '+n(b)+'C-20 '+n(b)+' -28 '+n(b*.93)+' -40 '+n(b*.94)+'C-64 '+n(b*.9)+' -70 '+n(b*.42)+' -70 0Z';
+  const bein=(id,x,y)=>'<g id="'+p+id+'"><path d="M'+(x-9)+' '+n(y-7)+'H'+(x+7)+'Q'+(x+17)+' '+n(y)+' '+(x+7)+' '+n(y+7)+'H'+(x-9)+'Z" fill="'+o.s+'"'+St+'/><path d="M'+(x+4)+' '+n(y-6.5)+'Q'+(x+16)+' '+n(y)+' '+(x+4)+' '+n(y+6.5)+'Z" fill="#7b7590"'+St+'/></g>';
+  const f=o.fluffy;
+  return '<g transform="scale('+gr+')"><path d="'+rumpf+'" transform="translate('+n(6/gr)+','+n(8/gr)+')" fill="#22183a" opacity=".16"/>'+
+    bein("B1",-38,-b*.86)+bein("B2",-38,b*.86)+bein("B3",38,-b*.72)+bein("B4",38,b*.72)+
+    '<g id="'+p+'Schweif"><path d="M-64-6C-78-'+(f?13:9)+' -92-'+(f?14:10)+' -104-5C-110-3 -114 1 -118 6C-110 6 -106 7 -101 11C-101 8 -98 7 -94 9C-84 '+(f?13:9)+' -74 9 -64 6Z" fill="'+o.m+'"'+St+'/><path d="M-70-2C-84-5 -94-3 -104 2M-70 3C-82 3 -90 3 -97 5" stroke="'+o.ml+'" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>'+
+    '<path d="'+rumpf+'" fill="'+o.k+'"'+St+'/>'+
+    // Schatten unten, Glanz oben, Kruppe und Schulter
+    '<path d="M-66 '+n(b*.3)+'C-60 '+n(b*.9)+' -46 '+n(b*.9)+' -43 '+n(b*.9)+'C-20 '+n(b*.95)+' -10 '+n(b*.95)+' -5 '+n(b*.95)+'C14 '+n(b*.95)+' 48 '+n(b*.85)+' 54 '+n(b*.3)+'C40 '+n(b*.62)+' 10 '+n(b*.66)+' -5 '+n(b*.66)+'C-30 '+n(b*.64)+' -56 '+n(b*.66)+' -66 '+n(b*.3)+'Z" fill="'+o.s+'" opacity=".75"/>'+
+    '<path d="M-52 '+n(-b*.62)+'C-40 '+n(-b*.8)+' -22 '+n(-b*.76)+' -6 '+n(-b*.8)+'C8 '+n(-b*.8)+' 22 '+n(-b*.7)+' 34 '+n(-b*.58)+'C20 '+n(-b*.52)+' 4 '+n(-b*.58)+' -8 '+n(-b*.57)+'C-24 '+n(-b*.55)+' -40 '+n(-b*.5)+' -52 '+n(-b*.62)+'Z" fill="'+o.l+'" opacity=".7"/>'+
+    '<path d="M-62 0C-40 1.5 0 1.5 30 0" stroke="'+o.s+'" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-24 '+n(-b*.62)+'Q-33 '+n(-b*.35)+' -46 '+n(-b*.22)+'M-24 '+n(b*.62)+'Q-33 '+n(b*.35)+' -46 '+n(b*.22)+'" stroke="'+o.s+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+    // Hals und Kopf drehen sich gemeinsam um den Halsansatz
+    '<g id="'+p+'Kopf"><path d="M34-24.5C48-23 62-16 76-13V13C62 16 48 23 34 24.5C12 22 12-22 34-24.5Z" fill="'+o.k+'"/><path d="M34-24.5C48-23 62-16 76-13M76 13C62 16 48 23 34 24.5" fill="none"'+St+'/>'+
+      '<g transform="translate(76,0) scale(1.24,1.3) translate(-76,0)"><path d="M73-9C70-17 74-22 82-23C84-17 83-12 80-8Z" fill="'+o.k+'"'+St+'/><path d="M73 9C70 17 74 22 82 23C84 17 83 12 80 8Z" fill="'+o.k+'"'+St+'/><path d="M76-11Q76-17 80-19M76 11Q76 17 80 19" stroke="'+o.s+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+      '<path d="M72-10C78-13 88-13 94-10C101-8 106-9 111-7C116-4 116 4 111 7C106 9 101 8 94 10C88 13 78 13 72 10C70 4 70-4 72-10Z" fill="'+o.k+'"'+St+'/>'+
+      '<path d="M84-5C94-4 100-3 106-3V3C100 3 94 4 84 5Z" fill="'+o.l+'" opacity=".6"/>'+
+      '<ellipse cx="88" cy="-10.8" rx="4" ry="2.6" fill="#22183a"/><ellipse cx="88" cy="10.8" rx="4" ry="2.6" fill="#22183a"/><circle cx="89" cy="-11.3" r="1" fill="#fff"/><circle cx="89" cy="10.3" r="1" fill="#fff"/>'+
+      '<ellipse cx="110" cy="-3.6" rx="2" ry="1.5" fill="#22183a"/><ellipse cx="110" cy="3.6" rx="2" ry="1.5" fill="#22183a"/>'+
+      '</g>'+ // Mähne fällt zur Seite
+      '<path d="M78-3C66-6 48-7 28-4C24-2 24 2 29 4L27 '+(f?16:12)+'L37 '+(f?14:10)+'L38 '+(f?21:16)+'L48 '+(f?16:12)+'L50 '+(f?20:15)+'L59 '+(f?14:11)+'L62 '+(f?17:13)+'L70 8L78 4Z" fill="'+o.m+'"'+St+'/>'+(f?'<path d="M74-3L64-15L60-7L50-17L47-7L36-16L34-5Z" fill="'+o.m+'"'+St+'/>':'')+
+      '<path d="M72 0C60-2 46-2 34 0M66 4L60 9M54 4L49 11M43 4L38 11" stroke="'+o.ml+'" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+
+      '<g transform="translate(76,0) scale(1.24,1.3) translate(-76,0)">'+
+      '<path d="M76-4.5C84-6 92-3 '+(f?99:95)+' 0C92 3.5 84 6 76 4.5Z" fill="'+o.m+'"'+St+'/>'+
+      '<path d="M100-8.5V8.5M100-8L78-11.5M100 8L78 11.5" stroke="'+o.h+'" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+      '<g id="'+p+'Maul" opacity="0"><path d="M108-8L122-11L118 0L122 11L108 8Z" fill="#c8405c"'+St+'/><path d="M110-7l2.5 4 2.5-5 2.5 5 2.5-5M110 7l2.5-4 2.5 5 2.5-5 2.5 5" fill="#fff" stroke="#22183a" stroke-width="1"/></g>'+'</g>'+
+    '</g></g>';
+}
+const FELLE={
+  puk:{k:"#413b4d",l:"#665e78",s:"#2b2735",m:"#1b1824",ml:"#5d566e",h:"#c08a4e",gr:1.05,br:53},
+  nash:{k:"#fbfbfd",l:"#ffffff",s:"#d9dce7",m:"#c3c7d6",ml:"#eef0f7",h:"#8052b8",gr:1,br:38},
+  scotty:{k:"#b5793f",l:"#d49c62",s:"#8f5c2c",m:"#5a3a1f",ml:"#8d633c",h:"#3f86c9",gr:.72,br:32,fluffy:true},
+  runa:{k:"#c68a52",l:"#e2b07e",s:"#a06a38",m:"#3a2a18",ml:"#73573a",h:"#d8473f",gr:.84,br:32,fluffy:true},
+  sophie:{k:"#7a4a2b",l:"#a26c46",s:"#5a341c",m:"#2e1c10",ml:"#6a4730",h:"#2f9a8c",gr:1.14,br:45}
+};
+// Beine beim Gehen: phi = Laufphase, st = 0 bis 1
+function gehOben(p,phi,st){[["B1",0],["B2",Math.PI],["B3",Math.PI*1.15],["B4",.15]].forEach(([i,f])=>$(p+i).setAttribute("transform","translate("+(Math.sin(phi+f)*13*st).toFixed(1)+",0)"));}
+function kopfOben(p,w){$(p+"Kopf").setAttribute("transform","rotate("+w.toFixed(1)+",44,0)");}
+function schweifOben(p,w){$(p+"Schweif").setAttribute("transform","rotate("+w.toFixed(1)+",-64,0)");}
+function maryOben(){
+  const t="#22183a",glied=(d,b,c)=>'<path d="'+d+'" fill="none" stroke="'+t+'" stroke-width="'+(b+4)+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+b+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  const L=[[-27,-5,6],[-28,4,6],[-21,-7,6.5],[-21,7,6.5],[-20,0,8],[-13,-9,6.5],[-13,9,6.5],[-11,0,8],[-4,-10,6],[-4,10,6],[3,-9,5],[3,9,5],[0,-4,6.5],[0,4,6.5]];
+  let l=L.map(([x,y,r])=>'<circle cx="'+x+'" cy="'+y+'" r="'+(r+2)+'" fill="#22183a"/>').join("")+L.map(([x,y,r])=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#3f281d"/>').join("")+
+    L.map(([x,y,r])=>'<path d="M'+(x-r*.6)+' '+(y+r*.1)+'q'+(r*.2)+' '+(-r*.8)+' '+(r*1.1)+' '+(-r*.4)+'" stroke="#8a5d48" stroke-width="1.5" fill="none" stroke-linecap="round"/>').join("");
+  return '<ellipse cx="4" cy="7" rx="17" ry="25" fill="#22183a" opacity=".16"/><g id="pmF1"><path d="M-8-13h14q9 5 0 10h-14z" fill="#3b2a24"'+Sm+'/></g><g id="pmF2"><path d="M-8 3h14q9 5 0 10h-14z" fill="#3b2a24"'+Sm+'/></g>'+
+    '<g id="pmArm">'+glied("M0-19L12-25L23-20",7,"#9a4f86")+'<circle cx="25" cy="-19" r="4" fill="#e3b58f"'+Sm+'/></g>'+glied("M-2 18L-13 24L-25 17",7,"#9a4f86")+'<circle cx="-27" cy="16" r="4" fill="#e3b58f"'+Sm+'/>'+
+    '<path d="M-11-17C-9-28 9-28 11-17C14-6 14 6 11 17C9 28-9 28-11 17C-15 6-15-6-11-17Z" fill="#9a4f86"'+Sm+'/>'+
+    '<circle cx="2" r="13" fill="#e3b58f"'+Sm+'/><path d="M14-2.5q5 2.5 0 5z" fill="#e3b58f"'+Sm+'/>'+l;
 }
 
 const zufall=a=>a[Math.floor(Math.random()*a.length)];
@@ -412,20 +418,38 @@ function macheSpiel(cfg){
 // ================= Spiel 1: Der verfressene Puk (von oben) =================
 const PUK=(()=>{
   const PX=330, OBEN=120, UNTEN=400;
-  $("pPuk").innerHTML=pukOben();
+  $("pPuk").innerHTML=pferdOben("po",Object.assign({},FELLE.puk,{gr:1,br:50}));
   $("pMary").innerHTML=maryOben();
   $("pBlasen").innerHTML=blaseHTML("pBP");
-  let bd=""; for(let i=0;i<60;i++){const x=Math.random()*1440,y=120+Math.random()*280;bd+=Math.random()<0.5?'<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(2+Math.random()*3).toFixed(0)+'" fill="#b89a6e"/>':'<path d="M'+x.toFixed(0)+' '+y.toFixed(0)+'q-2-6 1-9" stroke="#9cae63" stroke-width="2.5" fill="none" stroke-linecap="round"/>';} $("pBoden").innerHTML=bd+'<g transform="translate(1440,0)">'+bd+'</g>';
+  // Bauernhofweg: 1440 breite Kachel, zweimal nebeneinander, scrollt endlos
+  const busch=(x,y,g)=>`<g transform="translate(${x},${y}) scale(${g})"><ellipse cx="7" cy="10" rx="40" ry="36" fill="#22183a" opacity=".16"/><g stroke="#22183a" stroke-width="2.4"><circle cx="-18" cy="-8" r="21" fill="#4f8a4f"/><circle cx="16" cy="-15" r="21" fill="#5a9a5a"/><circle cx="20" cy="13" r="20" fill="#4f8a4f"/><circle cx="-12" cy="17" r="20" fill="#5a9a5a"/><circle r="21" fill="#6cb566"/></g><path d="M-9-7q7-9 15-3M-22 12q5-7 11-3M12-20q6-4 11 1" stroke="#9ad48c" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+  const blume=(x,y,c)=>`<g transform="translate(${x},${y})" fill="${c}" stroke="#22183a" stroke-width="1"><circle cx="-4" r="3.6"/><circle cx="4" r="3.6"/><circle cy="-4" r="3.6"/><circle cy="4" r="3.6"/><circle r="2.8" fill="#ffd54a"/></g>`;
+  const huhn=(x,y,w,c)=>`<g transform="translate(${x},${y}) rotate(${w})"><ellipse cx="3" cy="5" rx="21" ry="14" fill="#22183a" opacity=".16"/><path d="M-10-9L-29-6L-25-1L-31 1L-25 4L-28 8L-10 9Z" fill="${c}" stroke="#22183a" stroke-width="2.2" stroke-linejoin="round"/><path d="M17 0C15-10 4-15-5-14C-15-13-20-7-20 0C-20 7-15 13-5 14C4 15 15 10 17 0Z" fill="${c}" stroke="#22183a" stroke-width="2.2"/><path d="M-13-8Q0-13 9-6Q0-3-13-8ZM-13 8Q0 13 9 6Q0 3-13 8Z" fill="#22183a" opacity=".13"/><path d="M-13-7Q-2-3 9-6M-13 7Q-2 3 9 6" stroke="#22183a" stroke-width="1.6" fill="none"/><g class="pick"><path d="M24-4L34 0L24 4Z" fill="#f0a23a" stroke="#22183a" stroke-width="1.6"/><circle cx="19" r="8" fill="${c}" stroke="#22183a" stroke-width="2.2"/><path d="M13 0q2-3 4 0t4 0t4 0" stroke="#e8385f" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle cx="21" cy="-5.5" r="1.3" fill="#22183a"/><circle cx="21" cy="5.5" r="1.3" fill="#22183a"/></g></g>`;
+  const ballen=(x,y,w)=>`<g transform="translate(${x},${y}) rotate(${w})"><rect x="-29" y="-15" width="70" height="44" rx="8" fill="#22183a" opacity=".16"/><rect x="-35" y="-22" width="70" height="44" rx="7" fill="#e8c65a" stroke="#22183a" stroke-width="2.6"/><path d="M-15-22V22M15-22V22" stroke="#b98a2e" stroke-width="4"/><path d="M-29-10l8 4M-28 8l7-3M-7-12l11 3M-5 9l11-4M21-9l8 3M21 11l8-5M-8 0l9 2" stroke="#c9a53a" stroke-width="2.2" stroke-linecap="round"/></g>`;
+  let bd="";
+  for(let x=0;x<1440;x+=240)bd+=`<ellipse cx="${x+90}" cy="${x%480?40:62}" rx="70" ry="16" fill="#8acb68" opacity=".6"/><ellipse cx="${x+40}" cy="${x%480?490:458}" rx="80" ry="15" fill="#8acb68" opacity=".6"/>`;
+  // Rand und Fahrspuren laufen ohne Naht über beide Kacheln
+  const linie=(h,rueck)=>{const p=[];for(let i=0;i<=120;i++)p.push(i*24+" "+h[i%60]);return (rueck?p.reverse():p).join("L");};
+  const wo=[112.5,115.3,115.1,113.1,111.3,110.9,111.1,110.4,108.0,104.8,103.1,104.7,109.2,114.4,117.3,116.6,113.2,109.6,107.7,107.7,108.2,107.8,106.4,105.6,107.0,110.9,115.4,117.9,116.7,112.3,107.5,104.7,104.9,106.9,108.7,109.1,108.9,109.6,112.0,115.2,116.9,115.3,110.8,105.6,102.7,103.4,106.8,110.4,112.3,112.3,111.8,112.2,113.6,114.4,113.0,109.1,104.6,102.1,103.3,107.7],wu=[414.5,416.5,415.2,413.9,415.1,417.7,417.9,414.1,408.8,406.3,407.5,409.7,409.6,407.5,407.0,410.4,415.7,418.7,417.5,414.6,413.7,415.1,415.8,413.1,408.0,404.7,405.7,409.1,411.2,410.4,409.5,411.5,416.2,419.7,418.8,415.0,411.9,412.0,413.1,411.9,407.8,404.3,404.9,409.1,412.9,413.6,412.4,412.8,416.0,419.3,419.0,414.8,410.2,408.9,410.2,410.7,408.4,405.3,405.4,409.5],s1=[190.5,192.0,192.7,192.6,191.9,191.0,190.2,190.0,190.3,191.1,192.2,193.1,193.5,193.0,191.7,189.6,187.1,184.6,182.5,181.3,181.0,181.6,182.9,184.4,185.8,186.7,187.0,186.7,186.1,185.6,185.5,186.0,187.4,189.3,191.6,193.7,195.3,196.0,195.6,194.4,192.5,190.3,188.4,187.0,186.4,186.4,186.8,187.3,187.6,187.3,186.3,184.9,183.2,181.7,180.7,180.7,181.6,183.4,185.8,188.3],s2=[338.5,340.5,341.8,342.4,342.1,341.1,339.7,337.9,336.1,334.6,333.3,332.6,332.3,332.4,332.9,333.5,334.2,334.8,335.4,335.8,336.1,336.5,336.8,337.2,337.8,338.3,338.9,339.3,339.4,339.2,338.5,337.4,336.0,334.3,332.6,331.1,330.2,329.8,330.3,331.5,333.3,335.7,338.2,340.5,342.4,343.5,343.7,342.9,341.3,338.9,336.1,333.4,330.9,329.1,328.2,328.3,329.4,331.2,333.5,336.1];
+  let weg=`<path d="M${linie(wo)}L${linie(wu,1)}Z" fill="#d6b98c"/><path d="M${linie(wo)}M${linie(wu)}" stroke="#a8875a" stroke-width="5" fill="none"/><path d="M${linie(s1)}M${linie(s2)}" stroke="#c8a878" stroke-width="26" fill="none"/><path d="M${linie(s1)}M${linie(s2)}" stroke="#bd9b69" stroke-width="12" fill="none" opacity=".6"/>`;
+  let zz=7;const zf=()=>(zz=(zz*16807)%2147483647)/2147483647;
+  for(let i=0;i<46;i++){const x=(zf()*1440).toFixed(0),y=(125+zf()*272).toFixed(0),q=3+zf()*5;bd+=i%3?`<ellipse cx="${x}" cy="${y}" rx="${q.toFixed(1)}" ry="${(q*.7).toFixed(1)}" fill="${i%2?"#bfa078":"#e6cfa6"}"/>`:`<path d="M${x} ${y}q-3-7-7-9M${x} ${y}q0-8 1-12M${x} ${y}q3-7 7-8" stroke="#86a552" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;}
+  // Zäune mit Schatten
+  for(const y of [92,430]){weg+=`<path d="M0 ${y+6}H2880" stroke="#22183a" stroke-width="9" opacity=".14"/><path d="M0 ${y}H2880" stroke="#22183a" stroke-width="10"/><path d="M0 ${y}H2880" stroke="#b98a58" stroke-width="5.5"/>`;for(let x=36;x<1440;x+=120)bd+=`<circle cx="${x}" cy="${y}" r="9" fill="#8b6239" stroke="#22183a" stroke-width="2.4"/><circle cx="${x-1.5}" cy="${y-1.5}" r="4" fill="#c79a68"/>`;}
+  for(const [x,y,g] of [[70,38,1.05],[395,30,.8],[640,44,1.1],[1010,34,.9],[1290,40,1.15],[210,486,1],[560,478,.75],[880,490,1.1],[1180,482,.85]])bd+=busch(x,y,g);
+  for(const [x,y,c] of [[165,52,"#fff"],[182,30,"#ff9eb5"],[300,60,"#ff9eb5"],[500,24,"#fff"],[520,55,"#c9a3f0"],[780,28,"#ff9eb5"],[800,58,"#fff"],[1130,60,"#c9a3f0"],[1150,30,"#fff"],[60,478,"#ff9eb5"],[85,500,"#fff"],[380,470,"#c9a3f0"],[405,495,"#ff9eb5"],[700,470,"#fff"],[725,498,"#ff9eb5"],[1040,468,"#ff9eb5"],[1250,474,"#fff"],[1395,500,"#c9a3f0"]])bd+=blume(x,y,c);
+  bd+=huhn(270,34,20,"#fff")+huhn(345,66,160,"#c9743c")+huhn(905,46,-20,"#fff")+huhn(470,488,190,"#fff")+huhn(1010,490,10,"#c9743c")+huhn(1080,476,150,"#fff")+ballen(850,26,-6)+ballen(1320,482,8)+ballen(330,490,-8);
+  $("pBoden").innerHTML=weg+bd+'<g transform="translate(1440,0)">'+bd+'</g>';
   const ICON={
-    apfel:'<circle r="13" fill="#e8385f" stroke="#22183a" stroke-width="2.4"/><path d="M0-13q8-6 12 0" fill="#4f8a4f" stroke="#22183a" stroke-width="2"/>',
-    karotte:'<path d="M-14 0 L10-9 L10 9 Z" fill="#e8873d" stroke="#22183a" stroke-width="2.4"/><path d="M10-8l9-4M10 0h10M10 8l9 4" stroke="#4f8a4f" stroke-width="3.5" stroke-linecap="round"/>',
-    heu:'<rect x="-16" y="-16" width="32" height="32" rx="4" fill="#e3c14e" stroke="#22183a" stroke-width="2.4"/><path d="M-16-6h32M-16 6h32M-5-16v32M6-16v32" stroke="#c9a53a" stroke-width="2"/>',
-    eimer:'<circle r="15" fill="#8d93b3" stroke="#22183a" stroke-width="2.4"/><circle r="8" fill="#e3c14e"/>',
-    gras:'<path d="M-12 2q-3-16 1-22M-3 2q0-18 2-24M5 2q3-18 8-22" fill="none" stroke="#4f8a4f" stroke-width="4.5" stroke-linecap="round"/>'
+    apfel:'<ellipse cx="4" cy="6" rx="15" ry="13" fill="#22183a" opacity=".18"/><path d="M0-9C-7-17-18-10-16 2C-15 13-6 17 0 13C6 17 15 13 16 2C18-10 7-17 0-9Z" fill="#e8385f" stroke="#22183a" stroke-width="2.4"/><path d="M-10-5q2-5 6-5" stroke="#ffb3c4" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M0-9q0-7 4-10" stroke="#6a4a2b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M3-14q8-7 14-1q-7 6-14 1z" fill="#5aa85a" stroke="#22183a" stroke-width="1.8"/>',
+    karotte:'<g transform="rotate(-20)"><ellipse cx="2" cy="9" rx="22" ry="7" fill="#22183a" opacity=".18"/><path d="M12-2q12-12 17-9M12 0q14-4 20 0M12 2q12 10 16 10" stroke="#22183a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M12-2q12-12 17-9M12 0q14-4 20 0M12 2q12 10 16 10" stroke="#5aa85a" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M-26 1Q-6-12 11-9Q17 0 11 9Q-6 10-26 1Z" fill="#f08a3c" stroke="#22183a" stroke-width="2.4"/><path d="M-6-6v5M3-8v5M-1 7v-4" stroke="#c96420" stroke-width="2" stroke-linecap="round"/></g>',
+    heu:'<ellipse cx="4" cy="8" rx="27" ry="19" fill="#22183a" opacity=".18"/><path d="M-25 4C-30-8-18-12-14-16C-4-24 6-20 12-17C24-16 28-6 25 3C28 14 14 18 6 17C-6 22-22 16-25 4Z" fill="#e8c65a" stroke="#22183a" stroke-width="2.4"/><path d="M-18-4l14 6M-12-12l9 10M2-16l2 12M16-11l-9 9M20 3l-14-2M10 13l-5-10M-8 14l5-9M-20 7l13-4" stroke="#b98a2e" stroke-width="2.2" stroke-linecap="round"/><path d="M-8-6l7 3M8-6l-3 5M4 7l-3-4" stroke="#fff0b0" stroke-width="2.2" stroke-linecap="round"/>',
+    eimer:'<ellipse cx="4" cy="7" rx="20" ry="18" fill="#22183a" opacity=".18"/><circle r="19" fill="#5b8dd6" stroke="#22183a" stroke-width="2.4"/><circle r="14.5" fill="#3f6aa8" stroke="#22183a" stroke-width="1.6"/><circle r="13" fill="#d9b45c"/><g fill="#a87b32"><circle cx="-5" cy="-4" r="2"/><circle cx="4" cy="-6" r="2"/><circle cx="6" cy="3" r="2"/><circle cx="-2" cy="5" r="2"/><circle cx="-8" cy="3" r="1.6"/><circle cx="1" cy="0" r="1.6"/></g><path d="M-19 0Q-20 18 0 23Q20 18 19 0" stroke="#22183a" stroke-width="5" fill="none"/><path d="M-19 0Q-20 18 0 23Q20 18 19 0" stroke="#c9cdd6" stroke-width="2.2" fill="none"/>',
+    gras:'<ellipse cx="3" cy="6" rx="22" ry="12" fill="#22183a" opacity=".16"/><g fill="none" stroke-linecap="round"><path d="M0 6Q-16 2-23-8M0 6Q-10-6-12-18M0 6Q0-10 2-21M0 6Q10-6 14-17M0 6Q16 0 23-7M0 6Q-14 10-21 7M0 6Q14 10 21 8" stroke="#22183a" stroke-width="8"/><path d="M0 6Q-16 2-23-8M0 6Q0-10 2-21M0 6Q16 0 23-7M0 6Q14 10 21 8" stroke="#4f9a45" stroke-width="4.6"/><path d="M0 6Q-10-6-12-18M0 6Q10-6 14-17M0 6Q-14 10-21 7" stroke="#79c45f" stroke-width="4.6"/></g><circle cx="-12" cy="-18" r="4" fill="#fff" stroke="#22183a" stroke-width="1.4"/><circle cx="14" cy="-17" r="4" fill="#ff9eb5" stroke="#22183a" stroke-width="1.4"/>'
   };
   const ARTEN=["apfel","karotte","heu","eimer","gras"];
   const ZIEL=8;
-  let foods,spawnT,geschafft,phase,puky,maryy,dir,endT,endeGezeigt,essen,lunge,blasen,off;
+  let foods,spawnT,geschafft,phase,puky,maryy,dir,endT,endeGezeigt,essen,lunge,blasen,off,geh=0,kopfW=0;
   function hud(){$("pZahl").textContent=geschafft+" / "+ZIEL;}
   function reset(){foods=[];spawnT=1.3;geschafft=0;phase="bereit";puky=260;maryy=260;dir=0;endT=0;endeGezeigt=false;essen=null;lunge=0;blasen={p:{text:"",rest:0}};off=0;
     $("pFeld").innerHTML="";$("pStart").hidden=false;$("pSieg").hidden=true;$("pAus").hidden=true;hud();zeichne(0);}
@@ -444,8 +468,8 @@ const PUK=(()=>{
       puky=Math.max(OBEN,Math.min(UNTEN,puky));
       maryy+=(puky-maryy)*Math.min(1,dt*4);
       for(const f of foods){f.x-=tempo()*dt;
-        if(!f.erledigt&&f.x<=PX+58&&f.x>PX-26){ if(Math.abs(f.y-puky)<38){f.erledigt=true;essen=f;phase="verloren";endT=0;blasen.p={text:"Mampf, mampf!",rest:3};} }
-        if(!f.erledigt&&f.x<PX-30){f.erledigt=true;f.ok=true;geschafft++;hud();blasen.p={text:zufall(["Brrr!","Nein, Puk!","Weiter!"]),rest:1.1};
+        if(!f.erledigt&&f.x<=PX+100&&f.x>PX-26){ if(Math.abs(f.y-puky)<38){f.erledigt=true;essen=f;phase="verloren";endT=0;blasen.p={text:"Mampf, mampf!",rest:3};} }
+        if(!f.erledigt&&f.x<PX-30){f.erledigt=true;f.ok=true;geschafft++;hud();blasen.p={text:zufall(["Brrr!","Nein, Puk!","Weiter!"]),rest:1.5};
           if(geschafft>=ZIEL){phase="sieg";endT=0;}}
       }
       foods=foods.filter(f=>{if(f.x<-130){f.g.remove();return false;}return true;});
@@ -458,19 +482,26 @@ const PUK=(()=>{
   }
   function zeichne(dt){
     const T=performance.now()/1000,laufen=phase==="laufen";
-    $("pBoden").setAttribute("transform","translate("+(-(off%140)).toFixed(1)+",0)");
+    $("pBoden").setAttribute("transform","translate("+(-(off%1440)).toFixed(1)+",0)");
     let px=PX, py=puky;
-    if(essen){px=PX+lunge*(essen.x-PX)*0.6;py=puky+lunge*(essen.y-puky)*0.6;}
-    const wig=laufen?Math.sin(T*10)*1.5:0;
-    $("pPuk").setAttribute("transform","translate("+px.toFixed(1)+","+(py+wig).toFixed(1)+")");
-    $("pMary").setAttribute("transform","translate("+(PX+135).toFixed(1)+","+maryy.toFixed(1)+")");
-    $("pSeil").setAttribute("d","M"+(PX+135-14)+" "+maryy+"Q"+(PX+90)+" "+((maryy+py)/2)+" "+(px+104)+" "+py);
-    for(const f of foods){f.g.setAttribute("transform","translate("+f.x.toFixed(1)+","+f.y.toFixed(1)+")");if(f.ok)f.g.setAttribute("opacity",.4);
+    if(essen){px=PX+lunge*(essen.x-PX-112);py=puky+lunge*(essen.y-puky);}
+    geh+=dt*(laufen?tempo()/24:0);
+    // Puk dreht den Kopf gierig zum Futter; beim Ziehen am Halfter folgt er Mary
+    const lecker=foods.filter(f=>!f.erledigt&&f.x>PX+60&&f.x<PX+420).sort((a,b)=>a.x-b.x)[0];
+    let zielW=0; if(essen)zielW=Math.sin(T*9)*5; else if(laufen){ if(lecker)zielW=Math.max(-34,Math.min(34,Math.atan2(lecker.y-puky,lecker.x-PX-44)*57.3)); zielW=zielW*(dir?0.35:1)+dir*16; }
+    kopfW+=(zielW-kopfW)*Math.min(1,dt*7); kopfOben("po",kopfW); gehOben("po",geh,laufen?1:0); schweifOben("po",Math.sin(T*2.3)*9+Math.sin(T*5.1)*3);
+    $("pPuk").setAttribute("transform","translate("+px.toFixed(1)+","+py.toFixed(1)+") rotate("+(laufen?Math.sin(geh)*0.9+dir*3:0).toFixed(1)+")");
+    const mx=PX+194+(essen?lunge*(essen.x-PX-112):0), my=essen?maryy+lunge*(essen.y-maryy)*0.8:maryy, sw=laufen?Math.sin(geh*1.1)*8:0;
+    $("pMary").setAttribute("transform","translate("+mx.toFixed(1)+","+my.toFixed(1)+") rotate("+(dir*14).toFixed(0)+") scale(1.22)");
+    $("pmF1").setAttribute("transform","translate("+sw.toFixed(1)+",0)");$("pmF2").setAttribute("transform","translate("+(-sw).toFixed(1)+",0)");$("pmArm").setAttribute("transform","translate("+(-sw*0.6).toFixed(1)+",0)");
+    const w=kopfW/57.3,rx=px+44+60*Math.cos(w),ry=py+60*Math.sin(w),hx=mx-33,hy=my+20,sd="M"+rx.toFixed(1)+" "+ry.toFixed(1)+"Q"+((rx+hx)/2).toFixed(1)+" "+((ry+hy)/2+(dir||essen?2:13)).toFixed(1)+" "+hx.toFixed(1)+" "+hy.toFixed(1);
+    $("pSeil").setAttribute("d",sd);$("pSeil2").setAttribute("d",sd);
+    for(const f of foods){f.g.setAttribute("transform","translate("+f.x.toFixed(1)+","+f.y.toFixed(1)+") scale("+(f===essen?Math.max(0,1.15-endT*0.7):1.15).toFixed(2)+")");if(f.ok)f.g.setAttribute("opacity",.4);
       // Warnung: wenn Futter nahe und fast auf Puks Höhe
-      if(!f.erledigt&&f.x<PX+360&&f.x>PX&&Math.abs(f.y-puky)<70){ if(!f.g.querySelector(".w")){const w=document.createElementNS(NS,"g");w.setAttribute("class","w");w.innerHTML='<circle cy="-30" r="13" fill="#fff" stroke="#e8385f" stroke-width="3"/><text y="-23" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="22" fill="#e8385f">!</text>';f.g.appendChild(w);} }
+      if(!f.erledigt&&f.x<PX+360&&f.x>PX&&Math.abs(f.y-puky)<70){ if(!f.g.querySelector(".w")){const w=document.createElementNS(NS,"g");w.setAttribute("class","w");w.innerHTML='<circle cy="-40" r="13" fill="#fff" stroke="#e8385f" stroke-width="3"/><text y="-32" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="22" fill="#e8385f">!</text>';f.g.appendChild(w);} }
       else { const w=f.g.querySelector(".w"); if(w)w.remove(); }
     }
-    zeigeBlase("pBP",blasen.p,px,py-54,dt);
+    zeigeBlase("pBP",blasen.p,phase==="verloren"?px:mx,(phase==="verloren"?py-58:my-34),dt);
   }
   return {reset,los,tick,setDir};
 })();
@@ -565,13 +596,7 @@ const NASH=(()=>{
 
 // ================= Spiel 3: Die Herde =================
 const HERDE=(()=>{
-  const DEF=[
-    {id:"puk",name:"Puk",o:{k:"#36313f",m:"#1b1826",gr:1.05,br:53}},
-    {id:"nash",name:"Nash",o:{k:"#fbfbfd",m:"#d4d6df",gr:1.0,br:38}},
-    {id:"scotty",name:"Scotty",o:{k:"#b5793f",m:"#5a3a1f",gr:0.72,br:32,fluffy:true}},
-    {id:"runa",name:"Runa",o:{k:"#c68a52",m:"#3a2a18",gr:0.84,br:32,fluffy:true}},
-    {id:"sophie",name:"Sophie",o:{k:"#7a4a2b",m:"#3a2416",gr:1.14,br:45}}
-  ];
+  const DEF=[["puk","Puk"],["nash","Nash"],["scotty","Scotty"],["runa","Runa"],["sophie","Sophie"]].map(([id,name])=>({id,name,o:FELLE[id]}));
   const NAME={}; DEF.forEach(d=>NAME[d.id]=d.name);
   // Sophie und Runa schnappen nach ALLEN ausser Puk. (Nash/Scotty vertragen sich mit allen ausser diesen beiden.)
   const BEISSER=["sophie","runa"];
@@ -584,16 +609,18 @@ const HERDE=(()=>{
   }
   // Zwei getrennte Balken: Balken A (3 Plaetze), Balken B (2 Plaetze). Nachbarn nur innerhalb eines Balkens.
   const SPOTS=[{x:200,bal:0},{x:380,bal:0},{x:560,bal:0},{x:820,bal:1},{x:1000,bal:1}];
-  const OY=236;            // Pferd-Mittelpunkt (im rechten Winkel zur Wand)
+  const NASE=150, OY=250;  // alle Nasen gleich weit vom Balken, im rechten Winkel zur Wand
+  const platzY=id=>NASE+122*FELLE[id].gr;
   const NACHBARN=[[0,1],[1,2],[3,4]];
-  const HEIM={}; DEF.forEach((d,i)=>HEIM[d.id]={x:250+i*175,y:476});
-  let spotOf,sel,phase,snap,pos,konfPaare,blasen;
+  const HEIM={}; DEF.forEach((d,i)=>HEIM[d.id]={x:250+i*175,y:506});
+  let spotOf,sel,phase,snap,pos,konfPaare,blasen,uhr=0;
   // Plaetze: Pfosten + senkrechter Stellplatz + Treffer-Rahmen + Klickflaeche
-  $("hSpots").innerHTML=SPOTS.map((p,i)=>`<g transform="translate(${p.x},0)"><rect x="-4" y="120" width="8" height="30" fill="#9c7b4f" stroke="#22183a" stroke-width="2"/><rect id="hSlot${i}" x="-50" y="${OY-86}" width="100" height="160" rx="16" fill="none" stroke="#9c7b4f" stroke-width="3.5" stroke-dasharray="8 8"/><rect id="hRing${i}" x="-62" y="${OY-90}" width="124" height="168" rx="18" fill="none" stroke="#e8385f" stroke-width="0"/><rect id="hHit${i}" x="-62" y="${OY-92}" width="124" height="176" fill="#000" opacity="0.001" style="cursor:pointer"/></g>`).join("");
-  // Pferde (im rechten Winkel = nach oben gedreht), Name aufrecht darunter
-  $("hFeld").innerHTML=DEF.map(d=>`<g id="hP_${d.id}" style="cursor:pointer"><rect id="hSel_${d.id}" x="-60" y="-94" width="120" height="176" rx="16" fill="none" stroke="#ffd54a" stroke-width="5" opacity="0"/><circle r="54" fill="#000" opacity="0.001"/><g transform="rotate(-90)">${pferdOben(d.o)}</g><text y="100" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="17" fill="#22183a" stroke="#fffdf5" stroke-width="3.5" paint-order="stroke">${d.name}</text></g>`).join("");
+  const halme=(w)=>{let t="",z=w*97+13;const q=()=>(z=(z*16807)%2147483647)/2147483647;for(let i=0;i<44;i++){const x=-50+q()*100,y=166+q()*188,a=q()*3.14;t+=`M${x.toFixed(0)} ${y.toFixed(0)}l${(Math.cos(a)*15).toFixed(0)} ${(Math.sin(a)*15).toFixed(0)}`;}return t;};
+  $("hSpots").innerHTML=SPOTS.map((p,i)=>`<g transform="translate(${p.x},0)"><path d="M-58 168Q-62 152-44 154Q0 146 44 154Q62 152 60 170Q66 260 59 344Q60 362 42 359Q0 368-42 360Q-62 362-59 344Q-65 260-58 168Z" fill="#e6c872" opacity=".85"/><path d="${halme(i+1)}" stroke="#c39a3c" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><path d="${halme(i+7)}" stroke="#fbe7a6" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    <rect id="hSlot${i}" x="-60" y="150" width="120" height="214" rx="18" fill="none" stroke="#8a6a44" stroke-width="3" stroke-dasharray="9 9" opacity=".65"/><rect id="hRing${i}" x="-68" y="142" width="136" height="230" rx="22" fill="none" stroke="#e8385f" stroke-width="0"/><g fill="none" stroke="#22183a"><circle cy="126" r="7" stroke-width="5.5"/><circle cy="126" r="7" stroke="#c9cdd6" stroke-width="2.6"/></g><rect id="hHit${i}" x="-70" y="140" width="140" height="232" fill="#000" opacity="0.001" style="cursor:pointer"/></g>`).join("");
+  $("hFeld").innerHTML=DEF.map(d=>{const g=d.o.gr,w=d.o.br+16;return `<g id="hP_${d.id}" style="cursor:pointer"><rect id="hSel_${d.id}" x="${-w}" y="${(-122*g).toFixed(0)}" width="${2*w}" height="${(214*g).toFixed(0)}" rx="26" fill="#fff6c8" fill-opacity=".5" stroke="#ffb300" stroke-width="5" opacity="0"/><circle r="54" fill="#000" opacity="0.001"/><path id="hSeil_${d.id}" d="" fill="none" stroke="#22183a" stroke-width="5" stroke-linecap="round"/><path id="hSeil2_${d.id}" d="" fill="none" stroke="#f2e2bd" stroke-width="2.4" stroke-linecap="round"/><g transform="rotate(-90)">${pferdOben("h_"+d.id,d.o)}</g><g transform="translate(0,${(70*g+17).toFixed(0)})"><rect x="${-d.name.length*5.5-13}" y="-14" width="${d.name.length*11+26}" height="25" rx="7" fill="#fffdf5" stroke="#22183a" stroke-width="2.2"/><text y="5" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="17" fill="#22183a">${d.name}</text></g></g>`;}).join("");
   $("hBlasen").innerHTML=blaseHTML("hBx");
-  $("hFx").innerHTML=`<g id="hBite" opacity="0"><circle r="20" fill="#ffd54a" stroke="#e8385f" stroke-width="3"/><path d="M-13-4l5 9 5-9 5 9 5-9" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M-13 6l5-9 5 9 5-9 5 9" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>`;
+  $("hFx").innerHTML=`<g id="hBite" opacity="0"><path d="M4-34L15-20L38-31L36-15L64-14L46-1L62 12L36 13L35 29L14 20L0 36L-12 20L-36 30L-36 13L-63 11L-46-1L-61-15L-35-15L-36-31L-13-20Z" fill="#ffd54a" stroke="#e8385f" stroke-width="3" stroke-linejoin="round"/><text y="7" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#c9234a">Schnapp!</text></g>`;
   DEF.forEach(d=>$("hP_"+d.id).addEventListener("click",()=>waehle(d.id)));
   SPOTS.forEach((p,i)=>$("hHit"+i).addEventListener("click",()=>klickPlatz(i)));
   function belegung(){const b=[null,null,null,null,null];for(const id in spotOf)if(spotOf[id]!=null)b[spotOf[id]]=id;return b;}
@@ -614,7 +641,7 @@ const HERDE=(()=>{
     for(let i=0;i<5;i++)$("hRing"+i).setAttribute("stroke-width",rot.has(i)?5:0);
     const platziert=DEF.filter(d=>spotOf[d.id]!=null).length;
     $("hZahl").textContent=platziert+" / 5";
-    if(konfPaare.length){const k=konfPaare[0];snap={ag:k.ag,opfer:k.opfer,t:1.1};blasen={rest:2.6,text:NAME[k.ag]+" schnappt nach "+NAME[k.opfer]+"!",sp:k.si};}
+    if(konfPaare.length){const k=konfPaare[0];snap={ag:k.ag,opfer:k.opfer,t:1.5};blasen={rest:2.6,text:NAME[k.ag]+" schnappt nach "+NAME[k.opfer]+"!",sp:k.si};}
     if(platziert===5&&konfPaare.length===0){phase="sieg";$("hSiegText").textContent="Alle fünf stehen friedlich am Balken.";$("hSieg").hidden=false;}
   }
   function reset(){
@@ -627,19 +654,30 @@ const HERDE=(()=>{
   }
   function los(){$("hStart").hidden=true;phase="laufen";}
   function tick(dt){
-    if(snap.t>0)snap.t-=dt;
-    for(const d of DEF){const si=spotOf[d.id];const zx=si!=null?SPOTS[si].x:HEIM[d.id].x;const zy=si!=null?OY:HEIM[d.id].y;
+    for(const d of DEF){const si=spotOf[d.id];const zx=si!=null?SPOTS[si].x:HEIM[d.id].x;const zy=si!=null?platzY(d.id):HEIM[d.id].y;
       pos[d.id].x+=(zx-pos[d.id].x)*Math.min(1,dt*8);pos[d.id].y+=(zy-pos[d.id].y)*Math.min(1,dt*8);}
     zeichne(dt);
   }
   function zeichne(dt){
-    for(const d of DEF){let x=pos[d.id].x,y=pos[d.id].y,kipp=0;
-      if(snap.ag===d.id&&snap.t>0){const op=snap.opfer;const dir=Math.sign((pos[op]?pos[op].x:x)-x)||1;const w=Math.sin(snap.t*22);x+=dir*(12+w*9);kipp=dir*10;}
-      $("hP_"+d.id).setAttribute("transform","translate("+x.toFixed(1)+","+y.toFixed(1)+") rotate("+kipp.toFixed(1)+")");}
-    // Biss sichtbar: zwischen Angreifer und Opfer
-    if(snap.ag&&snap.t>0&&pos[snap.ag]&&pos[snap.opfer]){const ax=pos[snap.ag].x,ox=pos[snap.opfer].x;const bx=ax+(ox-ax)*0.42,by=OY-6+Math.sin(snap.t*22)*3;$("hBite").setAttribute("opacity",Math.max(0,Math.min(1,snap.t*2)));$("hBite").setAttribute("transform","translate("+bx.toFixed(1)+","+by.toFixed(1)+") scale("+(0.9+Math.abs(Math.sin(snap.t*22))*0.3).toFixed(2)+")");}
+    uhr+=dt;
+    const steht=id=>id&&spotOf[id]!=null&&Math.hypot(SPOTS[spotOf[id]].x-pos[id].x,platzY(id)-pos[id].y)<12;
+    const beisst=snap.t>0&&steht(snap.ag)&&steht(snap.opfer); if(beisst||!snap.ag||spotOf[snap.ag]==null||spotOf[snap.opfer]==null)snap.t=Math.max(0,snap.t-dt);
+    const stoss=beisst?Math.max(0,Math.sin(Math.min(1,(1.5-snap.t)/1.5)*Math.PI*3)):0;
+    DEF.forEach((d,n)=>{let x=pos[d.id].x,y=pos[d.id].y,kopf=Math.sin(uhr*0.9+n*2)*5,h="h_"+d.id;
+      const si=spotOf[d.id],zx=si!=null?SPOTS[si].x:HEIM[d.id].x,zy=si!=null?platzY(d.id):HEIM[d.id].y,weg=Math.hypot(zx-x,zy-y);
+      const maul=beisst&&snap.ag===d.id;
+      if(maul){const r=Math.sign(pos[snap.opfer].x-x)||1;kopf=r*(28+stoss*34);x+=r*stoss*40;}
+      else if(beisst&&snap.opfer===d.id){const r=Math.sign(x-pos[snap.ag].x)||1;kopf=r*(18+stoss*14);x+=r*(6+stoss*10);}
+      $(h+"Maul").setAttribute("opacity",maul?1:0);
+      kopfOben(h,kopf); gehOben(h,uhr*13+n,Math.min(1,weg/60)); schweifOben(h,Math.sin(uhr*(1.7+n*0.23)+n)*11);
+      $("hP_"+d.id).setAttribute("transform","translate("+x.toFixed(1)+","+y.toFixed(1)+")");
+      // Strick vom Halfter zum Ring am Balken
+      let sd=""; if(si!=null&&weg<14){const g=d.o.gr,w=(kopf-90)/57.3,a=60*g*Math.cos(w),b=-44*g+60*g*Math.sin(w),zx2=SPOTS[si].x-x,zy2=131-y;sd="M"+a.toFixed(1)+" "+b.toFixed(1)+"Q"+((a+zx2)/2+9).toFixed(1)+" "+((b+zy2)/2).toFixed(1)+" "+zx2.toFixed(1)+" "+zy2.toFixed(1);}
+      $("hSeil_"+d.id).setAttribute("d",sd);$("hSeil2_"+d.id).setAttribute("d",sd);
+    });
+    if(beisst){const ax=pos[snap.ag].x,ox=pos[snap.opfer].x;$("hBite").setAttribute("opacity",stoss>0.45?1:0);$("hBite").setAttribute("transform","translate("+(ax+(ox-ax)*0.56).toFixed(1)+",136) rotate("+((ox>ax?1:-1)*-8)+") scale("+(0.9+stoss*0.45).toFixed(2)+")");}
     else $("hBite").setAttribute("opacity",0);
-    if(blasen){blasen.rest-=dt;const an=blasen.rest>0&&blasen.text;if(an){const sp=blasen.sp!=null?blasen.sp:2;const kx=SPOTS[sp]?SPOTS[sp].x:600;zeigeBlase("hBx",{text:blasen.text,rest:99,farbe:"#e8385f"},kx,OY-96,0);}else $("hBx").setAttribute("opacity",0);}
+    if(blasen){blasen.rest-=dt;const an=blasen.rest>0&&blasen.text;if(an){const sp=blasen.sp!=null?blasen.sp:2;const kx=SPOTS[sp]?SPOTS[sp].x:600;zeigeBlase("hBx",{text:blasen.text,rest:99,farbe:"#e8385f"},kx,86,0);}else $("hBx").setAttribute("opacity",0);}
   }
   return {reset,los,tick};
 })();
@@ -752,7 +790,12 @@ function halt(btn,d){const el=$(btn);const an=e=>{e.preventDefault();PUK.setDir(
 halt("pHoch",-1);halt("pRunter",1);
 // Nash-Knopf
 $("nLos").addEventListener("click",()=>SPIELE.nash.los());
-$("nKnopf").addEventListener("click",()=>SPIELE.nash.aktion());
+// Spielknöpfe reagieren sofort beim Berühren, nicht erst beim Loslassen; "click" bleibt für Tastatur und Vorlesehilfen
+function sofort(id,tu){const el=$(id);let zuletzt=-1e9;
+  el.addEventListener("pointerdown",e=>{if(e.button)return;zuletzt=performance.now();tu();});
+  el.addEventListener("click",e=>{if(e.detail===0&&performance.now()-zuletzt>700)tu();});
+  el.addEventListener("contextmenu",e=>e.preventDefault());}
+sofort("nKnopf",()=>SPIELE.nash.aktion());
 $("nNochmal").addEventListener("click",()=>SPIELE.nash.reset());
 $("nNochmal2").addEventListener("click",()=>SPIELE.nash.reset());
 $("nZurueck").addEventListener("click",()=>zeige("titel"));
@@ -762,7 +805,7 @@ $("hNochmal").addEventListener("click",()=>HERDE.reset());
 $("hZurueck").addEventListener("click",()=>zeige("titel"));
 $("bCar").addEventListener("click",()=>BOGEN.waehle("carina"));
 $("bMar").addEventListener("click",()=>BOGEN.waehle("mary"));
-$("bKnopf").addEventListener("click",()=>BOGEN.schiessen());
+sofort("bKnopf",()=>BOGEN.schiessen());
 $("bNochmal").addEventListener("click",()=>BOGEN.reset());
 $("bNochmal2").addEventListener("click",()=>BOGEN.reset());
 $("bZurueck2").addEventListener("click",()=>zeige("titel"));
@@ -776,7 +819,7 @@ addEventListener("keyup",e=>{ if(aktiv==="puk"&&(e.key==="ArrowUp"||e.key==="Arr
 function schleife(t){const dt=Math.min(0.05,(t-letzte)/1000||0);letzte=t;if(SPIELE[aktiv])SPIELE[aktiv].tick(dt);requestAnimationFrame(schleife);}
 requestAnimationFrame(schleife);
 
-$("buehneFig").innerHTML='<g transform="translate(150,255) scale(1.05)">'+figurCarina("bc")+'</g><g transform="translate(325,252) scale(-1.05,1.05)">'+figurNash("tn")+'</g><g transform="translate(640,255) scale(1.05)">'+figurMary("bm")+'</g><g transform="translate(835,250) scale(-1.2,1.2)">'+figurPuk("tp")+'</g>';
+$("buehneFig").innerHTML=startszene();
 }
 </script>
 </body>
