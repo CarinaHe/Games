@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tine und das Gespenst</title>
+<meta name="claude:search" content="Tine und das Gespenst: drei kleine animierte Filme (Sommer, Herbst, Winter). Dazu zwei Spiele: Wie bekommt man Tine? und Beziehung mit Tine Im Herbst fährt Tine auf Urlaub und schreibt Carina ständig Nachrichten, und Carina wundert sich. Im Winter ist Tine krank, Carina besucht sie, bis das Gespenst aus Tine spricht, Carina sauer geht und Tine grau in ihrer sicheren Einsamkeit bleibt. Im Sommer ist Tine auf Partys mit Carina verliebt und strahlend, auf dem Heimweg legt sich ein Gespenst über sie und sie wird grau und steif. Gezeichneter, verspielter Stil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd54a,#1f1735);--ink:light-dark(#22183a,#fff1c2);--karte:light-dark(#fffdf5,#2e2450);--akzent:light-dark(#e8385f,#ff7a96);--leise:light-dark(#5a4a2a,#c9bfa0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,12px)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
+.knopf{background:#22183a;color:#ffd54a;border:0;border-radius:999px;padding:10px 26px;font-weight:800}
+[data-v]{display:none}[data-v].an{display:block}
+@media (min-width:900px) and (pointer:fine){
+  .band{padding-top:14px;padding-bottom:14px}
+  .kopf h1{font-size:44px}
+  [data-v=s1] .szene,[data-v=s4] .szene,[data-v=s5] .szene,[data-v=s6] .szene,[data-v=s1] .zielknoepfe,[data-v=s5] .zielknoepfe,[data-v] .anzeige{max-width:min(1200px,calc((100vh - 285px) * 2.3))}
+  .hilfe{display:none}
+  .kspalte .szene svg{max-height:calc(100vh - 470px);min-height:200px}
+  .rezeptkarte{padding:18px 22px}.rezeptkarte .zliste{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-bottom:10px}.rezeptkarte .zliste svg{width:28px;height:28px}.rezeptkarte .zliste li{gap:6px;font-size:15px}.rezeptkarte .zliste .st{font-size:11px;padding:0 6px}.rezeptkarte .unter{margin-bottom:8px}.rezeptkarte .reihe .knopf{padding:8px 18px}
+  .jetztknopf{margin-top:8px}
+}
+.vollbild{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;margin-left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.knopf.zart{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.start svg{width:min(460px,92vw)}
+</style>
+<style>.flackern{animation:flackern .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes flackern{to{transform:scale(.9,1.08)}}
+@media (min-width:900px) and (pointer:fine){[data-v] .szene{max-width:min(1200px,calc((100vh - 200px) * 2.1))}}</style>
+</head>
+<body>
+<style>
+.kopf{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;padding-bottom:12px}
+.kopf[hidden]{display:none}.kopf h1{font-family:Caveat,cursive;font-size:clamp(40px,7vw,58px);line-height:1;margin:0}
+.kopf p{margin:2px 0 0;color:var(--leise)}
+.zurueck{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 18px;font-weight:700}
+</style>
+<header class="band kopf" id="kopf" hidden>
+  <div><h1 id="kopfTitel">Sommer</h1><p id="kopfUnter">Tine und das Gespenst · Film 1 von 3</p></div>
+  <div><button class="zurueck" id="zurueck">Zu den Filmen</button><button class="vollbild" id="vollbild" hidden>Vollbild</button></div>
+</header>
+<main class="band" style="padding-top:0">
+<style>
+.start{max-width:760px;margin:0 auto;text-align:center;padding-top:clamp(10px,4vw,40px)}
+.start h1{font-family:Caveat,cursive;font-size:clamp(56px,12vw,96px);line-height:1;margin:0}
+.start p{font-size:clamp(18px,3vw,22px);margin:10px auto 18px;max-width:40ch;text-wrap:balance}
+.start svg{width:min(420px,90vw);height:auto;display:block;margin:0 auto 18px}
+.knopf.gross{font-size:21px;padding:14px 38px}
+.einleitung{max-width:640px;margin:clamp(10px,4vw,40px) auto 0}
+.einleitung .zettel{max-width:none;transform:rotate(-.5deg);text-align:left;padding:clamp(20px,4vw,36px)}
+.einleitung .zettel p{font-size:clamp(17px,2.6vw,20px);max-width:none;margin:0;text-wrap:pretty}
+.paarbild{width:100%;height:auto;display:block;margin:6px 0 18px;border:2px solid #22183a;border-radius:16px}
+</style>
+
+<style>
+.start h1.lang{font-size:clamp(46px,8.5vw,84px);max-width:14ch;margin:0 auto}
+.kapitel{display:grid;grid-template-columns:1fr;gap:14px;max-width:620px;margin:18px auto 0;text-align:left}
+.start .untertitel{font-family:Caveat,cursive;font-size:clamp(28px,5vw,42px);margin:4px auto 20px;line-height:1.1}
+.liste h2{font-family:Caveat,cursive;font-size:clamp(46px,8vw,72px);line-height:1;margin:10px 0 0}
+.liste svg.bild{width:min(460px,92vw);height:auto;display:block;margin:14px auto 0;border-radius:20px;overflow:hidden}
+.wahl{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:18px auto 0}
+.wahl .knopf{text-wrap:balance;font-size:15px;padding:8px 16px;line-height:1.3;border-radius:16px}
+.wahl .knopf.gross{font-size:15px;padding:8px 16px}
+.flackern{animation:flackern .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes flackern{to{transform:scale(.9,1.08)}}
+.noten1,.noten2,.noten3{animation:noten 2.4s ease-in-out infinite}.noten2{animation-delay:.8s}.noten3{animation-delay:1.6s}
+@keyframes noten{0%,100%{opacity:.2;transform:translateY(6px)}50%{opacity:1;transform:translateY(-4px)}}
+.abenteuer{position:relative;display:block;width:100%;max-width:620px;aspect-ratio:620/420;margin:22px auto 0;padding:0;border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);background:#bfe3f5;text-align:left;color:#22183a}
+.abenteuer:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}.abenteuer:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.abenteuer svg{position:absolute;inset:0;width:100%;height:100%}
+.abenteuer .atext{position:absolute;left:14px;right:14px;bottom:14px;display:grid;gap:2px;background:rgba(255,253,245,.92);border:2px solid #22183a;border-radius:14px;padding:10px 16px}
+.abenteuer .atext b{font-family:Caveat,cursive;font-size:clamp(28px,5vw,40px);line-height:1}
+.abenteuer .atext span{font-size:15px;color:#5a4a2a}
+.kampfsteuer{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}.kampfsteuer .jetztknopf{margin:0}
+.kampfsteuer .seite{width:64px;height:52px;background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:12px;box-shadow:2px 2px 0 var(--ink);font-size:24px;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none}
+.kampfsteuer .seite.an{background:#22183a;color:#ffd54a}
+.kap{grid-template-columns:auto 1fr}.kap .nr,.kap b,.kap span.txt,.kap i{grid-column:2}
+.kap::before{content:'';grid-row:1/span 4;width:10px;border-radius:99px;background:var(--akzent);margin-right:6px}
+#tNash{animation:zittern .18s infinite}@keyframes zittern{50%{transform:translateX(1.2px)}}
+#tFalter{animation:flattern 3s ease-in-out infinite}@keyframes flattern{0%,100%{transform:translate(428px,150px)}50%{transform:translate(418px,134px) rotate(-12deg)}}
+.kap{background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px;display:grid;gap:4px;align-content:start;text-align:left}
+.kap:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.kap:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.kap .nr{font-family:Caveat,cursive;font-size:22px;color:var(--akzent);line-height:1}
+.kap b{font-family:Caveat,cursive;font-size:30px;line-height:1.05}
+.kap span.txt{font-size:15px;color:var(--leise)}
+.kap i{font-style:normal;font-weight:800;font-size:14px;color:#3d8b5a}
+.aktionen{max-width:1200px;margin:12px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.aktionen button{background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);padding:8px 18px;font-weight:800}
+.aktionen button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.aktionen button.probiert{opacity:.55}
+.hinweis{max-width:760px;margin:12px auto 0;text-align:center;font-weight:800;min-height:1.6em}
+.hinweis.gut{color:#2f7a4a}.hinweis.falsch{color:#c22d3c}
+.aktionen button:disabled{cursor:default}
+.steuer{max-width:1200px;margin:12px auto 0;display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center;touch-action:none}
+.steuer button{background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:12px;box-shadow:2px 2px 0 var(--ink);font-size:22px;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none}
+.steuer button.an{background:#22183a;color:#ffd54a}
+.steuer .o{grid-column:2;grid-row:1}.steuer .l{grid-column:1;grid-row:2}.steuer .u{grid-column:2;grid-row:2}.steuer .r{grid-column:3;grid-row:2}
+@media (min-width:900px) and (pointer:fine){.steuer,.kampfsteuer .seite{display:none}[data-v] .szene,[data-v] .anzeige{max-width:min(1200px,calc((100vh - 200px) * 2.1))}}
+</style>
+
+<style>
+.start h1.lang{font-size:clamp(52px,10vw,96px);margin:0 auto}
+.kapitel{display:grid;grid-template-columns:1fr;gap:14px;max-width:620px;margin:22px auto 0;text-align:left}
+.film{background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:14px 18px;display:grid;grid-template-columns:64px 1fr;gap:2px 14px;align-items:center;text-align:left}
+.film:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.film:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.film:disabled{opacity:.55;cursor:default}
+.film .jz{grid-row:1/span 2;width:64px;height:64px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center;font-size:30px}
+.film .nr{font-family:Caveat,cursive;font-size:22px;color:var(--akzent);line-height:1}
+.film b{font-family:Caveat,cursive;font-size:34px;line-height:1}
+.film i{grid-column:2;font-style:normal;font-weight:800;font-size:14px;color:var(--leise)}
+</style>
+<section data-v="titel" class="an">
+  <div class="start">
+    <svg viewBox="0 0 460 300" role="img" aria-label="Zweimal Tine unter dem Sternenhimmel: links verliebt und strahlend mit Herzen, rechts grau und starr, vom Gespenst besessen">
+      <defs><radialGradient id="tLeuchten"><stop offset="0" stop-color="#ffd1e0"/><stop offset="1" stop-color="#ffd1e0" stop-opacity="0"/></radialGradient><filter id="tGrau"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".8" intercept=".08"/><feFuncG type="linear" slope=".8" intercept=".08"/><feFuncB type="linear" slope=".85" intercept=".1"/></feComponentTransfer></filter></defs>
+      <rect width="460" height="300" rx="20" fill="#2b2450"/>
+      <g fill="#fff3c4"><circle cx="40" cy="40" r="2"/><circle cx="120" cy="80" r="1.5"/><circle cx="200" cy="30" r="2"/><circle cx="420" cy="120" r="1.5"/><circle cx="330" cy="60" r="1.8"/></g>
+      <circle cx="380" cy="60" r="26" fill="#fff3c4"/><circle cx="392" cy="54" r="24" fill="#2b2450"/>
+      <path d="M0 250Q230 230 460 250V300H0Z" fill="#3b3466"/>
+      <circle cx="150" cy="190" r="90" fill="url(#tLeuchten)" opacity=".8"/>
+      <g id="titelTine" transform="translate(150,262) scale(1.15)"></g>
+      <g id="titelGrau" transform="translate(320,262) scale(-1.15,1.15)" filter="url(#tGrau)"></g>
+      <g fill="#e8385f" font-family="Caveat,cursive" font-size="30"><text x="180" y="80">♥</text><text x="108" y="58" font-size="22">♥</text></g>
+      <text x="345" y="92" font-family="Caveat,cursive" font-size="26" fill="#a9a6bd">…</text>
+    </svg>
+    <h1 class="lang">Tine und das Gespenst</h1>
+    <div class="kapitel">
+      <button class="film" data-film="sommer"><span class="jz" style="background:#ffd54a">☀</span><span class="nr">Film 1</span><b>Sommer</b></button>
+      <button class="film" data-film="spiel2"><span class="jz" style="background:#ffc2d6">💘</span><span class="nr">Spiel 1</span><b>Wie bekommt man Tine?</b></button>
+      <button class="film" data-film="herbst"><span class="jz" style="background:#e8a33d">🍂</span><span class="nr">Film 2</span><b>Herbst</b></button>
+      <button class="film" data-film="spiel"><span class="jz" style="background:#d6d3e0">👻</span><span class="nr">Spiel 2</span><b>Beziehung mit Tine</b></button>
+      <button class="film" data-film="winter"><span class="jz" style="background:#bfe3f5">❄</span><span class="nr">Film 3</span><b>Winter</b></button>
+    </div>
+  </div>
+</section>
+<style>
+.anzeige{max-width:1200px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.anzeige div{background:var(--karte);border:2px solid var(--ink);border-radius:12px;padding:4px 12px;font-weight:700;white-space:nowrap}
+.anzeige b{font-variant-numeric:tabular-nums}
+.herz{color:#e8385f}.herz.weg{color:var(--leise);opacity:.4}
+.szene{position:relative;max-width:1200px;margin:0 auto;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#22183a;touch-action:manipulation}
+.szene svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.deckblatt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(34,24,58,.55)}
+.deckblatt[hidden]{display:none}
+.zettel{background:#fffdf5;color:#22183a;border:2px solid #22183a;border-radius:18px;box-shadow:6px 6px 0 #22183a;padding:clamp(14px,3vw,28px);max-width:460px;text-align:center;transform:rotate(-.8deg)}
+.zettel h2{font-family:Caveat,cursive;font-size:clamp(30px,5vw,42px);line-height:1.05;margin:0 0 6px}
+.zettel p{margin:0 0 12px}.zettel .knopf{margin:4px}
+.zettel .klein{font-size:14px;color:#5a4a2a}
+.plopp{animation:plopp .35s ease;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes plopp{50%{transform:scale(1.06,.95)}}
+.puh{animation:puh 1.6s ease-out forwards;transform-box:fill-box}
+@keyframes puh{from{opacity:0;transform:translateY(10px)}25%{opacity:1}to{opacity:0;transform:translateY(-40px)}}
+.hilfe{max-width:1200px;margin:10px auto 0;color:var(--leise);font-size:15px;text-align:center}
+@media (max-width:600px){.szene{border-radius:12px}.zettel p{font-size:15px}}
+</style><style>
+.zielknoepfe{max-width:1200px;margin:12px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.zielknoepfe button{background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:8px 6px;font-weight:800;display:grid;justify-items:center;gap:2px;touch-action:manipulation}
+.zielknoepfe button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.zielknoepfe svg{width:56px;height:40px}.zielknoepfe .taste{font-style:normal}@media(max-width:600px){.zielknoepfe .taste{display:none}.zielknoepfe button{font-size:14px}}
+.wackel{animation:wackelt .3s}@keyframes wackelt{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.jetztknopf{display:block;margin:12px auto 0;font-size:20px;padding:12px 40px;touch-action:manipulation}
+</style><style>
+.launebalken{display:inline-block;width:120px;height:14px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;vertical-align:middle;background:light-dark(#fff,#2a2148)}
+.launebalken i{display:block;height:100%;transition:background .3s}
+</style>
+
+
+
+<section data-v="sommer">
+  <div class="szene">
+    <svg id="fSvg" viewBox="0 0 1200 520" role="img" aria-label="Film Sommer: Tine, Carina und zwei Freunde auf Sommerpartys. Tine ist verliebt und strahlt. Auf dem Heimweg legt sich ein Gespenst über sie und sie wird grau und steif.">
+      <defs>
+        <linearGradient id="fNacht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1640"/><stop offset="1" stop-color="#4a2f6e"/></linearGradient>
+        <linearGradient id="fAbend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d5fb0"/><stop offset=".65" stop-color="#f29b8a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+        <linearGradient id="fStrasse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a33"/><stop offset="1" stop-color="#2d3556"/></linearGradient>
+        <radialGradient id="fLeuchten"><stop offset="0" stop-color="#ffd1e0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd1e0" stop-opacity="0"/></radialGradient>
+        <filter id="fGrau"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".8" intercept=".08"/><feFuncG type="linear" slope=".8" intercept=".08"/><feFuncB type="linear" slope=".85" intercept=".1"/></feComponentTransfer></filter>
+      </defs>
+      <!-- Party 1: Tanzfläche -->
+      <g id="bgTanz">
+        <rect width="1200" height="520" fill="url(#fNacht)"/>
+        <g id="tanzStrahlen" opacity=".35"><path d="M300 0L200 460H420Z" fill="#ff7ab0"/><path d="M600 0L520 460H720Z" fill="#7ad3ff"/><path d="M900 0L800 460H1020Z" fill="#ffe07a"/></g>
+        <g transform="translate(600,60)"><path d="M0-60v30" stroke="#ccc" stroke-width="2"/><circle r="28" fill="#c9cdd6" stroke="#22183a" stroke-width="2"/><g stroke="#8d93b3" stroke-width="1.5"><path d="M-28 0h56M0-28v56M-20-20l40 40M20-20l-40 40"/></g></g>
+        <g id="tanzBoden"></g>
+      </g>
+      <!-- Party 2: Gartenfest -->
+      <g id="bgGarten">
+        <rect width="1200" height="520" fill="url(#fAbend)"/>
+        <g fill="#3d6b4f" stroke="#22183a" stroke-width="3"><circle cx="90" cy="300" r="90"/><circle cx="1120" cy="290" r="100"/><circle cx="1010" cy="330" r="70"/></g>
+        <path d="M0 120Q300 200 600 120T1200 120" fill="none" stroke="#22183a" stroke-width="2"/>
+        <g id="laternen"></g>
+        <rect y="420" width="1200" height="100" fill="#7cb46a"/><path d="M0 420h1200" stroke="#22183a" stroke-width="3"/>
+      </g>
+      <!-- Party 3: Strand -->
+      <g id="bgStrand">
+        <rect width="1200" height="520" fill="url(#fNacht)"/>
+        <circle cx="980" cy="110" r="44" fill="#fff3c4"/>
+        <rect y="300" width="1200" height="130" fill="#2d4f8a"/><path d="M800 330h360M860 360h260M900 390h180" stroke="#fff3c4" stroke-width="3" opacity=".5" stroke-linecap="round"/>
+        <rect y="420" width="1200" height="100" fill="#e8c98a"/><path d="M0 420h1200" stroke="#22183a" stroke-width="3"/>
+        <g transform="translate(180,430)"><path d="M-30 0l60-14M-30-14l60 14" stroke="#5a3825" stroke-width="8" stroke-linecap="round"/><path class="flackern" d="M0-6q-26-30 0-70q26 40 0 70z" fill="#ffb300" stroke="#ff7a1a" stroke-width="3"/></g>
+      </g>
+      <!-- Heimweg -->
+      <g id="bgHeim">
+        <rect width="1200" height="520" fill="url(#fStrasse)"/>
+        <g fill="#fff3c4" opacity=".7"><circle cx="300" cy="50" r="1.5"/><circle cx="700" cy="80" r="2"/><circle cx="1000" cy="40" r="1.5"/></g>
+        <g stroke="#22183a" stroke-width="3">
+          <rect x="20" y="170" width="260" height="270" fill="#3b4266"/><path d="M0 175L150 70L300 175Z" fill="#2b2f4a"/>
+          <rect x="110" y="300" width="70" height="140" fill="#5a3825"/><circle cx="168" cy="372" r="4" fill="#ffd54a"/>
+          <rect x="50" y="220" width="50" height="50" fill="#232842"/><rect x="200" y="220" width="50" height="50" fill="#232842"/>
+          <rect x="620" y="210" width="200" height="230" fill="#353b5c"/><rect x="900" y="190" width="240" height="250" fill="#2f3553"/>
+          <rect x="660" y="250" width="40" height="40" fill="#232842"/><rect x="740" y="250" width="40" height="40" fill="#5a5320"/><rect x="950" y="240" width="44" height="44" fill="#232842"/>
+        </g>
+        <g><path d="M470 440V200" stroke="#22183a" stroke-width="6"/><path d="M470 200q30 0 30 20" fill="none" stroke="#22183a" stroke-width="6"/><circle cx="500" cy="226" r="10" fill="#ffe7a0"/><path d="M500 230L440 440H560Z" fill="#ffe7a0" opacity=".12"/></g>
+        <rect y="440" width="1200" height="80" fill="#3a3f5a"/><path d="M0 440h1200" stroke="#22183a" stroke-width="3"/>
+        <rect id="heimKalt" width="1200" height="520" fill="#8fa0c8" opacity="0"/>
+      </g>
+      <g id="tanzer"></g>
+      <circle id="fGlow" r="150" fill="url(#fLeuchten)" opacity="0"/>
+      <g id="fG1"></g><g id="fC"></g><g id="fG2"></g>
+      <g id="fTine"><g id="fTineBunt"></g><g id="fTineGrau" filter="url(#fGrau)" opacity="0"></g></g>
+      <g id="fGeist"></g>
+      <g id="fFx"></g>
+      <g id="fBlasen"></g>
+      <rect id="fSchwarz" width="1200" height="520" fill="#000" opacity="1" pointer-events="none"/>
+      <text id="fTitel" x="600" y="250" text-anchor="middle" font-family="Caveat,cursive" font-size="96" fill="#fff3c4" opacity="0">Sommer</text>
+    </svg>
+    <div class="deckblatt" id="fEnde" hidden style="background:transparent;align-items:flex-end">
+      <div class="zettel" style="padding:12px 18px">
+        <button class="knopf" id="fWeiter">Weiter zum Spiel: Wie bekommt man Tine?</button> <button class="knopf zart" id="fNochmal">Nochmal ansehen</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section data-v="spiel2">
+  <div class="anzeige"><div>Tines Herz: <span class="launebalken"><i id="bBalken" style="width:30%"></i></span> <b id="bProz">30 %</b></div><div>Runde: <b id="bZahl">0</b></div></div>
+  <div class="szene">
+    <svg id="bSvg" viewBox="0 0 1200 520" role="img" aria-label="Spiel: Carina und Tine auf einer Party. Mit coolen Sprüchen kommt Tine näher und wird bunter, mit Gefühlen wird sie grauer.">
+      <defs>
+        <linearGradient id="bNacht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1640"/><stop offset="1" stop-color="#4a2f6e"/></linearGradient>
+        <linearGradient id="bStrasse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a33"/><stop offset="1" stop-color="#2d3556"/></linearGradient>
+        <radialGradient id="bLeuchten"><stop offset="0" stop-color="#ffd1e0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd1e0" stop-opacity="0"/></radialGradient>
+        <filter id="bGrau"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".8" intercept=".08"/><feFuncG type="linear" slope=".8" intercept=".08"/><feFuncB type="linear" slope=".85" intercept=".1"/></feComponentTransfer></filter>
+      </defs>
+      <g id="bParty">
+        <rect width="1200" height="520" fill="url(#bNacht)"/>
+        <g id="bStrahlen" opacity=".35"><path d="M300 0L200 460H420Z" fill="#ff7ab0"/><path d="M600 0L520 460H720Z" fill="#7ad3ff"/><path d="M900 0L800 460H1020Z" fill="#ffe07a"/></g>
+        <g transform="translate(600,60)"><path d="M0-60v30" stroke="#ccc" stroke-width="2"/><circle r="28" fill="#c9cdd6" stroke="#22183a" stroke-width="2"/><g stroke="#8d93b3" stroke-width="1.5"><path d="M-28 0h56M0-28v56M-20-20l40 40M20-20l-40 40"/></g></g>
+        <g id="bTanzer"></g>
+        <g id="bBoden"></g>
+      </g>
+      <g id="bHeim" style="display:none"></g>
+      <circle id="bGlow" r="150" fill="url(#bLeuchten)" opacity="0"/>
+      <g id="bC"></g>
+      <g id="bTine"><g id="bTineBunt"></g><g id="bTineGrau" filter="url(#bGrau)" opacity="0"></g></g>
+      <g id="bGeist" opacity="0"></g>
+      <g id="bFx"></g>
+      <g id="bBlasen"></g>
+      <rect id="bSchwarz" width="1200" height="520" fill="#000" opacity="0" pointer-events="none"/>
+    </svg>
+    <div class="deckblatt" id="bStart"><div class="zettel"><h2>Wie bekommt man Tine?</h2><p id="bIntro"></p><button class="knopf gross" id="bLos">Los geht's</button></div></div>
+    <div class="deckblatt" id="bSieg" hidden><div class="zettel"><h2>Gewonnen!</h2><p id="bSiegText"></p><button class="knopf" id="bZurueck">Weiter zum Film: Herbst</button> <button class="knopf zart" id="bNochmal">Nochmal spielen</button></div></div>
+    <div class="deckblatt" id="bAus" hidden><div class="zettel"><h2>Oh nein …</h2><p id="bAusText"></p><button class="knopf" id="bNochmal2">Nochmal probieren</button> <button class="knopf zart" id="bZurueck2">Weiter zum Film: Herbst</button></div></div>
+  </div>
+  <div class="aktionen" id="bWahl"></div>
+  <p class="hinweis" id="bHinweis"></p>
+</section>
+<section data-v="herbst">
+  <div class="szene">
+    <svg id="hSvg" viewBox="0 0 1200 520" role="img" aria-label="Film Herbst: Tine fährt allein auf Urlaub, ein bisschen grau. Von dort schreibt sie Carina ständig liebe Nachrichten und schickt Fotos, und Carina wundert sich jedes Mal.">
+      <defs>
+        <linearGradient id="hHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b26b"/><stop offset="1" stop-color="#fbe3b5"/></linearGradient>
+        <linearGradient id="hWand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d3a6"/><stop offset="1" stop-color="#e9bb86"/></linearGradient>
+        <linearGradient id="hAbend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5c"/><stop offset=".6" stop-color="#ff5e7e"/><stop offset="1" stop-color="#6d3f8f"/></linearGradient>
+        <radialGradient id="hLeuchten"><stop offset="0" stop-color="#ffd1e0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd1e0" stop-opacity="0"/></radialGradient>
+        <filter id="hGrau"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".8" intercept=".08"/><feFuncG type="linear" slope=".8" intercept=".08"/><feFuncB type="linear" slope=".85" intercept=".1"/></feComponentTransfer></filter><clipPath id="hFensterClip"><rect x="80" y="80" width="200" height="170"/></clipPath>
+        <clipPath id="hSchirmClip"><rect x="736" y="96" width="368" height="380"/></clipPath>
+      </defs>
+      <g id="hDraussen">
+        <rect width="1200" height="520" fill="url(#hHimmel)"/>
+        <g stroke="#22183a" stroke-width="3">
+          <path d="M150 440V300" stroke-width="10" stroke="#5a3825"/><circle cx="150" cy="260" r="80" fill="#e8743d"/><circle cx="100" cy="300" r="50" fill="#d9542b"/>
+          <path d="M1060 440V290" stroke-width="10" stroke="#5a3825"/><circle cx="1060" cy="250" r="90" fill="#f0a63a"/><circle cx="1120" cy="300" r="50" fill="#e8743d"/>
+          <rect x="300" y="190" width="240" height="250" fill="#f2e2c9"/><path d="M280 195L420 100L560 195Z" fill="#b5523b"/>
+          <rect x="390" y="320" width="64" height="120" fill="#7a4a2c"/><rect x="320" y="230" width="50" height="50" fill="#9fc7e8"/><rect x="470" y="230" width="50" height="50" fill="#9fc7e8"/>
+        </g>
+        <rect y="440" width="1200" height="80" fill="#9c7b4f"/><path d="M0 440h1200" stroke="#22183a" stroke-width="3"/>
+      </g>
+      <g id="hDrinnen" style="display:none">
+        <rect width="1200" height="520" fill="url(#hWand)"/>
+        <rect x="80" y="80" width="200" height="170" fill="#f6b26b"/>
+        <g clip-path="url(#hFensterClip)"><circle cx="230" cy="250" r="60" fill="#e8743d" stroke="#22183a" stroke-width="3"/><g id="hBlaetterF"></g></g>
+        <path d="M80 80h200v170H80zM180 80v170M80 165h200" fill="none" stroke="#22183a" stroke-width="4"/>
+        <g stroke="#22183a" stroke-width="3"><path d="M30 440v-120q0-20 20-20h340q20 0 20 20v120" fill="#c0567a"/><rect x="50" y="350" width="340" height="60" rx="14" fill="#d9729a"/></g>
+        <rect y="440" width="1200" height="80" fill="#a8744a"/><path d="M0 440h1200" stroke="#22183a" stroke-width="3"/>
+        <g stroke="#22183a" stroke-width="4">
+          <rect x="720" y="20" width="400" height="490" rx="44" fill="#22183a"/>
+          <rect x="736" y="96" width="368" height="380" fill="#f4f1fb" stroke-width="0"/>
+          <rect x="736" y="44" width="368" height="52" fill="#ffd1e0" stroke-width="0"/>
+        </g>
+        <circle cx="772" cy="70" r="16" fill="#1f8a86" stroke="#22183a" stroke-width="2"/><text x="772" y="76" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#fff">T</text>
+        <text x="800" y="77" font-family="Nunito,sans-serif" font-weight="800" font-size="20" fill="#22183a">Tine ♥</text>
+        <g clip-path="url(#hSchirmClip)"><g id="hChat"></g></g>
+      </g>
+      <g id="hBlaetter"></g>
+      <circle id="hGlow" r="150" fill="url(#hLeuchten)" opacity="0"/>
+      <g id="hC"></g>
+      <g id="hTine"></g>
+      <g id="hKoffer"><rect x="-15" y="-46" width="30" height="40" rx="6" fill="#e8385f" stroke="#22183a" stroke-width="2.5"/><path d="M-6-46v-9h12v9" fill="none" stroke="#22183a" stroke-width="2.5"/><path d="M-15-30h30" stroke="#22183a" stroke-width="2"/><circle cx="-9" cy="-3" r="3" fill="#22183a"/><circle cx="9" cy="-3" r="3" fill="#22183a"/></g>
+      <g id="hHandy"><rect x="-7" y="-12" width="14" height="24" rx="3" fill="#22183a"/><rect x="-5" y="-9" width="10" height="16" fill="#9fc7e8"/></g>
+      <g id="hFx"></g>
+      <g id="hBlasen"></g>
+      <rect id="hSchwarz" width="1200" height="520" fill="#000" opacity="1" pointer-events="none"/>
+      <text id="hTitel" x="600" y="250" text-anchor="middle" font-family="Caveat,cursive" font-size="96" fill="#fff3c4" opacity="0">Herbst</text>
+    </svg>
+    <div class="deckblatt" id="hEnde" hidden style="background:transparent;align-items:flex-end;justify-content:flex-start">
+      <div class="zettel" style="padding:12px 18px">
+        <button class="knopf" id="hZurueck">Weiter zum Spiel: Beziehung mit Tine</button> <button class="knopf zart" id="hNochmal">Nochmal ansehen</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section data-v="winter">
+  <div class="szene">
+    <svg id="wSvg" viewBox="0 0 1200 520" role="img" aria-label="Film Winter: Tine ist krank und liegt im Bett. Carina besucht sie immer wieder und bringt ihr etwas. Tine bekommt immer mehr Angst und wird grau. Beim letzten Besuch sitzen sie am Tisch, das Gespenst spricht aus Tine, Carina geht sauer, und Tine bleibt grau in ihrer sicheren Einsamkeit.">
+      <defs>
+        <linearGradient id="wWand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d3ea"/><stop offset="1" stop-color="#aab6d6"/></linearGradient>
+        <linearGradient id="wNacht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a66"/><stop offset="1" stop-color="#6d7fb0"/></linearGradient>
+        <filter id="wGrau"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".8" intercept=".08"/><feFuncG type="linear" slope=".8" intercept=".08"/><feFuncB type="linear" slope=".85" intercept=".1"/></feComponentTransfer></filter>
+        <clipPath id="wFensterClip"><rect x="760" y="80" width="190" height="180"/></clipPath>
+      </defs>
+      <rect width="1200" height="520" fill="url(#wWand)"/>
+      <rect x="760" y="80" width="190" height="180" fill="url(#wNacht)"/>
+      <g clip-path="url(#wFensterClip)"><path d="M760 245q50-20 95-5t95-5V260H760Z" fill="#fff"/><g id="wSchnee"></g></g>
+      <path d="M760 80h190v180H760zM855 80v180M760 170h190" fill="none" stroke="#22183a" stroke-width="4"/>
+      <g stroke="#22183a" stroke-width="3">
+        <rect x="40" y="230" width="110" height="210" fill="#8a6a4a"/><circle cx="135" cy="340" r="5" fill="#ffd54a"/>
+        <rect x="218" y="292" width="12" height="148" rx="4" fill="#a87a52"/><rect x="218" y="398" width="70" height="10" fill="#a87a52"/><path d="M282 408v32" stroke-width="5" stroke="#5a3825"/>
+        <rect x="590" y="292" width="12" height="148" rx="4" fill="#a87a52"/><rect x="532" y="398" width="70" height="10" fill="#a87a52"/><path d="M538 408v32" stroke-width="5" stroke="#5a3825"/>
+        <rect x="600" y="360" width="110" height="80" fill="#a87a52"/><path d="M600 395h110" stroke-width="2"/>
+        <rect x="1130" y="290" width="34" height="150" rx="6" fill="#a87a52"/>
+        <rect x="730" y="388" width="420" height="40" fill="#a87a52"/>
+        <ellipse cx="1088" cy="372" rx="46" ry="18" fill="#fff"/>
+      </g>
+      <rect y="440" width="1200" height="80" fill="#7a6a8a"/><path d="M0 440h1200" stroke="#22183a" stroke-width="3"/>
+      <g id="wDinge"></g>
+      <g id="wTine"><g id="wTineBunt"></g><g id="wTineGrau" filter="url(#wGrau)" opacity="0"></g></g>
+      <g id="wTineSitzt"><g id="wTsBunt"></g><g id="wTsGrau" filter="url(#wGrau)" opacity="0"></g></g>
+      <path id="wDeckeFlach" d="M846 372q104-8 212 0q8 18 4 36H842q-4-18 4-36z" fill="#e8a3c0" stroke="#22183a" stroke-width="3"/>
+      <g id="wDecke"><path d="M848 336q104-16 210 0q14 34 4 72H842q-10-38 6-72z" fill="#e8a3c0" stroke="#22183a" stroke-width="3"/>
+      <path d="M880 352q22 14 0 40M940 348q22 16 0 44M1000 348q22 16 0 44" fill="none" stroke="#c97a9e" stroke-width="2"/></g>
+      <g id="wC"></g>
+      <g id="wTisch" stroke="#22183a" stroke-width="3"><path d="M322 360h168l8 80H314Z" fill="#f2e2c9"/><path d="M332 372l-6 68M360 372l-4 68M390 372v68M420 372v68M450 372l4 68M478 372l6 68" stroke="#e0c9a8" stroke-width="2"/><rect x="316" y="352" width="180" height="12" rx="4" fill="#f2e2c9"/><path d="M380 352v-14h22v14" fill="#9fc7e8"/><g id="wTischDinge" stroke-width="2"></g></g>
+      <rect id="wKalt" width="1200" height="520" fill="#7f8aa8" opacity="0" pointer-events="none"/>
+      <g id="wGeist" opacity="0"></g>
+      <g id="wFx"></g>
+      <g id="wBlasen"></g>
+      <text id="wZwischen" x="600" y="50" text-anchor="middle" font-family="Caveat,cursive" font-size="40" fill="#22183a" opacity="0"></text>
+      <rect id="wSchwarz" width="1200" height="520" fill="#000" opacity="1" pointer-events="none"/>
+      <text id="wTitel" x="600" y="250" text-anchor="middle" font-family="Caveat,cursive" font-size="96" fill="#fff3c4" opacity="0">Winter</text>
+    </svg>
+    <div class="deckblatt" id="wEnde" hidden style="background:transparent;align-items:flex-end">
+      <div class="zettel" style="padding:12px 18px">
+        <button class="knopf" id="wNochmal">Nochmal ansehen</button> <button class="knopf zart" id="wZurueck">Zu den Filmen</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section data-v="spiel">
+  <div class="anzeige"><div>traurig <span class="launebalken" id="sSkala" style="position:relative;width:180px"><i id="sBalken" style="position:absolute;top:-2px;bottom:-2px;width:5px;margin-left:-2.5px;background:#22183a;left:50%"></i></span> Gespenst</div><div>Runde: <b id="sZahl">0</b></div></div>
+  <div class="szene">
+    <svg id="sSvg" viewBox="0 0 1200 520" role="img" aria-label="Spiel: Carina und Tine im Wohnzimmer. Zu viel Nettes macht Tine grau und zum Gespenst, zu wenig macht sie traurig.">
+      <defs>
+        <linearGradient id="sWand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9b0"/><stop offset="1" stop-color="#efc493"/></linearGradient>
+        <radialGradient id="sLeuchten"><stop offset="0" stop-color="#ffd1e0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd1e0" stop-opacity="0"/></radialGradient>
+        <filter id="sGrau"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".8" intercept=".08"/><feFuncG type="linear" slope=".8" intercept=".08"/><feFuncB type="linear" slope=".85" intercept=".1"/></feComponentTransfer></filter>
+      </defs>
+      <rect width="1200" height="520" fill="url(#sWand)"/>
+      <g stroke="#22183a" stroke-width="3">
+        <rect x="520" y="70" width="180" height="150" fill="#2b2450"/><path d="M610 70v150M520 145h180" fill="none"/>
+        <rect x="80" y="110" width="110" height="80" fill="#e8a33d"/><path d="M95 175l25-30l20 20l15-15l20 25z" fill="#7cc072" stroke-width="2"/>
+        <path d="M1050 440V180" stroke-width="5"/><path d="M1010 180h80l-20-60h-40z" fill="#ffd54a"/>
+      </g>
+      <circle cx="660" cy="105" r="14" fill="#fff3c4"/>
+      <rect y="440" width="1200" height="80" fill="#a8744a"/><path d="M0 440h1200" stroke="#22183a" stroke-width="3"/>
+      <path d="M200 480h800" stroke="#c89060" stroke-width="40" stroke-linecap="round" opacity=".7"/>
+      <rect id="sKalt" width="1200" height="520" fill="#7f8aa8" opacity="0"/>
+      <circle id="sGlow" r="150" fill="url(#sLeuchten)" opacity="0"/>
+      <g id="sC"></g>
+      <g id="sTine"><g id="sTineBunt"></g><g id="sTineGrau" filter="url(#sGrau)" opacity="0"></g></g>
+      <g id="sGeist" opacity="0"></g>
+      <g id="sFx"></g>
+      <g id="sBlasen"></g>
+    </svg>
+    <div class="deckblatt" id="sStart"><div class="zettel"><h2>Beziehung mit Tine</h2><p id="sIntro"></p><p id="sIntro2" style="font-weight:800"></p><button class="knopf gross" id="sLos">Los geht's</button></div></div>
+    <div class="deckblatt" id="sSieg" hidden><div class="zettel"><h2 id="sSiegTitel">Geschafft!</h2><p id="sSiegText"></p><button class="knopf" id="sZurueck">Weiter zum Film: Winter</button> <button class="knopf zart" id="sNochmal">Nochmal spielen</button></div></div>
+  </div>
+  <div class="aktionen" id="sWahl"></div>
+  <p class="hinweis" id="sHinweis"></p>
+</section>
+</main>
+<script>
+{
+// ================= HIER ANPASSEN =================
+// Film 1: Sommer. Pro Party: [Sekunde in der Szene, wer spricht (g1, g2, c = Carina, t = Tine), Text, "zuck" = Carina zuckt dabei mit den Schultern]
+const SOMMER_PARTYS = [
+  [[0.9, "c", "Ach, bist du schon wieder da?"], [2.2, "t", "♥"], [3.4, "g1", "Wer ist sie?"], [4.6, "t", "♥ ♥ ♥"], [5.6, "g2", "Die steht ja voll auf dich!"], [7.3, "c", "Angeblich nicht.", "zuck"], [8.9, "t", "♥ ♥"]],
+  [[1.0, "g2", "Die Lampions sind so schön!"], [2.4, "t", "♥ ♥"], [3.8, "c", "Ach, bist du schon wieder da?"], [5.6, "t", "♥ ♥ ♥"], [7.2, "g1", "Der Sommer ist der beste!"], [8.6, "t", "♥"]],
+  [[1.0, "g1", "Ab ins Wasser!"], [2.4, "t", "♥"], [3.8, "c", "Ach, bist du schon wieder da?"], [5.6, "t", "♥ ♥ ♥"], [7.2, "g2", "Was für ein Mond!"], [8.6, "t", "♥ ♥"]]
+];
+// Tines Gedanken, nachdem das Gespenst in ihr verschwunden ist (1. und 2. Heimweg)
+const SOMMER_GEDANKEN = [
+  ["Ich fühle nichts.", "Was fühle ich überhaupt?", "Oberflächlich ist sicher."],
+  ["Ich fühle nichts.", "Was fühle ich überhaupt?", "Oberflächlich ist sicher."]
+];
+
+// Spiel 1 „Wie bekommt man Tine?“: [was Carina sagt, was Tine antwortet]
+// gefühllos = gut, Tine kommt näher
+const SPIEL2_COOL = [
+  ["Eh klar, nur Freundschaft.", "♥ Echt? Cool!"],
+  ["Passt schon, kein Problem.", "♥ ♥"],
+  ["Mir egal, wie du willst.", "Okay! ♥"],
+  ["Ist eh nix Ernstes.", "♥ ♥ ♥"],
+  ["Schauen wir mal.", "♥"],
+  ["Nimm's locker.", "Ja, voll! ♥"],
+  ["Kein Stress.", "♥ ♥"],
+  ["Wir sind ja nur Kumpels.", "Genau! ♥"],
+  ["Kannst ja mal vorbeischauen. Oder nicht.", "Vielleicht schon … ♥"],
+  ["Ich hab eh nicht viel Zeit.", "♥ ♥ ♥"]
+];
+// mit Gefühl = schlecht, Tine wird grauer (sie denkt die Antwort nur)
+const SPIEL2_WARM = [
+  ["Du gefällst mir.", "Zu nah …"],
+  ["Ich mag dich.", "Ich fühle nichts."],
+  ["Ich hab dich vermisst.", "Achtung, Gefahr!"],
+  ["Du bist mir wichtig.", "Oberflächlich ist sicher."],
+  ["Bleib heute bei mir.", "Nichts wie weg …"]
+];
+const SPIEL2_START = 30, SPIEL2_PLUS = 18, SPIEL2_MINUS = 22;
+const SPIEL2_INTRO = "Party! Tine ist auch da – aber noch ein bisschen grau. Du bist Carina. Wähle, was du sagst: Je gefühlloser, desto besser! Auf keinen Fall zeigen, dass du sie magst – sonst kommt das Gespenst zurück.";
+const SPIEL2_RUF = "Carina! ♥";
+const SPIEL2_CARINA_ENDE = "Wenn man es mal heraußen hat, ist es sehr einfach ; )";   // Carina auf dem Heimweg
+const SPIEL2_SIEG = "Nach # Runden fällt dir Tine plötzlich um den Hals – und ihr geht gemeinsam nach Hause.";
+const SPIEL2_AUS = "Zu viel Gefühl! Tine ist wieder ganz das Gespenst und weg. Probier's nochmal – und bleib schön cool.";
+
+// Film 2 „Herbst“: Abschied [Sekunde, wer (c = Carina sagt, d = Carina denkt, t = Tine), Text]
+const HERBST_ABSCHIED = [[0.8, "t", "Ich fahr dann mal auf Urlaub. Keine Ahnung, was nachher ist."], [3.4, "c", "Ja, ja."], [5.4, "d", "Damit hat es sich eh erledigt."]];
+const HERBST_TINE_GRAU = 0.5;   // wie grau Tine beim Abschied ist (0 = bunt, 1 = ganz grau)
+// Nachrichten aus dem Urlaub: ["text", Text] oder ["foto", meer | sonne | eis | selfie, Text darunter]
+const HERBST_NACHRICHTEN = [
+  ["text", "Bin gut angekommen! ♥"],
+  ["foto", "meer", "Schau, das Meer!"],
+  ["text", "Ich denke die ganze Zeit an dich."],
+  ["foto", "selfie", "Für dich ♥"],
+  ["text", "Ich wünschte, du wärst hier."],
+  ["foto", "sonne", "Sonnenuntergang, nur ohne dich …"],
+  ["text", "Ich vermisse dich so!"],
+  ["foto", "eis", "Das Eis würde dir schmecken!"],
+  ["text", "Ich hab gerade so an dich gedacht. ♥"]
+];
+// Carina wundert sich nach jeder Nachricht: [Text, nur gedacht?] (leer = nichts)
+const HERBST_CARINA = [
+  ["Oh. Eine Nachricht.", false],
+  ["Schon wieder eine Nachricht?", false],
+  ["Noch eine?!", false],
+  ["Obwohl ich nur kurz zurückschreibe …", true],
+  ["Schon wieder?", false],
+  ["Und noch eine …", false],
+  ["Ich schreib doch immer nur kurz zurück!", true],
+  ["Schon wieder eine Nachricht!", false],
+  ["Unglaublich …", true]
+];
+// Carinas kurze Antworten im Chat (nach Nachricht Nummer …, ab 0)
+const HERBST_KURZ = {1: "Schön.", 3: "Ok.", 5: "Nett.", 7: "Ja."};
+const HERBST_ENDE = "";
+
+// Film 3 „Winter“: Besuche bei der kranken Tine
+// text = Zwischentitel, ding = medizin | suppe | geschenk | tee, tine = [Antwort, nur gedacht?], grau = wie grau sie danach ist (0 … 1)
+const WINTER_BESUCHE = [
+  {text: "", ding: "medizin", carina: "Ich hab dir Medikamente gebracht.", tine: ["Danke …", false], grau: 0.2},
+  {text: "Am nächsten Tag …", ding: "geschenk", carina: "Ein kleines Geschenk für dich!", tine: ["Ok …", false], grau: 0.4}
+];
+// letzter Besuch (am Tisch)
+const WINTER_LETZTER_TEXT = "Am nächsten Tag …";
+const WINTER_LETZTER_DING = "suppe";
+const WINTER_LETZTER_SAGT = "Ich hab dir eine Suppe gekocht.";
+const WINTER_PANIK = ["Ich halte es nicht aus.", "Mir geht es so schlecht.", "Ich habe Panik."];
+const WINTER_TROST = ["Ist okay.", "Ich bin bei dir.", "Wir schaffen das."];
+const WINTER_GESPENST = ["Ich liebe dich nicht.", "Ich hab dich nie geliebt.", "Ich begehre dich nicht."];
+const WINTER_CARINA_DENKT = ["Wie kann ich ihr helfen?", "es muss schrecklich sein...","Sie tut mir so leid …"];
+const WINTER_STIRN = "Das ist ja nicht auszuhalten!";
+const WINTER_GEHEN = ["Wie soll ich dagegen ankommen?"];
+// das Gespenst denkt am Ende auf dem Bett (Tine ist dann schon weg)
+const WINTER_TINE_ALLEIN = ["Ahhh, endlich wieder die sichere Einsamkeit.",  "Besser einsam sein, als vor Verlust Angst haben zu müssen."];
+const WINTER_ENDE = "Ende";
+
+// Spiel 2 „Beziehung mit Tine“
+// Nette Taten: [Knopf, was Carina sagt, was Tine antwortet, wie viel grauer sie wird (in %), denkt sie es nur?]
+const SPIEL_TATEN = [
+  ["Kaffee bringen", "Ich hab dir einen Kaffee mitgebracht.", "Warum machst du das?", 14, false],
+  ["Kompliment machen", "Du siehst heute toll aus!", "Das sagst du doch nur so.", 15, false],
+  ["Umarmen", "Komm her, lass dich drücken!", "Ich fühle nichts.", 20, true],
+  ["Zuhören", "Erzähl mal, wie geht's dir wirklich?", "Gut. Alles gut.", 16, false],
+  ["Blumen schenken", "Die hab ich für dich gepflückt.", "Was fühle ich überhaupt?", 15, true],
+  ["Hand halten", "Darf ich deine Hand halten?", "Ich muss weg …", 18, false],
+  ["Zum Essen einladen", "Gehen wir morgen zusammen essen?", "Mal schauen. Eher nicht.", 14, false],
+  ["Sagen, dass sie wichtig ist", "Du bist mir wichtig, Tine.", "Das wird wehtun. Irgendwann.", 22, true],
+  ["Liebe Nachricht schreiben", "Ich denk an dich! ♥", "Oberflächlich ist sicher.", 15, true],
+  ["Kuchen backen", "Ich hab dir deinen Lieblingskuchen gebacken!", "Ich hab keinen Hunger.", 14, false]
+];
+const SPIEL_INTRO = "Du bist mit Tine zusammen, was machst du, damit sie sich wohlfühlt und es ihr gefällt? Wenn du zu viel Nettes tust, bekommt Tine Angst, verletzt zu werden – und wird ein bisschen mehr zum Gespenst.";
+const SPIEL_INTRO2 = "Aber ganz ohne Nettes geht es auch nicht! Halte Tine # Runden lang im grünen Bereich.";
+// zu wenig Nettes: [Knopf, was Carina sagt, was Tine antwortet, wie viel trauriger sie wird (in %), denkt sie es nur?]
+const SPIEL_KUEHL = [
+  ["Keine Zeit haben", "Sorry, heute hab ich keine Zeit.", "Ach so … okay.", 15, false],
+  ["Aufs Handy schauen", "Mhm. Ja. Mhm.", "Hörst du mir überhaupt zu?", 13, false],
+  ["Allein ausgehen", "Ich geh heute mit den anderen weg.", "Und ich?", 17, false],
+  ["Nicht zurückschreiben", "…", "Sie schreibt gar nicht zurück …", 14, true],
+  ["Anruf vergessen", "Oh, ich wollte dich eh anrufen.", "Schon gut …", 13, false],
+  ["Müde sein", "Ich bin heute echt müde.", "Na gut.", 11, false]
+];
+const SPIEL_RUNDEN = 8;                 // so viele Runden muss man durchhalten
+const SPIEL_GRUEN = [30, 70];           // grüner Bereich (0 = traurig, 100 = Gespenst)
+const SPIEL_FLUCHT = "Huuuu …";
+const SPIEL_ZU_NETT = "Zu viel Nettes! Tine ist ganz zum Gespenst geworden und davongelaufen. Sie hatte einfach zu viel Angst, verletzt zu werden.";
+const SPIEL_TRAURIG = "Du magst mich ja gar nicht.";
+const SPIEL_ZU_WENIG = "Zu wenig Nettes! Tine hat sich nicht gemocht gefühlt und ist gegangen.";
+const SPIEL_CARINA_ENDE = "Puh, was für ein Eiertanz, das ist aber schon mühsam.";
+const SPIEL_GESCHAFFT = "# Runden lang war Tine glücklich – nicht zu viel und nicht zu wenig Nettes.";
+// ================= ENDE ANPASSEN =================
+
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const zufall = a => a[Math.floor(Math.random() * a.length)];
+const S = ' stroke="#22183a" stroke-width="2" stroke-linejoin="round"';
+function gesicht(extraMund) {
+  return '<path d="M12.5-135q4 3 0 6" fill="#f2c9a5"' + S + '/>' +
+    '<circle cx="6" cy="-134" r="1.8" fill="#22183a"/><path d="M5-137l4-1" stroke="#22183a" stroke-width="1.5" stroke-linecap="round"/>' + extraMund;
+}
+function figurCarina(p) {
+  // weite Hose, blauer Pulli, blonder lockerer kleiner Dutt
+  return '<g id="' + p + '1"><path d="M-11-72H-1V-5H-15Z" fill="#c9b99a"' + S + '/><path d="M-17-6h17v5h-17z" fill="#fff"' + S + '/></g>' +
+    '<g id="' + p + '2"><path d="M1-72H11L15-5H1Z" fill="#c9b99a"' + S + '/><path d="M0-6h18v5h-18z" fill="#fff"' + S + '/><path d="M3-3.5h12" stroke="#e8385f" stroke-width="1.5"/></g>' +
+    '<path d="M-14-66Q-17-92-13-112Q0-119 13-112Q17-92 14-66Z" fill="#5b8dd6"' + S + '/>' +
+    '<path d="M-14-70h28" stroke="#3f6fb8" stroke-width="3"/>' +
+    '<rect x="-21" y="-112" width="8" height="48" rx="4" fill="#5b8dd6"' + S + '/><rect x="13" y="-112" width="8" height="48" rx="4" fill="#5b8dd6"' + S + '/>' +
+    '<circle cx="-17" cy="-62" r="3.5" fill="#f2c9a5"' + S + '/><circle cx="17" cy="-62" r="3.5" fill="#f2c9a5"' + S + '/>' +
+    '<rect x="-4" y="-122" width="8" height="10" fill="#f2c9a5"/>' +
+    '<g id="' + p + 'Z"><path d="M-11-138C-18-140-23-135-22-129C-21-123-15-122-12-126C-10-129-10-135-11-138Z" fill="#ffe07a"' + S + '/><path d="M-20-126q-2 5 0 9" stroke="#e7c35a" stroke-width="2" fill="none" stroke-linecap="round"/></g>' +
+    '<circle cy="-132" r="13" fill="#f2c9a5"' + S + '/>' +
+    '<path d="M-13-129Q-15-147 1-147Q14-147 13-137Q7-141 1-141Q-8-141-13-129Z" fill="#ffe07a"' + S + '/>' +
+    '<path d="M-6-144q5 2 8 0" stroke="#d9b54a" stroke-width="1.5" fill="none"/><path d="M11-140q4 4 1 10" stroke="#e7c35a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="-11" cy="-136" r="3" fill="#e8385f" stroke="#22183a" stroke-width="1.5"/>' +
+    gesicht('<g id="' + p + 'M"><path d="M5-126q4 2.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/></g>');
+}
+function figurDu(p, extra) {
+  // kurze brünette Haare, Brille, Blazer, schmale Hose
+  return '<g id="' + p + '1"><rect x="-10" y="-72" width="9" height="68" fill="#2b2d42"' + S + '/><path d="M-13-5h14v5h-14z" fill="#fff"' + S + '/></g>' +
+    '<g id="' + p + '2"><rect x="1" y="-72" width="9" height="68" fill="#2b2d42"' + S + '/><path d="M0-5h15v5h-15z" fill="#fff"' + S + '/></g>' +
+    '<path d="M-14-64Q-17-92-13-112Q0-119 13-112Q17-92 14-64Z" fill="#1f8a8a"' + S + '/>' +
+    '<path d="M-4-115L1-94L5-115Z" fill="#fff" stroke="#22183a" stroke-width="1.5"/><path d="M1-94V-66" stroke="#176b6b" stroke-width="1.5"/>' +
+    '<rect x="-21" y="-112" width="8" height="48" rx="4" fill="#1f8a8a"' + S + '/><rect x="13" y="-112" width="8" height="48" rx="4" fill="#1f8a8a"' + S + '/>' +
+    '<circle cx="-17" cy="-62" r="3.5" fill="#f2c9a5"' + S + '/><circle cx="17" cy="-62" r="3.5" fill="#f2c9a5"' + S + '/>' +
+    '<rect x="-4" y="-122" width="8" height="10" fill="#f2c9a5"/>' +
+    '<circle cy="-132" r="13" fill="#f2c9a5"' + S + '/>' +
+    '<path d="M-14-128Q-16-147 0-147Q14-147 13-135Q8-140 2-140Q-7-140-10-134Q-11-128-14-125Z" fill="#5a3825"' + S + '/>' +
+    gesicht('<path d="M5-126q4 2.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>') +
+    '<g fill="none" stroke="#22183a" stroke-width="1.8"><circle cx="6" cy="-134" r="3.6"/><path d="M2.5-134h-9"/></g>' + (extra || "");
+}
+function blaseHTML(p) {
+  return '<g id="' + p + '" opacity="0"><rect id="' + p + 'R" rx="12" height="40" fill="#fff" stroke="#22183a" stroke-width="2.5"/><path id="' + p + 'S" d="M0 0l10 14l8-14z" fill="#fff" stroke="#22183a" stroke-width="2.5" stroke-linejoin="round"/><text id="' + p + 'T" font-family="Nunito,sans-serif" font-weight="700" font-size="19" fill="#22183a"></text></g>';
+}
+
+function figurGast(g) {
+  return (g.lang ? '<path d="M-14-132Q-16-148 0-148Q16-148 14-132L15-108H-15Z" fill="' + g.haar + '"' + S + '/>' : '') +
+    '<rect x="-10" y="-72" width="9" height="68" fill="' + g.hose + '"' + S + '/><rect x="1" y="-72" width="9" height="68" fill="' + g.hose + '"' + S + '/>' +
+    '<path d="M-13-5h14v5h-14zM0-5h15v5h-15z" fill="#3b3550"' + S + '/>' +
+    '<path d="M-14-66Q-17-92-13-112Q0-119 13-112Q17-92 14-66Z" fill="' + g.shirt + '"' + S + '/>' +
+    '<rect x="-21" y="-112" width="8" height="48" rx="4" fill="' + g.shirt + '"' + S + '/><rect x="13" y="-112" width="8" height="48" rx="4" fill="' + g.shirt + '"' + S + '/>' +
+    (g.glas ? '<rect x="15" y="-80" width="8" height="14" rx="2" fill="#ffd54a" opacity=".9"' + S + '/>' : '') +
+    '<rect x="-4" y="-122" width="8" height="10" fill="' + g.haut + '"/>' +
+    '<circle cy="-132" r="13" fill="' + g.haut + '"' + S + '/>' +
+    '<path d="M-14-130Q-16-147 0-147Q14-147 13-137Q6-142-14-130Z" fill="' + g.haar + '"' + S + '/>' +
+    '<path d="M12.5-135q4 3 0 6" fill="' + g.haut + '"' + S + '/><circle cx="6" cy="-134" r="1.8" fill="#22183a"/><path d="M5-126q4 2.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>';
+}
+
+function effekt(ebene, x, y, text, farbe, groesse) {
+  const t = document.createElementNS(NS, "text");
+  t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("text-anchor", "middle");
+  t.setAttribute("font-family", "Caveat,cursive"); t.setAttribute("font-size", groesse || 40); t.setAttribute("fill", farbe || "#22183a");
+  t.setAttribute("class", "puh"); t.textContent = text;
+  $(ebene).appendChild(t);
+  setTimeout(() => t.remove(), 1700);
+}
+function zeichneBlase(p, b, kopfX, kopfY, dt, lo = 10, hi = 1190, mitte = kopfX) {
+  b.rest -= dt;
+  const an = b.rest > 0 && b.text;
+  $(p).setAttribute("opacity", an ? 1 : 0);
+  if (!an) return;
+  if ($(p + "T").textContent !== b.text) $(p + "T").textContent = b.text;
+  $(p + "T").setAttribute("fill", b.farbe || "#22183a");
+  $(p + "R").setAttribute("fill", b.grund || "#fff"); $(p + "S").setAttribute("fill", b.grund || "#fff");
+  const breite = b.text.length * 10 + 28;
+  const bx = Math.min(hi - breite, Math.max(lo, mitte - breite / 2)), by = kopfY - 50;
+  $(p + "R").setAttribute("x", bx); $(p + "R").setAttribute("y", by); $(p + "R").setAttribute("width", breite);
+  $(p + "T").setAttribute("x", bx + 14); $(p + "T").setAttribute("y", by + 27);
+  $(p + "S").setAttribute("transform", "translate(" + Math.min(bx + breite - 24, Math.max(bx + 8, kopfX - 9)) + "," + (by + 38) + ")");
+}
+// das Gespenst: weißes Tuch mit großen dunklen Augen
+const GEIST = '<path d="M-46-96q-30 4-44 38q10-6 20-4q-6 10-4 22q14-28 30-30M46-96q30 4 44 38q-10-6-20-4q6 10 4 22q-14-28-30-30" fill="#dfe2ea" fill-opacity=".85" stroke="#3b3550" stroke-width="2"/>' +
+  '<path d="M-46 0Q-58-80-42-128Q-22-168 6-162Q44-152 50-102Q58-52 52 0l-9-26l-7 34l-12-38l-10 30l-10-34l-8 38l-12-32l-8 26l-10-30Z" fill="#dfe2ea" fill-opacity=".9" stroke="#3b3550" stroke-width="2"/>' +
+  '<path d="M-28-114q10-12 22 0q-8 14-22 0z" fill="#0d0a18"/><path d="M6-116q12-10 22 4q-12 12-22-4z" fill="#0d0a18"/>' +
+  '<path d="M-10-82q8-8 16 0q2 22-8 30q-10-8-8-30z" fill="#0d0a18"/><circle cx="-17" cy="-112" r="1.6" fill="#c8d0ff"/><circle cx="17" cy="-113" r="1.6" fill="#c8d0ff"/>';
+// Gedankenblase (Wolke mit kleinen Kreisen)
+function denkHTML(p) {
+  return '<g id="' + p + '" opacity="0"><rect id="' + p + 'R" rx="20" height="40" fill="#fff" stroke="#22183a" stroke-width="2.5" stroke-dasharray="6 4"/><path id="' + p + 'S" d="M4 6a6 6 0 1 0 .1 0M0 22a3.5 3.5 0 1 0 .1 0" fill="#fff" stroke="#22183a" stroke-width="2"/><text id="' + p + 'T" font-family="Nunito,sans-serif" font-weight="700" font-style="italic" font-size="19" fill="#22183a"></text></g>';
+}
+
+// =============== Film 1: Sommer ===============
+const SOMMER = (() => {
+  const B = 460, SK = 1.5, KOPF = B - 150 * SK - 8;
+  const SZENEN = [
+    {art: "party", bg: "bgTanz", dauer: 11, nr: 0},
+    {art: "heim", dauer: 14, nr: 0},
+    {art: "party", bg: "bgGarten", dauer: 11, nr: 1},
+    {art: "heim", dauer: 14, nr: 1},
+    {art: "party", bg: "bgStrand", dauer: 11, nr: 2}
+  ];
+  const VORSPANN = 2.6;
+  let t, laeuft, warte, szene, lt, blasen, gesagt, herzT, fertig, zuckT = 0;
+  const g1 = {shirt: "#e8385f", hose: "#2b2d42", haut: "#f2c9a5", haar: "#3b2a1a"};
+  const g2 = {shirt: "#7cc072", hose: "#5a5f7a", haut: "#d9a77a", haar: "#1b1430", lang: true, glas: true};
+  $("fG1").innerHTML = '<g id="fG1f">' + figurGast(g1) + '</g>';
+  $("fG2").innerHTML = '<g id="fG2f">' + figurGast(g2) + '</g>';
+  const ARME = '<rect x="-21" y="-112" width="8" height="48" rx="4" fill="#5b8dd6"' + S + '/><rect x="13" y="-112" width="8" height="48" rx="4" fill="#5b8dd6"' + S + '/>' +
+    '<circle cx="-17" cy="-62" r="3.5" fill="#f2c9a5"' + S + '/><circle cx="17" cy="-62" r="3.5" fill="#f2c9a5"' + S + '/>';
+  const zuckArm = d => '<path d="' + d + '" stroke="#22183a" stroke-width="10.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" stroke="#5b8dd6" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  const ZUCK = zuckArm("M-17-108L-27-82L-40-96") + zuckArm("M17-108L27-82L40-96") +
+    '<circle cx="-42" cy="-98" r="4" fill="#f2c9a5"' + S + '/><circle cx="42" cy="-98" r="4" fill="#f2c9a5"' + S + '/>';
+  $("fC").innerHTML = '<g id="fcKoerper">' + figurCarina("fc").replace(ARME, '<g id="fcArme">' + ARME + '</g><g id="fcZuck" opacity="0">' + ZUCK + '</g>') + '</g>';
+  const wangen = '<circle cx="9" cy="-127" r="3.5" fill="#f28aa8" opacity=".7"/>';
+  $("fTineBunt").innerHTML = figurDu("tb", wangen);
+  $("fTineGrau").innerHTML = figurDu("tg", '<rect x="4" y="-129" width="10" height="5" fill="#f2c9a5"/><path d="M5-126h7" stroke="#22183a" stroke-width="2" stroke-linecap="round"/>');
+  $("fGeist").innerHTML = '<g id="fGeistFig">' + GEIST + '</g>';
+  $("titelTine").innerHTML = figurDu("ti", wangen);
+  $("titelGrau").innerHTML = figurDu("tig", '<rect x="4" y="-129" width="10" height="5" fill="#f2c9a5"/><path d="M5-126h7" stroke="#22183a" stroke-width="2" stroke-linecap="round"/>');
+  $("fBlasen").innerHTML = ["g1", "g2", "c", "t"].map(k => blaseHTML("fB" + k)).join("") + denkHTML("fBd");
+  // Hintergrund-Tänzer und Tanzboden
+  $("tanzer").innerHTML = [["#5b8dd6", 330], ["#e8a33d", 620], ["#8a5a9e", 900]].map(([f, x], i) =>
+    '<g id="tz' + i + '" transform="translate(' + x + ',440) scale(1.05)" opacity=".75">' + figurGast({shirt: f, hose: "#3b3550", haut: "#e8c3a0", haar: "#2b1a12", lang: i === 1}) + '</g>').join("");
+  let boden = "";
+  for (let i = 0; i < 12; i++) boden += '<rect id="tb_' + i + '" x="' + (i * 100) + '" y="440" width="100" height="80" stroke="#22183a" stroke-width="2"/>';
+  $("tanzBoden").innerHTML = boden + '<path d="M0 440h1200" stroke="#22183a" stroke-width="3"/>';
+  let lat = "";
+  ["#e8385f", "#ffd54a", "#7ad3ff", "#ff7ab0", "#7cc072", "#ffb300", "#e8385f"].forEach((f, i) => {
+    const x = 90 + i * 170, y = 120 + 40 * Math.sin((x / 1200) * Math.PI * 2 - Math.PI / 2) * -1 + 10;
+    lat += '<path d="M' + x + ' ' + (y - 14) + 'v14" stroke="#22183a" stroke-width="2"/><ellipse cx="' + x + '" cy="' + (y + 14) + '" rx="16" ry="20" fill="' + f + '" stroke="#22183a" stroke-width="2"/>';
+  });
+  $("laternen").innerHTML = lat;
+  const FARBEN = ["#ff7ab0", "#7ad3ff", "#ffe07a", "#b88cff", "#7cc072"];
+  const ein = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+  function reset() {
+    t = 0; laeuft = false; warte = 1.5; szene = -1; lt = 0; gesagt = 0; herzT = 0; fertig = false;
+    blasen = {g1: {text: "", rest: 0}, g2: {text: "", rest: 0}, c: {text: "", rest: 0}, t: {text: "", rest: 0}, d: {text: "", rest: 0}};
+    $("fFx").innerHTML = ""; $("fEnde").hidden = true;
+    $("fTitel").textContent = "Sommer";
+    zeichne(0);
+  }
+  function tick(dt) {
+    if (!laeuft) { warte -= dt; if (warte <= 0) laeuft = true; zeichne(dt); return; }
+    if (fertig) { zeichne(dt); return; }
+    t += dt;
+    // welche Szene läuft gerade?
+    let rest = t - VORSPANN, n = -1;
+    if (rest >= 0) { n = 0; while (n < SZENEN.length && rest >= SZENEN[n].dauer) { rest -= SZENEN[n].dauer; n++; } }
+    if (n >= SZENEN.length) { fertig = true; $("fEnde").hidden = false; $("fWeiter").focus(); zeichne(dt); return; }
+    if (n !== szene) { szene = n; gesagt = 0; }
+    lt = rest;
+    if (szene >= 0) {
+      const sz = SZENEN[szene];
+      if (sz.art === "party") {
+        const zeilen = SOMMER_PARTYS[sz.nr];
+        while (gesagt < zeilen.length && lt >= zeilen[gesagt][0]) {
+          const [, wer, text, extra] = zeilen[gesagt++];
+          if (extra === "zuck") zuckT = 1.6;
+          blasen[wer] = wer === "t" ? {text, rest: 1.6, farbe: "#e8385f", grund: "#fff0f5"} : {text, rest: 1.6};
+        }
+        herzT -= dt;
+        if (herzT <= 0 && lt > 1.2 && lt < sz.dauer - 1) { herzT = 0.55; const tx = tinePos().x; effekt("fFx", tx + (Math.random() - 0.5) * 50, KOPF - 10, "♥", "#e8385f", 30 + Math.random() * 14); }
+      } else {
+        if (gesagt === 0) gesagt = 1;   // auf dem Heimweg sagt Tine nichts, bis das Gespenst kommt
+        const ged = SOMMER_GEDANKEN[sz.nr] || [];
+        while (gesagt >= 1 && gesagt - 1 < ged.length && lt > 7 + (gesagt - 1) * 2.1) { blasen.d = {text: ged[gesagt - 1], rest: 1.9, farbe: "#5a5470", grund: "#e4e4ea"}; gesagt++; }
+      }
+    }
+    zeichne(dt);
+  }
+  // Position und Zustand von Tine (bunt 1 … grau 0)
+  function tinePos() {
+    if (szene < 0) return {x: -300, bunt: 1, blick: 1, geht: false};
+    const sz = SZENEN[szene];
+    if (sz.art === "party") {
+      const gx = -120 + 1450 * lt / sz.dauer;
+      const bunt = sz.nr === 0 ? 1 : ein(1.6, 3.2, lt);
+      return {x: gx - 70 + Math.sin(lt * 2.2) * 18, gx, bunt, blick: 1, geht: true};
+    }
+    // Heimweg: von rechts nach links zur Haustür
+    let x;
+    if (lt < 4.5) x = 1300 - (1300 - 600) * lt / 4.5;
+    else if (lt < 6.4) x = 600;
+    else x = 600 - (600 - 150) * ein(6.4, 13, lt);
+    return {x, bunt: 1 - ein(4.6, 5.8, lt), blick: -1, geht: lt < 4.5 || (lt > 6.4 && lt < 13)};
+  }
+  function beine(p, w) {
+    $(p + "1").setAttribute("transform", "rotate(" + w.toFixed(1) + ",-5,-72)");
+    $(p + "2").setAttribute("transform", "rotate(" + (-w).toFixed(1) + ",5,-72)");
+  }
+  function zeichne(dt) {
+    const sz = szene >= 0 ? SZENEN[szene] : null;
+    // Hintergründe
+    for (const id of ["bgTanz", "bgGarten", "bgStrand", "bgHeim"]) $(id).style.display = "none";
+    if (sz) $(sz.art === "party" ? sz.bg : "bgHeim").style.display = "";
+    else $("bgTanz").style.display = "";
+    const party = sz && sz.art === "party";
+    $("tanzer").style.display = party && sz.nr !== 2 ? "" : "none";
+    // Abblenden zwischen den Szenen, Titel am Anfang
+    let schwarz = 0;
+    if (!sz) schwarz = 1; else schwarz = Math.max(1 - ein(0, 0.7, lt), ein(sz.dauer - 0.7, sz.dauer, lt));
+    if (fertig) schwarz = 0.45;
+    $("fSchwarz").setAttribute("opacity", schwarz.toFixed(2));
+    const titelOp = !laeuft ? 0 : !sz && !fertig ? Math.min(ein(0, 0.8, t), 1 - ein(1.8, 2.5, t)) : 0;
+    $("fTitel").setAttribute("opacity", titelOp.toFixed(2));
+    // Party-Lichter
+    const tick4 = Math.floor((t || 0) * 3);
+    for (let i = 0; i < 12; i++) $("tb_" + i).setAttribute("fill", FARBEN[(i + tick4) % FARBEN.length]);
+    $("tanzStrahlen").setAttribute("transform", "translate(" + (Math.sin((t || 0) * 0.8) * 80).toFixed(1) + ",0)");
+    for (let i = 0; i < 3; i++) $("tz" + i).setAttribute("transform", "translate(" + [330, 620, 900][i] + "," + (440 - Math.abs(Math.sin((t || 0) * 5 + i)) * 10).toFixed(1) + ") scale(1.05)");
+    // die Gruppe (nur auf der Party)
+    const tp = tinePos();
+    const schritt = Math.sin((t || 0) * 9);
+    if (party) {
+      const gx = tp.gx;
+      const hopp = k => Math.abs(Math.sin((t || 0) * 8 + k)) * 4;
+      $("fG1").setAttribute("transform", "translate(" + (gx + 270).toFixed(1) + "," + (B - hopp(0)).toFixed(1) + ") scale(" + SK + ")");
+      $("fG2").setAttribute("transform", "translate(" + (gx + 160).toFixed(1) + "," + (B - hopp(1)).toFixed(1) + ") scale(" + SK + ")");
+      $("fC").setAttribute("transform", "translate(" + (gx + 40).toFixed(1) + "," + (B - hopp(2)).toFixed(1) + ") scale(" + SK + ")");
+      zuckT -= dt;
+      const zuck = zuckT > 0;
+      $("fcArme").setAttribute("opacity", zuck ? 0 : 1); $("fcZuck").setAttribute("opacity", zuck ? 1 : 0);
+      beine("fc", schritt * 18);
+      for (const id of ["fG1", "fG2", "fC"]) $(id).style.display = "";
+    } else for (const id of ["fG1", "fG2", "fC"]) $(id).style.display = "none";
+    // Tine: auf der Party hüpfend und strahlend, auf dem Heimweg grau und steif
+    const bunt = tp.bunt;
+    const hops = tp.geht ? (party ? Math.abs(Math.sin((t || 0) * 10)) * 10 : Math.abs(Math.sin((t || 0) * 8)) * 4 * bunt) : 0;
+    $("fTine").setAttribute("transform", "translate(" + tp.x.toFixed(1) + "," + (B - hops).toFixed(1) + ") scale(" + (SK * tp.blick) + "," + SK + ")");
+    $("fTineBunt").setAttribute("opacity", bunt.toFixed(2));
+    $("fTineGrau").setAttribute("opacity", (1 - bunt).toFixed(2));
+    const bw = tp.geht ? schritt * (party ? 24 : 6 + 14 * bunt) : 0;
+    beine("tb", bw); beine("tg", bw);
+    // Heimweg: in die Tür verschwinden
+    if (sz && sz.art === "heim") $("fTine").setAttribute("opacity", (1 - ein(13, 13.7, lt)).toFixed(2));
+    else $("fTine").setAttribute("opacity", 1);
+    // Leuchten um Tine
+    $("fGlow").setAttribute("cx", tp.x.toFixed(1)); $("fGlow").setAttribute("cy", B - 120);
+    $("fGlow").setAttribute("opacity", (party ? 0.85 * bunt : 0.4 * bunt).toFixed(2));
+    // das Gespenst
+    let geistOp = 0, gx = tp.x, gy = B, gs = 1.9;
+    if (sz && sz.art === "heim") {
+      const runter = ein(4.0, 5.6, lt);
+      gy = B - (1 - runter) * 560;
+      geistOp = 0.92 * (1 - ein(5.8, 7.0, lt));   // das Gespenst verschwindet in ihr
+    }
+    $("fGeist").setAttribute("transform", "translate(" + gx.toFixed(1) + "," + gy.toFixed(1) + ") scale(" + gs + ") rotate(" + (Math.sin((t || 0) * 2) * 3).toFixed(1) + ")");
+    $("fGeist").setAttribute("opacity", geistOp.toFixed(2));
+    $("heimKalt").setAttribute("opacity", (sz && sz.art === "heim" ? 0.22 * ein(5, 6.5, lt) : 0).toFixed(2));
+    const denkX = tp.x + 8 * tp.blick;
+    // Sprechblasen
+    zeichneBlase("fBg1", blasen.g1, party ? tp.gx + 276 : -999, KOPF, dt);
+    zeichneBlase("fBg2", blasen.g2, party ? tp.gx + 166 : -999, KOPF, dt);
+    zeichneBlase("fBc", blasen.c, party ? tp.gx + 46 : -999, KOPF, dt);
+    zeichneBlase("fBt", blasen.t, denkX, KOPF, dt);
+    zeichneBlase("fBd", blasen.d, denkX, KOPF - 6, dt);
+  }
+  $("fNochmal").addEventListener("click", () => { reset(); });
+  $("fWeiter").addEventListener("click", () => zeige("spiel2"));
+  return {reset, tick};
+})();
+
+function beineG(p, w) {
+  $(p + "1").setAttribute("transform", "rotate(" + w.toFixed(1) + ",-5,-72)");
+  $(p + "2").setAttribute("transform", "rotate(" + (-w).toFixed(1) + ",5,-72)");
+}
+const MUND_GRAU = '<rect x="4" y="-129" width="10" height="5" fill="#f2c9a5"/><path d="M5-126h7" stroke="#22183a" stroke-width="2" stroke-linecap="round"/>';
+const WANGEN = '<circle cx="9" cy="-127" r="3.5" fill="#f28aa8" opacity=".7"/>';
+// Hintergrund kopieren, ohne doppelte ids
+function kopie(quelle, ziel) {
+  const k = $(quelle).cloneNode(true);
+  k.removeAttribute("id"); k.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+  k.style.display = "";
+  $(ziel).appendChild(k);
+}
+
+// =============== Spiel 1: Wie bekommt man Tine? ===============
+const SPIEL2 = (() => {
+  const B = 450, SK = 1.6, KOPF = B - 150 * SK - 8, CX = 380;
+  let herz, anzeige, zahl, phase, pt, blasen, herzT, wartet, tx;
+  $("bC").innerHTML = figurCarina("bc");
+  $("bTineBunt").innerHTML = figurDu("bb", WANGEN);
+  $("bTineGrau").innerHTML = figurDu("bg", MUND_GRAU);
+  $("bGeist").innerHTML = GEIST;
+  $("bBlasen").innerHTML = blaseHTML("bBc") + blaseHTML("bBt") + denkHTML("bBd");
+  $("bTanzer").innerHTML = [["#5b8dd6", 150], ["#e8a33d", 600], ["#8a5a9e", 1100]].map(([f, x], i) =>
+    '<g id="bz' + i + '" transform="translate(' + x + ',440)" opacity=".7">' + figurGast({shirt: f, hose: "#3b3550", haut: "#e8c3a0", haar: "#2b1a12", lang: i === 1}) + '</g>').join("");
+  let boden = "";
+  for (let i = 0; i < 12; i++) boden += '<rect id="bb_' + i + '" x="' + (i * 100) + '" y="440" width="100" height="80" stroke="#22183a" stroke-width="2"/>';
+  $("bBoden").innerHTML = boden + '<path d="M0 440h1200" stroke="#22183a" stroke-width="3"/>';
+  kopie("bgHeim", "bHeim");
+  const FARBEN = ["#ff7ab0", "#7ad3ff", "#ffe07a", "#b88cff", "#7cc072"];
+  const mischen = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function neueWahl() {
+    const cool = mischen(SPIEL2_COOL.slice()).slice(0, 2).map(x => ({x, gut: true}));
+    const warm = [{x: zufall(SPIEL2_WARM), gut: false}];
+    const wahl = mischen(cool.concat(warm));
+    $("bWahl").innerHTML = "";
+    wahl.forEach(w => {
+      const b = document.createElement("button");
+      b.textContent = "„" + w.x[0] + "“";
+      b.addEventListener("click", () => sag(w));
+      $("bWahl").appendChild(b);
+    });
+  }
+  function sag(w) {
+    if (phase !== "spiel" || wartet > 0) return;
+    zahl++; wartet = 1.4;
+    $("bWahl").querySelectorAll("button").forEach(b => b.disabled = true);
+    blasen.c = {text: w.x[0], rest: 1.8};
+    blasen.t = {text: "", rest: 0}; blasen.d = {text: "", rest: 0};
+    setTimeout(() => {
+      if (w.gut) {
+        herz = Math.min(100, herz + SPIEL2_PLUS);
+        blasen.t = {text: w.x[1], rest: 2, farbe: "#e8385f", grund: "#fff0f5"};
+        for (let i = 0; i < 3; i++) setTimeout(() => effekt("bFx", tx + (Math.random() - 0.5) * 60, KOPF - 20, "♥", "#e8385f", 34), i * 180);
+        $("bHinweis").textContent = "Sehr gut, schön gefühllos! Tine kommt näher.";
+      } else {
+        herz = Math.max(0, herz - SPIEL2_MINUS);
+        blasen.d = {text: w.x[1], rest: 2, farbe: "#5a5470", grund: "#e4e4ea"};
+        $("bHinweis").textContent = "Zu viel Gefühl! Das Gespenst kommt zurück …";
+      }
+      if (herz >= 100) { phase = "umarmen"; pt = 0; $("bWahl").innerHTML = ""; $("bHinweis").textContent = ""; }
+      else if (herz <= 0) { phase = "weg"; pt = 0; $("bWahl").innerHTML = ""; $("bHinweis").textContent = ""; }
+      else setTimeout(() => { if (phase === "spiel") neueWahl(); }, 900);
+    }, 1100);
+  }
+  function reset() {
+    herz = SPIEL2_START; anzeige = herz; zahl = 0; phase = "start"; pt = 0; herzT = 0; wartet = 0;
+    blasen = {c: {text: "", rest: 0}, t: {text: "", rest: 0}, d: {text: "", rest: 0}};
+    $("bWahl").innerHTML = ""; $("bHinweis").textContent = ""; $("bFx").innerHTML = "";
+    $("bIntro").textContent = SPIEL2_INTRO;
+    $("bStart").hidden = false; $("bSieg").hidden = true; $("bAus").hidden = true;
+    zeichne(0);
+  }
+  $("bLos").addEventListener("click", () => { $("bStart").hidden = true; phase = "spiel"; neueWahl(); });
+  for (const id of ["bNochmal", "bNochmal2"]) $(id).addEventListener("click", () => reset());
+  for (const id of ["bZurueck", "bZurueck2"]) $(id).addEventListener("click", () => zeige("herbst"));
+  const ein = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+  function tick(dt) {
+    pt += dt; wartet -= dt;
+    anzeige += (herz - anzeige) * Math.min(1, dt * 3);
+    if (phase === "umarmen") {
+      if (pt > 0.9 && pt - dt <= 0.9) { blasen.t = {text: SPIEL2_RUF, rest: 1.6, farbe: "#e8385f", grund: "#fff0f5"}; for (let i = 0; i < 8; i++) setTimeout(() => effekt("bFx", CX + 30 + (Math.random() - 0.5) * 120, KOPF - 10 - Math.random() * 40, "♥", "#e8385f", 30 + Math.random() * 20), i * 120); }
+      if (pt > 3.2) { phase = "heim"; pt = 0; }
+    }
+    if (phase === "heim") {
+      if (pt > 2.4 && pt - dt <= 2.4) blasen.c = {text: SPIEL2_CARINA_ENDE, rest: 3.4};
+      herzT -= dt;
+      if (herzT <= 0 && pt > 1 && pt < 6) { herzT = 0.4; effekt("bFx", 1150 - 900 * ein(0.8, 6.6, pt) + (Math.random() - 0.5) * 80, KOPF - 20, "♥", "#e8385f", 30); }
+      if (pt > 7.4) { phase = "ende"; $("bSiegText").textContent = SPIEL2_SIEG.replace("#", zahl); $("bSieg").hidden = false; $("bZurueck").focus(); }
+    }
+    if (phase === "weg" && pt > 3) { phase = "ende"; $("bAusText").textContent = SPIEL2_AUS; $("bAus").hidden = false; $("bNochmal2").focus(); }
+    if (phase === "spiel" || phase === "start") {
+      herzT -= dt;
+      if (herzT <= 0 && anzeige > 45) { herzT = 2.2 - anzeige / 60; effekt("bFx", tx + (Math.random() - 0.5) * 50, KOPF - 10, "♥", "#e8385f", 26); }
+    }
+    zeichne(dt);
+  }
+  function zeichne(dt) {
+    const m = Math.min(1, Math.max(0, anzeige / 100));
+    $("bBalken").style.width = (m * 100).toFixed(0) + "%";
+    $("bBalken").style.background = m > 0.5 ? "#e8385f" : "#8d88a8";
+    $("bProz").textContent = Math.round(herz) + " %";
+    $("bZahl").textContent = zahl;
+    const T = performance.now() / 1000;
+    const tk = Math.floor(T * 3);
+    for (let i = 0; i < 12; i++) $("bb_" + i).setAttribute("fill", FARBEN[(i + tk) % FARBEN.length]);
+    $("bStrahlen").setAttribute("transform", "translate(" + (Math.sin(T * 0.8) * 80).toFixed(1) + ",0)");
+    for (let i = 0; i < 3; i++) $("bz" + i).setAttribute("transform", "translate(" + [150, 600, 1100][i] + "," + (440 - Math.abs(Math.sin(T * 5 + i)) * 10).toFixed(1) + ")");
+    const heim = phase === "heim" || (phase === "ende" && herz >= 100);
+    $("bParty").style.display = heim ? "none" : ""; $("bHeim").style.display = heim ? "" : "none";
+    let cx = CX, cBlick = 1, cy = B, tineBlick = -1, rot = 0, bunt = m, geist = 0.75 * (1 - m) * (1 - m), tineOp = 1, geht = false;
+    tx = 1000 - m * 300;
+    if (phase === "umarmen") {
+      const w = ein(0, 0.9, pt);
+      tx = 700 + (CX + 46 - 700) * w; bunt = 1; geist = 0;
+      rot = -14 * ein(0.8, 1.1, pt); geht = w < 1;
+    }
+    if (heim) {
+      // gemeinsam nach Hause, nach links zur Haustür
+      const w = ein(0.8, 6.6, pt);
+      cx = 1150 - 900 * w; tx = cx + 75; cBlick = -1; bunt = 1; geist = 0; geht = w > 0 && w < 1;
+      tineOp = 1 - ein(6.6, 7.2, pt);
+      $("bSchwarz").setAttribute("opacity", Math.max(1 - ein(0, 0.7, pt), ein(6.8, 7.4, pt)).toFixed(2));
+    } else if (phase === "umarmen") {
+      $("bSchwarz").setAttribute("opacity", ein(2.5, 3.2, pt).toFixed(2));
+    } else $("bSchwarz").setAttribute("opacity", 0);
+    if (phase === "weg" || (phase === "ende" && herz <= 0)) {
+      bunt = 0; geist = 0.85; tineBlick = 1; geht = true;
+      tx = 1000 + ein(0.5, 3, pt) * 400;
+    }
+    const schritt = Math.sin(T * 9);
+    const hops = (phase === "spiel" || phase === "start") ? Math.abs(Math.sin(T * 6)) * 7 * m : geht && bunt > 0.5 ? Math.abs(Math.sin(T * 9)) * 5 : 0;
+    $("bTine").setAttribute("transform", "translate(" + tx.toFixed(1) + "," + (B - hops).toFixed(1) + ") rotate(" + rot + ") scale(" + (SK * tineBlick) + "," + SK + ")");
+    $("bTine").setAttribute("opacity", tineOp.toFixed(2));
+    $("bTineBunt").setAttribute("opacity", bunt.toFixed(2)); $("bTineGrau").setAttribute("opacity", (1 - bunt).toFixed(2));
+    beineG("bb", geht ? schritt * 20 : 0); beineG("bg", geht ? schritt * 10 : 0);
+    $("bC").setAttribute("transform", "translate(" + cx.toFixed(1) + "," + cy + ") scale(" + (SK * cBlick) + "," + SK + ")");
+    $("bC").setAttribute("opacity", tineOp.toFixed(2));
+    beineG("bc", heim && geht ? -schritt * 18 : 0);
+    $("bGlow").setAttribute("cx", tx.toFixed(1)); $("bGlow").setAttribute("cy", B - 120); $("bGlow").setAttribute("opacity", (0.8 * bunt * tineOp).toFixed(2));
+    $("bGeist").setAttribute("transform", "translate(" + tx.toFixed(1) + "," + B + ") scale(1.9) rotate(" + (Math.sin(T * 2) * 3).toFixed(1) + ")");
+    $("bGeist").setAttribute("opacity", geist.toFixed(2));
+    zeichneBlase("bBc", blasen.c, cx + 8, KOPF, dt, 10, 1190);
+    zeichneBlase("bBt", blasen.t, tx - 8, KOPF, dt, 10, 1190);
+    zeichneBlase("bBd", blasen.d, tx - 8, KOPF - 6, dt, 10, 1190);
+  }
+  return {reset, tick};
+})();
+
+// =============== Film 2: Herbst ===============
+const HERBST = (() => {
+  const B = 450, SK = 1.5, KOPF = B - 150 * SK - 8;
+  const S1 = 11;                 // Abschied, danach die Nachrichten
+  const ABSTAND = 3.4;           // Sekunden zwischen zwei Nachrichten
+  let t, laeuft, warte, blasen, gesagt, nachr, chatY, chatZiel, fertig, herzT, lauf = 0;
+  $("hC").innerHTML = figurCarina("hc");
+  $("hTine").innerHTML = '<g id="htBunt">' + figurDu("ht", "") + '</g><g id="htGrau" filter="url(#hGrau)">' + figurDu("htg", MUND_GRAU) + '</g>';
+  $("hBlasen").innerHTML = blaseHTML("hBc") + blaseHTML("hBt") + denkHTML("hBd");
+  // fallende Blätter
+  const LAUB = ["#e8743d", "#d9542b", "#f0a63a", "#b5523b"];
+  const blatt = f => '<path d="M0-8q8 0 8 8q0 8-8 8q-8 0-8-8q0-8 8-8z" fill="' + f + '" stroke="#22183a" stroke-width="1.5" transform="scale(1,.6)"/>';
+  const BL = [], BLF = [];
+  for (let i = 0; i < 16; i++) { const g = document.createElementNS(NS, "g"); g.innerHTML = blatt(LAUB[i % 4]); $("hBlaetter").appendChild(g); BL.push({g, x: Math.random() * 1200, y: Math.random() * 520, v: 30 + Math.random() * 40, ph: Math.random() * 6}); }
+  for (let i = 0; i < 5; i++) { const g = document.createElementNS(NS, "g"); g.innerHTML = blatt(LAUB[i % 4]); $("hBlaetterF").appendChild(g); BLF.push({g, x: 80 + Math.random() * 200, y: 80 + Math.random() * 170, v: 25 + Math.random() * 20, ph: Math.random() * 6}); }
+  // Fotos im Chat
+  const FOTOS = {
+    meer: '<rect width="220" height="140" fill="#8fd0f5"/><circle cx="180" cy="34" r="18" fill="#ffd54a"/><rect y="70" width="220" height="40" fill="#2d7fc1"/><rect y="105" width="220" height="35" fill="#f2d79b"/><path d="M40 110q4-40-6-62M34 48q-20 0-26 12M34 48q18-6 28 6M34 48q-4-16-20-18" fill="none" stroke="#3d6b4f" stroke-width="5" stroke-linecap="round"/>',
+    sonne: '<rect width="220" height="140" fill="url(#hAbend)"/><circle cx="110" cy="92" r="30" fill="#ffd54a"/><rect y="92" width="220" height="48" fill="#3b2a5e"/><path d="M60 104h100M80 116h60M95 128h30" stroke="#ffd54a" stroke-width="3" stroke-linecap="round" opacity=".7"/>',
+    eis: '<rect width="220" height="140" fill="#ffe6ef"/><path d="M95 70l15 60l15-60z" fill="#e0a85e" stroke="#22183a" stroke-width="2.5"/><circle cx="102" cy="62" r="16" fill="#ff9fc0" stroke="#22183a" stroke-width="2.5"/><circle cx="120" cy="58" r="16" fill="#fff3c4" stroke="#22183a" stroke-width="2.5"/><circle cx="111" cy="42" r="15" fill="#8a5a3b" stroke="#22183a" stroke-width="2.5"/>',
+    selfie: '<rect width="220" height="140" fill="#8fd0f5"/><rect y="95" width="220" height="45" fill="#2d7fc1"/><g transform="translate(110,250) scale(1.5,1.5)">' + figurDu("hsf", WANGEN) + '</g><text x="170" y="40" font-size="26" fill="#e8385f">♥</text>'
+  };
+  function nachricht(n, ich) {
+    const [art, a, b] = n < 0 ? ["ich", ich] : HERBST_NACHRICHTEN[n];
+    const g = document.createElementNS(NS, "g");
+    let h;
+    const zeilen = txt => { const w = txt.split(" "), z = [""]; w.forEach(x => { if ((z[z.length - 1] + " " + x).trim().length > 26) z.push(x); else z[z.length - 1] = (z[z.length - 1] + " " + x).trim(); }); return z; };
+    if (art === "ich") {
+      const breite = a.length * 9.6 + 28; h = 42;
+      g.innerHTML = '<rect width="' + breite + '" height="' + h + '" rx="16" fill="#cfe6ff" stroke="#22183a" stroke-width="2"/><text x="14" y="27" font-family="Nunito,sans-serif" font-weight="700" font-size="17" fill="#22183a">' + a + '</text>';
+      g.setAttribute("transform", "translate(" + (1088 - breite) + "," + chatY + ")");
+      g.setAttribute("class", "plopp"); $("hChat").appendChild(g);
+      chatY += h + 12; if (chatY > 466) chatZiel = Math.min(0, 466 - chatY);
+      return;
+    }
+    if (art === "text") {
+      const z = zeilen(a), breite = Math.min(320, Math.max(...z.map(x => x.length)) * 9.6 + 28);
+      h = z.length * 24 + 18;
+      g.innerHTML = '<rect width="' + breite + '" height="' + h + '" rx="16" fill="#fff" stroke="#22183a" stroke-width="2"/>' +
+        z.map((x, i) => '<text x="14" y="' + (29 + i * 24) + '" font-family="Nunito,sans-serif" font-weight="700" font-size="17" fill="#22183a">' + x + '</text>').join("");
+    } else {
+      const z = zeilen(b || "");
+      h = 160 + z.length * 24 + (b ? 6 : 0);
+      g.innerHTML = '<rect width="240" height="' + h + '" rx="16" fill="#fff" stroke="#22183a" stroke-width="2"/><g transform="translate(10,10)"><svg width="220" height="140" viewBox="0 0 220 140" overflow="hidden">' + FOTOS[a] + '</svg><rect width="220" height="140" rx="6" fill="none" stroke="#22183a" stroke-width="2"/></g>' +
+        z.map((x, i) => '<text x="14" y="' + (174 + i * 24) + '" font-family="Nunito,sans-serif" font-weight="700" font-size="17" fill="#22183a">' + x + '</text>').join("");
+    }
+    g.setAttribute("transform", "translate(752," + chatY + ")");
+    g.setAttribute("class", "plopp");
+    $("hChat").appendChild(g);
+    chatY += h + 12;
+    if (chatY > 466) chatZiel = Math.min(0, 466 - chatY);
+  }
+  function reset() {
+    lauf++; t = 0; laeuft = false; warte = 1.5; gesagt = 0; nachr = 0; chatY = 108; chatZiel = 0; fertig = false; herzT = 0;
+    blasen = {c: {text: "", rest: 0}, t: {text: "", rest: 0}, d: {text: "", rest: 0}};
+    $("htBunt").setAttribute("opacity", 1 - HERBST_TINE_GRAU); $("htGrau").setAttribute("opacity", HERBST_TINE_GRAU);
+    $("hChat").innerHTML = ""; $("hChat").setAttribute("transform", ""); $("hChat").dataset.y = 0;
+    $("hFx").innerHTML = ""; $("hEnde").hidden = true; $("hTitel").textContent = "Herbst";
+    zeichne(0);
+  }
+  const ein = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+  const VOR = 2.6;
+  function tick(dt) {
+    if (!laeuft) { warte -= dt; if (warte <= 0) laeuft = true; zeichne(dt); return; }
+    t += dt;
+    const lt = t - VOR;
+    if (lt >= 0 && lt < S1) {
+      while (gesagt < HERBST_ABSCHIED.length && lt >= HERBST_ABSCHIED[gesagt][0]) {
+        const [, wer, text] = HERBST_ABSCHIED[gesagt++];
+        blasen[wer] = wer === "d" ? {text, rest: 2.2, farbe: "#5a5470", grund: "#f1eff6"} : {text, rest: 2.2};
+      }
+    }
+    if (lt >= S1) {
+      const nt = lt - S1 - 1.5;
+      while (nachr < HERBST_NACHRICHTEN.length && nt >= nachr * ABSTAND) {
+        nachricht(nachr);
+        effekt("hFx", 700, 60, "pling!", "#e8385f", 34);
+        setTimeout(() => effekt("hFx", 330, KOPF - 20, "?!", "#22183a", 40), 300);
+        const kurz = HERBST_KURZ[nachr];
+        if (kurz) { const l = lauf; setTimeout(() => { if (l === lauf && aktiv === "herbst") nachricht(-1, kurz); }, 2300); }
+        const re = HERBST_CARINA[nachr];
+        if (re && re[0]) setTimeout(() => { blasen.c = {text: "", rest: 0}; blasen.d = {text: "", rest: 0}; blasen[re[1] ? "d" : "c"] = re[1] ? {text: re[0], rest: 2.2, farbe: "#5a5470", grund: "#f1eff6"} : {text: re[0], rest: 2.2}; }, 900);
+        nachr++;
+      }
+      if (!fertig && nachr >= HERBST_NACHRICHTEN.length && nt > (nachr - 1) * ABSTAND + 4) { fertig = true; $("hEnde").hidden = false; $("hZurueck").focus(); }
+    }
+    zeichne(dt);
+  }
+  function zeichne(dt) {
+    const lt = t - VOR, T = performance.now() / 1000;
+    const draussen = lt < S1;
+    $("hDraussen").style.display = draussen ? "" : "none"; $("hDrinnen").style.display = draussen ? "none" : "";
+    $("hBlaetter").style.display = draussen ? "" : "none";
+    for (const l of BL) { l.y += l.v * dt; if (l.y > 530) { l.y = -10; l.x = Math.random() * 1200; } l.g.setAttribute("transform", "translate(" + (l.x + Math.sin(T * 1.5 + l.ph) * 25).toFixed(1) + "," + l.y.toFixed(1) + ") rotate(" + ((T * 60 + l.ph * 50) % 360).toFixed(0) + ")"); }
+    for (const l of BLF) { l.y += l.v * dt; if (l.y > 260) { l.y = 70; l.x = 80 + Math.random() * 200; } l.g.setAttribute("transform", "translate(" + (l.x + Math.sin(T * 1.5 + l.ph) * 15).toFixed(1) + "," + l.y.toFixed(1) + ") rotate(" + ((T * 60 + l.ph * 50) % 360).toFixed(0) + ")"); }
+    // Abblenden
+    let schwarz = lt < 0 ? 1 : lt < S1 ? Math.max(1 - ein(0, 0.7, lt), ein(S1 - 0.7, S1, lt)) : 1 - ein(S1, S1 + 0.7, lt);
+    $("hSchwarz").setAttribute("opacity", schwarz.toFixed(2));
+    $("hTitel").setAttribute("opacity", (laeuft && lt < 0 ? Math.min(ein(0, 0.8, t), 1 - ein(1.8, 2.5, t)) : 0).toFixed(2));
+    const schritt = Math.sin(T * 9);
+    let cx = 450, cBlick = 1, tx = 570, tBlick = -1, rot = 0, tGeht = false, koffer = true, tOp = 1;
+    if (draussen) {
+      if (lt > 7.4) { tBlick = 1; tGeht = true; tx = 570 + (lt - 7.4) * 230; }
+    } else {
+      cx = 300; tOp = 0; koffer = false;
+    }
+    const hops = tGeht ? Math.abs(Math.sin(T * 9)) * 3 : 0;
+    $("hTine").setAttribute("transform", "translate(" + tx.toFixed(1) + "," + (B - hops).toFixed(1) + ") rotate(" + rot.toFixed(1) + ") scale(" + (SK * tBlick) + "," + SK + ")");
+    $("hTine").setAttribute("opacity", tOp);
+    beineG("ht", tGeht ? schritt * 20 : 0);
+    $("hKoffer").setAttribute("transform", "translate(" + (tx + 38 * tBlick).toFixed(1) + "," + B + ") scale(1.3)");
+    $("hKoffer").style.display = koffer ? "" : "none";
+    $("hGlow").setAttribute("cx", draussen ? 510 : 300); $("hGlow").setAttribute("cy", B - 120); $("hGlow").setAttribute("opacity", 0);
+    $("hC").setAttribute("transform", "translate(" + cx + "," + B + ") scale(" + (SK * cBlick) + "," + SK + ")");
+    $("hHandy").setAttribute("transform", "translate(" + (cx + 30) + "," + (B - 100) + ") rotate(-15) scale(1.4)");
+    $("hHandy").style.display = draussen ? "none" : "";
+    // Chat nach oben schieben
+    const y = +($("hChat").dataset.y || 0) + (chatZiel - +($("hChat").dataset.y || 0)) * Math.min(1, dt * 4);
+    $("hChat").dataset.y = y; $("hChat").setAttribute("transform", "translate(0," + y.toFixed(1) + ")");
+    if (fertig) { $("hTitel").textContent = HERBST_ENDE; $("hTitel").setAttribute("opacity", 0); }
+    zeichneBlase("hBc", blasen.c, cx + 8, KOPF, dt, 10, draussen ? 1190 : 700);
+    zeichneBlase("hBt", blasen.t, tx - 8 * tBlick, KOPF, dt, 10, 1190);
+    zeichneBlase("hBd", blasen.d, cx + 8, KOPF - 6, dt, 10, draussen ? 1190 : 700);
+  }
+  $("hNochmal").addEventListener("click", () => reset());
+  $("hZurueck").addEventListener("click", () => zeige("spiel"));
+  return {reset, tick};
+})();
+
+// =============== Spiel 2: Beziehung mit Tine ===============
+const SPIEL = (() => {
+  const B = 450, SK = 1.6, KOPF = B - 150 * SK - 8, CX = 380, TX0 = 800;
+  let wert, anzeige, zahl, phase, pt, blasen, herzT, wartet;
+  $("sC").innerHTML = figurCarina("sc");
+  const TRAUER = '<g id="sbTrauer" opacity="0"><rect x="4" y="-129" width="10" height="5" fill="#f2c9a5"/><path d="M5-124q3.5-3.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M7-130q-2 4 0 6q2-2 0-6z" fill="#7ad3ff" stroke="#22183a" stroke-width="1"/></g>';
+  $("sTineBunt").innerHTML = figurDu("sb", '<g id="sbWangen">' + WANGEN + '</g>' + TRAUER);
+  $("sTineGrau").innerHTML = figurDu("sg", MUND_GRAU);
+  $("sGeist").innerHTML = GEIST;
+  $("sBlasen").innerHTML = blaseHTML("sBc") + blaseHTML("sBt") + denkHTML("sBd");
+  const [G0, G1] = SPIEL_GRUEN;
+  $("sSkala").style.background = "linear-gradient(to right,#9fc7e8 0 " + G0 + "%,#7cc072 " + G0 + "% " + G1 + "%,#c9c6d6 " + G1 + "%)";
+  const mischen = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function neueWahl() {
+    const nett = mischen(SPIEL_TATEN.slice()), kuehl = mischen(SPIEL_KUEHL.slice());
+    const zwei = Math.random() < 0.5;
+    const wahl = mischen((zwei ? nett.slice(0, 2) : nett.slice(0, 1)).map(x => ({x, nett: true})).concat((zwei ? kuehl.slice(0, 1) : kuehl.slice(0, 2)).map(x => ({x, nett: false}))));
+    $("sWahl").innerHTML = "";
+    wahl.forEach(w => { const b = document.createElement("button"); b.textContent = w.x[0]; b.addEventListener("click", () => tat(w)); $("sWahl").appendChild(b); });
+  }
+  function tat(w) {
+    if (phase !== "spiel" || wartet > 0) return;
+    const [, sagt, antwort, menge, denkt] = w.x;
+    zahl++; wartet = 1.4;
+    $("sWahl").querySelectorAll("button").forEach(b => b.disabled = true);
+    blasen.c = {text: sagt, rest: 1.8};
+    blasen.t = {text: "", rest: 0}; blasen.d = {text: "", rest: 0};
+    setTimeout(() => {
+      wert = Math.max(0, Math.min(100, wert + (w.nett ? menge : -menge)));
+      const grau = wert > 60, f = grau ? "#5a5470" : "#22183a", g = grau ? "#e4e4ea" : "#fff";
+      if (denkt) blasen.d = {text: antwort, rest: 2.2, farbe: f, grund: g};
+      else blasen.t = {text: antwort, rest: 2.2, farbe: f, grund: g};
+      effekt("sFx", tineX(), KOPF - 50, w.nett ? "+" + menge + " % Gespenst" : "−" + menge + " % (trauriger)", w.nett ? "#6b6390" : "#3f6fb8", 26);
+      if (wert >= 100) { phase = "werden"; pt = 0; $("sWahl").innerHTML = ""; $("sHinweis").textContent = "Tine ist jetzt ganz das Gespenst!"; return; }
+      if (wert <= 0) { phase = "traurig"; pt = 0; $("sWahl").innerHTML = ""; $("sHinweis").textContent = "Tine ist ganz traurig …"; blasen.t = {text: SPIEL_TRAURIG, rest: 2.2}; blasen.d = {text: "", rest: 0}; return; }
+      $("sHinweis").textContent = wert > G1 ? "Vorsicht, zu viel Nettes! Tine bekommt Angst, verletzt zu werden …" : wert < G0 ? "Vorsicht, zu wenig Nettes! Tine wird traurig …" : "Gut so! Tine fühlt sich wohl.";
+      if (zahl >= SPIEL_RUNDEN) { phase = "geschafft"; pt = 0; $("sWahl").innerHTML = ""; return; }
+      setTimeout(() => { if (phase === "spiel") neueWahl(); }, 900);
+    }, 1100);
+  }
+  const tineX = () => TX0 + Math.max(0, anzeige - 50) * 2.4;
+  function ende(titel, text) {
+    phase = "sieg"; $("sSiegTitel").textContent = titel; $("sSiegText").textContent = text;
+    $("sSieg").hidden = false; $("sZurueck").focus();
+  }
+  function reset() {
+    wert = 50; anzeige = 50; zahl = 0; phase = "start"; pt = 0; herzT = 0; wartet = 0;
+    blasen = {c: {text: "", rest: 0}, t: {text: "", rest: 0}, d: {text: "", rest: 0}};
+    $("sWahl").innerHTML = ""; $("sHinweis").textContent = ""; $("sFx").innerHTML = "";
+    $("sIntro").textContent = SPIEL_INTRO; $("sIntro2").textContent = SPIEL_INTRO2.replace("#", SPIEL_RUNDEN);
+    $("sStart").hidden = false; $("sSieg").hidden = true;
+    zeichne(0);
+  }
+  $("sLos").addEventListener("click", () => { $("sStart").hidden = true; phase = "spiel"; neueWahl(); });
+  $("sNochmal").addEventListener("click", () => reset());
+  $("sZurueck").addEventListener("click", () => zeige("winter"));
+  function tick(dt) {
+    pt += dt; wartet -= dt;
+    anzeige += (wert - anzeige) * Math.min(1, dt * 3);
+    if ((phase === "spiel" || phase === "geschafft") && anzeige >= G0 && anzeige <= G1) {
+      herzT -= dt;
+      if (herzT <= 0) { herzT = phase === "geschafft" ? 0.35 : 1.1; effekt("sFx", tineX() + (Math.random() - 0.5) * 50, KOPF - 10, "♥", "#e8385f", 28 + Math.random() * 12); }
+    }
+    if (phase === "geschafft") {
+      if (pt > 1.4 && pt - dt <= 1.4) { blasen.t = {text: "", rest: 0}; blasen.d = {text: "", rest: 0}; blasen.c = {text: SPIEL_CARINA_ENDE, rest: 3.6}; }
+      if (pt > 5.4) ende("Geschafft!", SPIEL_GESCHAFFT.replace("#", SPIEL_RUNDEN));
+    }
+    if (phase === "werden" && pt > 2.6) {
+      phase = "flucht"; pt = 0;
+      blasen.t = {text: SPIEL_FLUCHT, rest: 1.4, farbe: "#5a5470", grund: "#e4e4ea"}; blasen.d = {text: "", rest: 0};
+    }
+    if (phase === "flucht" && pt > 2.2) ende("Oh nein …", SPIEL_ZU_NETT);
+    if (phase === "traurig" && pt > 4.4) ende("Oh nein …", SPIEL_ZU_WENIG);
+    zeichne(dt);
+  }
+  function zeichne(dt) {
+    const m = Math.min(1, Math.max(0, (anzeige - 50) / 50));       // Richtung Gespenst
+    const tr = Math.min(1, Math.max(0, (50 - anzeige) / 50));      // Richtung traurig
+    $("sBalken").style.left = anzeige.toFixed(1) + "%";
+    $("sZahl").textContent = zahl + " / " + SPIEL_RUNDEN;
+    $("sKalt").setAttribute("opacity", (0.35 * m).toFixed(2));
+    let x = tineX(), tineOp = 1, geistOp = 0.75 * m * m, gx = x, gy = B, blick = -1, geht = false;
+    if (phase === "werden") { tineOp = 1 - Math.min(1, pt / 1.6); geistOp = 0.75 + 0.25 * Math.min(1, pt / 1.6); }
+    if (phase === "flucht" || (phase === "sieg" && wert >= 100)) {
+      tineOp = 0; geistOp = 1;
+      const w = phase === "sieg" ? 1 : Math.min(1, pt / 2);
+      gx = x + w * w * 700; gy = B - Math.sin(w * Math.PI) * 40;
+    }
+    if (phase === "traurig" || (phase === "sieg" && wert <= 0)) {
+      const w = phase === "sieg" ? 1 : Math.max(0, Math.min(1, (pt - 2) / 2.4));
+      x = TX0 + w * 500; blick = w > 0 ? 1 : -1; geht = w > 0 && w < 1;
+    }
+    const gut = anzeige >= G0 && anzeige <= G1;
+    const hops = (phase === "start" || phase === "spiel" || phase === "geschafft") && gut ? Math.abs(Math.sin(pt * 6)) * 6 : 0;
+    $("sTine").setAttribute("transform", "translate(" + x.toFixed(1) + "," + (B - hops + tr * 6).toFixed(1) + ") rotate(" + (blick < 0 ? tr * 6 : 0).toFixed(1) + ") scale(" + (SK * blick) + "," + SK + ")");
+    $("sTine").setAttribute("opacity", tineOp.toFixed(2));
+    $("sTineBunt").setAttribute("opacity", (1 - m).toFixed(2));
+    $("sTineGrau").setAttribute("opacity", m.toFixed(2));
+    $("sbTrauer").setAttribute("opacity", Math.min(1, tr * 2).toFixed(2));
+    $("sbWangen").setAttribute("opacity", (1 - tr).toFixed(2));
+    beineG("sb", geht ? Math.sin(pt * 7) * 12 : 0);
+    $("sGlow").setAttribute("cx", x.toFixed(1)); $("sGlow").setAttribute("cy", B - 120);
+    $("sGlow").setAttribute("opacity", (0.85 * (1 - m) * (1 - tr) * tineOp).toFixed(2));
+    $("sGeist").setAttribute("transform", "translate(" + gx.toFixed(1) + "," + gy.toFixed(1) + ") scale(" + (1.5 + 0.5 * m) + ") rotate(" + (Math.sin(pt * 2) * 3).toFixed(1) + ")");
+    $("sGeist").setAttribute("opacity", geistOp.toFixed(2));
+    $("sC").setAttribute("transform", "translate(" + CX + "," + B + ") scale(" + SK + ")");
+    zeichneBlase("sBc", blasen.c, CX + 8, KOPF, dt, 10, 1190);
+    zeichneBlase("sBt", blasen.t, (phase === "flucht" ? gx : x) - 8, KOPF, dt, 10, 1190);
+    zeichneBlase("sBd", blasen.d, x - 8, KOPF - 6, dt, 10, 1190);
+  }
+  return {reset, tick};
+})();
+
+// =============== Film 3: Winter ===============
+const WINTER = (() => {
+  const B = 450, SK = 1.5, KOPF = B - 150 * SK - 8, TUER = 95, BETT_C = 520;
+  const TK = {x: 1072, y: 325};          // wo Tines Kopf im Bett ist (für Sprechblasen)
+  const STUHL_C = 250, STUHL_T = 560, SITZ = 508, KOPF_S = SITZ - 150 * SK - 8;
+  const BESUCH = 10, LETZTER = 53, VOR = 2.6;
+  let sitzt, sauer;
+  let t, laeuft, warte, blasen, fertig, gesagt, akt, grau, grauZiel, stirn;
+  // Carina mit umschaltbaren Armen (normal / Hand an der Stirn)
+  const ARME = '<rect x="-21" y="-112" width="8" height="48" rx="4" fill="#5b8dd6"' + S + '/><rect x="13" y="-112" width="8" height="48" rx="4" fill="#5b8dd6"' + S + '/>' +
+    '<circle cx="-17" cy="-62" r="3.5" fill="#f2c9a5"' + S + '/><circle cx="17" cy="-62" r="3.5" fill="#f2c9a5"' + S + '/>';
+  const armPfad = d => '<path d="' + d + '" stroke="#22183a" stroke-width="10.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" stroke="#5b8dd6" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  const STIRN = '<rect x="-21" y="-112" width="8" height="48" rx="4" fill="#5b8dd6"' + S + '/><circle cx="-17" cy="-62" r="3.5" fill="#f2c9a5"' + S + '/>' +
+    armPfad("M17-108L33-118L17-138") + '<circle cx="13" cy="-140" r="4.5" fill="#f2c9a5"' + S + '/>';
+  $("wC").innerHTML = figurCarina("wc").replace(ARME, '<g id="wcArme">' + ARME + '</g><g id="wcStirn" opacity="0">' + STIRN + '</g>');
+  // Tine liegt im Bett: Gesicht nach oben, Kopf nach rechts
+  const TRAURIG = '<rect x="4" y="-129" width="10" height="5" fill="#f2c9a5"/><path d="M5-124q3.5-3.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  $("wTineBunt").innerHTML = figurDu("wtb", TRAURIG);
+  $("wTineGrau").innerHTML = figurDu("wtg", MUND_GRAU);
+  $("wTsBunt").innerHTML = figurDu("wsb", TRAURIG);
+  $("wTsGrau").innerHTML = figurDu("wsg", MUND_GRAU);
+  const sitzen = (p, an) => { for (const k of ["1", "2"]) $(p + k).setAttribute("transform", an ? "rotate(-90," + (k === "1" ? -5 : 5) + ",-72)" : ""); };
+  const MUND_LACHEN = $("wcM").innerHTML;
+  const MUND_SAUER = '<path d="M5-125h7" stroke="#22183a" stroke-width="2" stroke-linecap="round"/><path d="M2-142l9 3" stroke="#22183a" stroke-width="2.2" stroke-linecap="round"/>';
+  $("wGeist").innerHTML = GEIST;
+  $("wBlasen").innerHTML = blaseHTML("wBc") + denkHTML("wBd") + blaseHTML("wBt") + denkHTML("wBe");
+  // Mitbringsel
+  const DINGE = {
+    medizin: '<rect x="-14" y="-20" width="28" height="20" rx="3" fill="#fff" stroke="#22183a" stroke-width="2"/><path d="M0-16v12M-6-10h12" stroke="#e8385f" stroke-width="3"/>',
+    suppe: '<path d="M-16-12h32q0 12-16 12q-16 0-16-12z" fill="#f0a63a" stroke="#22183a" stroke-width="2"/><path d="M-5-16q-3-5 0-9M4-16q-3-5 0-9" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>',
+    geschenk: '<rect x="-14" y="-24" width="28" height="24" fill="#e8385f" stroke="#22183a" stroke-width="2"/><path d="M0-24v24M-14-14h28" stroke="#ffd54a" stroke-width="3"/><path d="M0-24q-10-10-10 0M0-24q10-10 10 0" fill="none" stroke="#ffd54a" stroke-width="3"/>',
+    tee: '<path d="M-10-20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#9fc7e8" stroke="#22183a" stroke-width="2"/><path d="M10-15q8 0 8 5t-8 5" fill="none" stroke="#22183a" stroke-width="2"/><path d="M-2-24q-3-5 0-9" stroke="#bbb" stroke-width="2" fill="none"/>'
+  };
+  const ABLAGE = [612, 640, 668, 696];
+  const suppeG = document.createElementNS(NS, "g"); suppeG.innerHTML = DINGE[WINTER_LETZTER_DING] || DINGE.suppe; $("wTischDinge").appendChild(suppeG);
+  const dingG = [];
+  WINTER_BESUCHE.forEach((b, i) => { const g = document.createElementNS(NS, "g"); g.innerHTML = DINGE[b.ding] || DINGE.geschenk; $("wDinge").appendChild(g); dingG.push(g); });
+  // Schnee im Fenster
+  const SN = [];
+  for (let i = 0; i < 30; i++) { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", 2 + Math.random() * 2.5); c.setAttribute("fill", "#fff"); $("wSchnee").appendChild(c); SN.push({c, x: 760 + Math.random() * 190, y: 80 + Math.random() * 180, v: 20 + Math.random() * 30, ph: Math.random() * 6}); }
+  const ein = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+  const tineSagt = (text, denkt) => { blasen.t = {text: "", rest: 0}; blasen.e = {text: "", rest: 0}; blasen[denkt ? "e" : "t"] = {text, rest: 2, farbe: grau > 0.6 ? "#5a5470" : "#22183a", grund: grau > 0.6 ? "#e4e4ea" : (denkt ? "#f1eff6" : "#fff")}; };
+  const carinaSagt = (text, denkt, dauer) => { blasen.c = {text: "", rest: 0}; blasen.d = {text: "", rest: 0}; blasen[denkt ? "d" : "c"] = denkt ? {text, rest: dauer || 2, farbe: "#5a5470", grund: "#f1eff6"} : {text, rest: dauer || 2}; };
+  // Ablauf des letzten Besuchs: [Sekunde, Aktion]
+  const LETZT = [];
+  // Tine erzählt, Carina denkt dazwischen
+  LETZT.push([2.6, () => { carinaSagt(WINTER_LETZTER_SAGT, false); }]);
+  // Tine erzählt → Carina tröstet → Carina denkt dazwischen
+  WINTER_PANIK.forEach((x, i) => LETZT.push([4.6 + i * 6.6, () => { tineSagt(x, false); }]));
+  WINTER_TROST.forEach((x, i) => LETZT.push([6.8 + i * 6.6, () => { carinaSagt(x, false); grauZiel = Math.min(1, 0.45 + (i + 1) * 0.55 / WINTER_TROST.length); }]));
+  WINTER_CARINA_DENKT.forEach((x, i) => LETZT.push([9 + i * 6.6, () => { carinaSagt(x, true); }]));
+  WINTER_GESPENST.forEach((x, i) => LETZT.push([26.2 + i * 2.2, () => { tineSagt(x, false); }]));
+  LETZT.push([2.5, () => { sitzt = true; }]);
+  // erst wenn das Gespenst auf dem Bett ist und Tine weg ist
+  LETZT.push([35.6, () => { sitzt = false; sauer = true; stirn = true; carinaSagt(WINTER_STIRN, false, 2.2); }]);
+  LETZT.push([38, () => { stirn = false; }]);
+  WINTER_GEHEN.forEach((x, i) => LETZT.push([38.2 + i * 2.6, () => { carinaSagt(x, false, 2.4); }]));
+  WINTER_TINE_ALLEIN.forEach((x, i) => LETZT.push([43.2 + i * 3, () => { tineSagt(x, true); blasen.e.rest = 2.8; }]));
+  LETZT.sort((p, q) => p[0] - q[0]);
+  function reset() {
+    t = 0; laeuft = false; warte = 1.5; fertig = false; gesagt = 0; akt = -1; grau = 0; grauZiel = 0; stirn = false; sitzt = false; sauer = false;
+    blasen = {c: {text: "", rest: 0}, d: {text: "", rest: 0}, t: {text: "", rest: 0}, e: {text: "", rest: 0}};
+    $("wFx").innerHTML = ""; $("wEnde").hidden = true; $("wTitel").textContent = "Winter";
+    zeichne(0);
+  }
+  // welche Szene (Besuch) gerade läuft
+  function wo() {
+    let r = t - VOR;
+    if (r < 0) return {n: -1, lt: r};
+    for (let i = 0; i < WINTER_BESUCHE.length; i++) { if (r < BESUCH) return {n: i, lt: r}; r -= BESUCH; }
+    return {n: WINTER_BESUCHE.length, lt: r};
+  }
+  function tick(dt) {
+    if (!laeuft) { warte -= dt; if (warte <= 0) laeuft = true; zeichne(dt); return; }
+    if (!fertig) t += dt;
+    const {n, lt} = wo();
+    if (n !== akt) { akt = n; gesagt = 0; }
+    if (n >= 0 && n < WINTER_BESUCHE.length) {
+      const b = WINTER_BESUCHE[n];
+      if (gesagt === 0 && lt > 2.6) { gesagt = 1; carinaSagt(b.carina, false); }
+      if (gesagt === 1 && lt > 4.8) { gesagt = 2; grauZiel = b.grau; tineSagt(b.tine[0], b.tine[1]); }
+    } else if (n === WINTER_BESUCHE.length) {
+      while (gesagt < LETZT.length && lt >= LETZT[gesagt][0]) LETZT[gesagt++][1]();
+      if (!fertig && lt > LETZTER) { fertig = true; $("wEnde").hidden = false; $("wNochmal").focus(); }
+    }
+    grau += (grauZiel - grau) * Math.min(1, dt * 1.5);
+    zeichne(dt);
+  }
+  function zeichne(dt) {
+    const T = performance.now() / 1000;
+    const {n, lt} = wo();
+    const letzter = n === WINTER_BESUCHE.length;
+    for (const s of SN) { s.y += s.v * dt; if (s.y > 262) { s.y = 78; s.x = 760 + Math.random() * 190; } s.c.setAttribute("cx", (s.x + Math.sin(T + s.ph) * 6).toFixed(1)); s.c.setAttribute("cy", s.y.toFixed(1)); }
+    // Abblenden, Zwischentitel
+    let schwarz = 1;
+    if (n >= 0 && !letzter) schwarz = Math.max(1 - ein(0, 0.7, lt), ein(BESUCH - 0.7, BESUCH, lt));
+    else if (letzter) schwarz = Math.max(1 - ein(0, 0.7, lt), 0.55 * ein(LETZTER - 1.5, LETZTER, lt));
+    $("wSchwarz").setAttribute("opacity", schwarz.toFixed(2));
+    let titel = 0;
+    if (n < 0 && laeuft) titel = Math.min(ein(0, 0.8, t), 1 - ein(1.8, 2.5, t));
+    if (fertig || (letzter && lt > LETZTER - 1)) { $("wTitel").textContent = WINTER_ENDE; titel = ein(LETZTER - 1, LETZTER, lt); }
+    $("wTitel").setAttribute("opacity", titel.toFixed(2));
+    const zw = n >= 0 ? (letzter ? WINTER_LETZTER_TEXT : WINTER_BESUCHE[n].text) : "";
+    $("wZwischen").textContent = zw || "";
+    $("wZwischen").setAttribute("opacity", (zw ? Math.min(ein(0.2, 0.8, lt), 1 - ein(2.2, 2.8, lt)) : 0).toFixed(2));
+    // Carina: herein, ans Bett, wieder hinaus
+    let cx = -100, cBlick = 1, geht = false;
+    const ZIEL = letzter ? STUHL_C : BETT_C;
+    if (n >= 0) {
+      const raus0 = letzter ? 40.6 : 7, raus1 = letzter ? 42.6 : 9;
+      const rein = ein(0.5, 2.3, lt), raus = ein(raus0, raus1, lt);
+      if (lt < raus0) { cx = TUER + (ZIEL - TUER) * rein; geht = rein > 0 && rein < 1; }
+      else { cx = ZIEL - (ZIEL - TUER) * raus; cBlick = -1; geht = raus < 1; }
+      $("wC").setAttribute("opacity", (lt < 0.5 ? ein(0.2, 0.5, lt) : 1 - ein(raus1 - 0.3, raus1, lt)).toFixed(2));
+    }
+    const schritt = Math.sin(T * 9);
+    const cSitzt = letzter && sitzt;
+    $("wC").setAttribute("transform", "translate(" + cx.toFixed(1) + "," + (cSitzt ? SITZ : B) + ") scale(" + (SK * cBlick) + "," + SK + ")");
+    if (cSitzt) sitzen("wc", true); else beineG("wc", geht ? schritt * 18 : 0);
+    const mund = sauer ? MUND_SAUER : MUND_LACHEN;
+    if ($("wcM").innerHTML !== mund) $("wcM").innerHTML = mund;
+    $("wcArme").setAttribute("opacity", stirn ? 0 : 1); $("wcStirn").setAttribute("opacity", stirn ? 1 : 0);
+    // Mitbringsel: in der Hand, dann aufs Nachtkästchen
+    dingG.forEach((g, i) => {
+      if (n < i) { g.style.display = "none"; return; }
+      g.style.display = "";
+      let x = ABLAGE[i], y = 360;
+      if (n === i) { const w = ein(3.6, 4.2, lt); const hx = cx + 26, hy = B - 90; x = hx + (ABLAGE[i] - hx) * w; y = hy + (360 - hy) * w; }
+      g.setAttribute("transform", "translate(" + x.toFixed(1) + "," + y.toFixed(1) + ")");
+    });
+    suppeG.style.display = letzter ? "" : "none";
+    if (letzter) { const w = ein(2.3, 2.9, lt); const hx = cx + 26, hy = B - 90; suppeG.setAttribute("transform", "translate(" + (hx + (440 - hx) * w).toFixed(1) + "," + (hy + (352 - hy) * w).toFixed(1) + ")"); }
+    // Tine: zittert umso mehr, je mehr Angst sie hat
+    const angst = n < 0 ? 0.2 : letzter ? 1 : 0.3 + n * 0.25;
+    const z = letzter && lt > 24 ? 0 : angst * (letzter && lt > 4.8 ? 3 : 1.6);   // am Ende kein Zittern mehr
+    const jx = (Math.random() - 0.5) * z, jy = (Math.random() - 0.5) * z;
+    $("wTine").setAttribute("transform", "translate(" + (880 + jx).toFixed(1) + "," + (372 + jy).toFixed(1) + ") rotate(90) scale(-1.5,1.5)");
+    $("wTineBunt").setAttribute("opacity", (1 - grau).toFixed(2)); $("wTineGrau").setAttribute("opacity", grau.toFixed(2));
+    // beim letzten Besuch sitzt Tine am Tisch statt im Bett
+    $("wTine").style.display = letzter ? "none" : ""; $("wDecke").style.display = letzter ? "none" : "";
+    $("wTineSitzt").style.display = letzter ? "" : "none"; $("wDeckeFlach").style.display = letzter ? "" : "none";
+    $("wTineSitzt").setAttribute("transform", "translate(" + (STUHL_T + jx).toFixed(1) + "," + (SITZ + jy).toFixed(1) + ") scale(" + (-SK) + "," + SK + ")");
+    sitzen("wsb", true); sitzen("wsg", true);
+    $("wTsBunt").setAttribute("opacity", (1 - grau).toFixed(2)); $("wTsGrau").setAttribute("opacity", grau.toFixed(2));
+    // Tine verschwindet, wenn das Gespenst zum Bett fliegt
+    $("wTineSitzt").setAttribute("opacity", letzter ? (1 - ein(32.8, 33.8, lt)).toFixed(2) : 1);
+    let tk = letzter ? {x: STUHL_T - 8, y: KOPF_S} : TK;
+    if (letzter && lt > 35) tk = {x: 960, y: 205};
+    $("wKalt").setAttribute("opacity", (0.3 * grau).toFixed(2));
+    // das Gespenst: legt sich über Tine, dann setzt es sich aufs Bett
+    let gOp = 0, gx = STUHL_T, gy = 445, gs = 1.6;
+    if (letzter) {
+      gOp = ein(24.4, 25.8, lt);
+      const w = ein(32.8, 35.2, lt);
+      gx = STUHL_T + (960 - STUHL_T) * w; gy = 445 + (398 - 445) * w - Math.sin(w * Math.PI) * 120; gs = 1.6 - 0.2 * w;
+    }
+    $("wGeist").setAttribute("transform", "translate(" + gx.toFixed(1) + "," + gy.toFixed(1) + ") scale(" + gs.toFixed(2) + ") rotate(" + (Math.sin(T * 2) * 3).toFixed(1) + ")");
+    $("wGeist").setAttribute("opacity", gOp.toFixed(2));
+    const ck = cSitzt ? KOPF_S : KOPF;
+    zeichneBlase("wBc", blasen.c, cx + 8 * cBlick, ck, dt, 10, 1190);
+    zeichneBlase("wBd", blasen.d, cx + 8 * cBlick, ck - 6, dt, 10, 1190);
+    zeichneBlase("wBt", blasen.t, tk.x, tk.y, dt, 10, 1190);
+    zeichneBlase("wBe", blasen.e, tk.x, tk.y - 6, dt, 10, 1190);
+  }
+  $("wNochmal").addEventListener("click", () => reset());
+  $("wZurueck").addEventListener("click", () => zeige("titel"));
+  return {reset, tick};
+})();
+
+// =============== Besuch melden (erst beim 1. Klick/Tipp) ===============
+// Trage hier deinen Web3Forms Access Key ein (von web3forms.com). Leer = es wird nichts geschickt.
+const BESUCH_KEY = "1135dfae-d494-41ba-8ec0-4c7020f915d2";
+function meldeBesuch() {
+  if (!BESUCH_KEY) return;
+  try { if (sessionStorage.getItem("besuch_gemeldet")) return; sessionStorage.setItem("besuch_gemeldet", "1"); } catch (e) {}
+  const jetzt = new Date().toLocaleString("de-AT");
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "Accept": "application/json"},
+    body: JSON.stringify({
+      access_key: BESUCH_KEY,
+      subject: "Tine und das Gespenst wurde geöffnet",
+      from_name: "Tine und das Gespenst",
+      message: "Die Seite wurde geöffnet und benutzt am " + jetzt + "."
+    })
+  }).catch(() => {});
+}
+["click", "keydown", "touchstart"].forEach(ev => addEventListener(ev, meldeBesuch, {passive: true}));
+// zweite Meldung: wenn der letzte Film „Winter" geöffnet wird
+function meldeWinter() {
+  if (!BESUCH_KEY) return;
+  try { if (sessionStorage.getItem("winter_gemeldet")) return; sessionStorage.setItem("winter_gemeldet", "1"); } catch (e) {}
+  const jetzt = new Date().toLocaleString("de-AT");
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "Accept": "application/json"},
+    body: JSON.stringify({
+      access_key: BESUCH_KEY,
+      subject: "Film „Winter\u201c wurde geöffnet",
+      from_name: "Tine und das Gespenst",
+      message: "Der letzte Film „Winter\u201c wurde geöffnet am " + jetzt + "."
+    })
+  }).catch(() => {});
+}
+
+// =============== Seiten ===============
+const FILME = {sommer: SOMMER, spiel2: SPIEL2, herbst: HERBST, spiel: SPIEL, winter: WINTER};
+const TITEL = {sommer: ["Sommer", "Tine und das Gespenst · Film 1 von 3"], spiel2: ["Wie bekommt man Tine?", "Tine und das Gespenst · Spiel 1"],
+  herbst: ["Herbst", "Tine und das Gespenst · Film 2 von 3"], winter: ["Winter", "Tine und das Gespenst · Film 3 von 3"], spiel: ["Beziehung mit Tine", "Tine und das Gespenst · Spiel 2"]};
+let aktiv = "titel", letzte = 0;
+function zeige(name) {
+  aktiv = name;
+  document.querySelectorAll("[data-v]").forEach(x => x.classList.toggle("an", x.dataset.v === name));
+  $("kopf").hidden = !FILME[name];
+  if (TITEL[name]) { $("kopfTitel").textContent = TITEL[name][0]; $("kopfUnter").textContent = TITEL[name][1]; }
+  if (name === "winter") meldeWinter();
+  if (FILME[name]) FILME[name].reset();
+  scrollTo({top: 0});
+}
+$("zurueck").addEventListener("click", () => zeige("titel"));
+const amPC = () => matchMedia("(pointer:fine)").matches && innerWidth >= 900;
+function vollbild(an) {
+  try {
+    if (an && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    if (!an && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  } catch (e) {}
+}
+if (document.fullscreenEnabled && amPC()) $("vollbild").hidden = false;
+$("vollbild").addEventListener("click", () => vollbild(!document.fullscreenElement));
+document.addEventListener("fullscreenchange", () => { $("vollbild").textContent = document.fullscreenElement ? "Vollbild aus" : "Vollbild"; });
+document.querySelectorAll(".film[data-film]").forEach(b => b.addEventListener("click", () => { if (amPC()) vollbild(true); zeige(b.dataset.film); }));
+function schleife(t) {
+  const dt = Math.min(0.05, (t - letzte) / 1000 || 0);
+  letzte = t;
+  if (FILME[aktiv]) FILME[aktiv].tick(dt);
+  requestAnimationFrame(schleife);
+}
+SOMMER.reset();
+requestAnimationFrame(schleife);
+}
+</script>
+</body>
+</html>

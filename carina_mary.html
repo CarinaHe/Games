@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carina und Marrys Abenteuer</title>
+<meta name="claude:search" content="Carina und Marrys Abenteuer: vier kleine Pferdespiele. Der verfressene Puk – führe das breite schwarze Pferd Puk über den Bauernhof. Ausreiten mit Nash – galoppiere mit dem ängstlichen Schimmel Nash durch den Wald. Die Herde – bringe fünf Pferde an die Anbindestellen, ohne dass sich feindliche Nachbarn treffen. Bogenschießen – reite mit Carina auf Nash oder Mary auf Puk an Zielscheiben vorbei und triff sie mit Pfeilen. Gezeichneter, verspielter Stil.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#bfe3f5,#1f1735);--ink:light-dark(#22183a,#fff1c2);--karte:light-dark(#fffdf5,#2e2450);--akzent:light-dark(#e8385f,#ff7a96);--leise:light-dark(#5a4a2a,#c9bfa0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;text-align:center}
+button{font:inherit;cursor:pointer;min-height:44px}
+.band{padding:14px max(4vw,12px)}
+.knopf{background:#22183a;color:#ffd54a;border:0;border-radius:999px;padding:10px 26px;font-weight:800}
+.knopf.zart{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.knopf.gross{font-size:20px;padding:13px 40px}
+[data-v]{display:none}[data-v].an{display:block}
+.kopf{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,12px)}
+.kopf[hidden]{display:none}.kopf h1{font-family:Caveat,cursive;font-size:clamp(30px,5vw,44px);margin:0}
+.zurueck{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 18px;font-weight:700}
+.start{max-width:860px;margin:0 auto;padding:10px}
+.start h1{font-family:Caveat,cursive;font-size:clamp(42px,9vw,74px);line-height:1;margin:6px 0}
+.start svg{width:100%;height:auto;border:3px solid var(--ink);border-radius:18px;background:#cfeafc}
+.auswahl{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:16px auto 0}
+@media(max-width:620px){.auswahl{grid-template-columns:1fr}}
+.spiel{background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:16px;text-align:center}
+.spiel:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.spiel:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.spiel b{font-family:Caveat,cursive;font-size:30px;display:block}
+.spiel span{font-size:14px;color:var(--leise)}
+.anzeige{max-width:1200px;margin:0 auto 8px;display:flex;justify-content:flex-end}
+.anzeige div{background:var(--karte);border:2px solid var(--ink);border-radius:12px;padding:4px 14px;font-weight:800}
+.szene{position:relative;max-width:1200px;margin:0 auto;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#bfe3f5}
+.szene svg{display:block;width:100%;height:auto;user-select:none}
+.deckblatt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(34,24,58,.5)}
+.deckblatt[hidden]{display:none}
+.zettel{background:#fffdf5;color:#22183a;border:2px solid #22183a;border-radius:18px;box-shadow:6px 6px 0 #22183a;padding:clamp(14px,3vw,26px);max-width:480px;transform:rotate(-.6deg)}
+.zettel h2{font-family:Caveat,cursive;font-size:clamp(28px,5vw,40px);margin:0 0 6px}
+.zettel p{margin:0 0 12px}.zettel .knopf{margin:4px}
+.jetztknopf{display:block;margin:12px auto 0;font-size:21px;padding:14px 48px;touch-action:manipulation}
+.hilfe{max-width:900px;margin:8px auto 0;color:var(--leise);font-size:14px}
+.puh{animation:puh 1.4s ease-out forwards;transform-box:fill-box}@keyframes puh{from{opacity:0;transform:translateY(8px)}20%{opacity:1}to{opacity:0;transform:translateY(-36px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="kopf" id="kopf" hidden>
+  <h1 id="kopfTitel">Spiel</h1>
+  <button class="zurueck" id="zurueck">Zu den Spielen</button>
+</header>
+<main>
+<!-- Startseite -->
+<section data-v="titel" class="an">
+  <div class="start">
+    <h1>Carina und Marrys Abenteuer</h1>
+    <svg id="buehne" viewBox="0 0 1000 300" role="img" aria-label="Carina mit ihrem Schimmel Nash und Mary mit ihrem schwarzen Pferd Puk auf einer Wiese">
+      <defs><linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f5"/><stop offset="1" stop-color="#e7f6df"/></linearGradient></defs>
+      <rect width="1000" height="300" fill="url(#himmel)"/><circle cx="880" cy="56" r="34" fill="#ffd54a"/>
+      <path d="M0 230q250-26 500 0t500 0V300H0Z" fill="#8fd06a"/><path d="M0 255q250-18 500 0t500 0V300H0Z" fill="#7cc05a"/>
+      <g id="buehneFig"></g>
+    </svg>
+    <div class="auswahl">
+      <button class="spiel" data-spiel="nash"><b>Ausreiten mit Nash</b><span>Galoppier durch den Wald und bremse rechtzeitig, bevor Nash erschrickt.</span></button>
+      <button class="spiel" data-spiel="puk"><b>Der verfressene Puk</b><span>Führ Puk über den Hof und zieh rechtzeitig am Halfter, bevor er frisst.</span></button>
+      <button class="spiel" data-spiel="herde"><b>Die Herde</b><span>Bring alle Pferde an die Anbindestellen – aber nicht jedes darf neben jedem stehen!</span></button>
+      <button class="spiel" data-spiel="bogen"><b>Bogenschießen</b><span>Reite an den Zielscheiben vorbei und triff sie mit deinen Pfeilen.</span></button>
+    </div>
+  </div>
+</section>
+<!-- Spiel 1: Puk (von oben) -->
+<section data-v="puk" class="band">
+  <div class="anzeige"><div>Geschafft: <b id="pZahl">0 / 8</b></div></div>
+  <div class="szene">
+    <svg id="pSvg" viewBox="0 0 1200 520" role="img" aria-label="Von oben: Mary führt das breite schwarze Pferd Puk über einen Weg. Auf dem Weg liegt Fressbares; zieh Puk rechtzeitig nach oben oder unten weg.">
+      <rect width="1200" height="520" fill="#7cc05a"/>
+      <rect y="105" width="1200" height="310" fill="#cdb086"/>
+      <path d="M0 105h1200M0 415h1200" stroke="#9c7b4f" stroke-width="4"/>
+      <g id="pBoden" transform="translate(0,0)"></g>
+      <g id="pFeld"></g>
+      <path id="pSeil" d="" fill="none" stroke="#6a4a2b" stroke-width="3"/>
+      <g id="pPuk"></g>
+      <g id="pMary"></g>
+      <g id="pBlasen"></g>
+    </svg>
+    <div class="deckblatt" id="pStart"><div class="zettel"><h2>Der verfressene Puk</h2><p>Puk ist stark und ständig hungrig – sobald Fressbares in der Nähe ist, zieht es ihn hin. Zieh ihn mit <b>hoch</b>/<b>runter</b> rechtzeitig weg, damit er nichts erwischt. Frisst er einmal, kannst du ihn nicht mehr halten!</p><button class="knopf gross" id="pLos">Los geht's</button></div></div>
+    <div class="deckblatt" id="pSieg" hidden><div class="zettel"><h2>Gewonnen!</h2><p id="pSiegText"></p><button class="knopf" id="pNochmal">Nochmal</button> <button class="knopf zart" id="pZurueck">Zu den Spielen</button></div></div>
+    <div class="deckblatt" id="pAus" hidden><div class="zettel"><h2>Oje …</h2><p id="pAusText"></p><button class="knopf" id="pNochmal2">Nochmal</button> <button class="knopf zart" id="pZurueck2">Zu den Spielen</button></div></div>
+  </div>
+  <div style="display:flex;gap:16px;justify-content:center;margin-top:12px">
+    <button class="knopf jetztknopf" id="pHoch" style="margin:0">▲ Hoch</button>
+    <button class="knopf jetztknopf" id="pRunter" style="margin:0">▼ Runter</button>
+  </div>
+  <p class="hilfe">Am Computer: Pfeiltasten ↑ ↓. Am Handy: Knopf gedrückt halten.</p>
+</section>
+<!-- Spiel 2: Nash -->
+<section data-v="nash" class="band">
+  <div class="anzeige" style="gap:10px">
+    <div>Tempo: <span style="display:inline-block;width:120px;height:13px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;vertical-align:middle;background:light-dark(#fff,#2a2148)"><i id="nTempo" style="display:block;height:100%;width:40%;background:#7cc05a"></i></span></div>
+    <div>Geschafft: <b id="nZahl">0 / 6</b></div>
+  </div>
+  <div class="szene">
+    <svg id="nSvg" viewBox="0 0 1200 520" role="img" aria-label="Wald: Carina galoppiert auf dem ängstlichen Schimmel Nash, Mary folgt auf dem schwarzen Pferd Puk. Drossle rechtzeitig das Tempo, bevor Nash etwas erschreckt.">
+      <defs><linearGradient id="nHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdeaf5"/><stop offset="1" stop-color="#e7f6df"/></linearGradient></defs>
+      <rect width="1200" height="520" fill="url(#nHimmel)"/>
+      <rect y="430" width="1200" height="90" fill="#6fae52"/><path d="M0 430h1200" stroke="#22183a" stroke-width="3"/>
+      <g id="nWaldFern" transform="translate(0,430)"></g>
+      <g id="nBaeume" transform="translate(0,430)"></g>
+      <g id="nPukGrp"><g id="nPuk"></g><path d="M40.6 -161.4Q68 -128 99 -136" fill="none" stroke="#c08a4e" stroke-width="3" stroke-linecap="round"/><g id="nMary" transform="translate(2,-108) scale(0.92)"></g></g>
+      <g id="nReit"><g id="nNash" transform="scale(1.5)"></g><path id="nReins" d="" fill="none" stroke="#7a4a2b" stroke-width="3.5" stroke-linecap="round"/><g id="nCarina" transform="translate(-6,-150) scale(1.35)"></g></g>
+      <g id="nFeld"></g>
+      <g id="nFx"></g>
+      <g id="nBlasen"></g>
+    </svg>
+    <div class="deckblatt" id="nStart"><div class="zettel"><h2>Ausreiten mit Nash</h2><p>Nash fürchtet sich vor allem – Rehen, Rascheln, Spaziergängern. Mary und Puk reiten hinterher. Sobald etwas auftaucht (ein <b>!</b> erscheint), drossle schnell das Tempo – <b>bevor</b> ihr es erreicht. Sonst geht Nash durch!</p><button class="knopf gross" id="nLos">Los geht's</button></div></div>
+    <div class="deckblatt" id="nSieg" hidden><div class="zettel"><h2>Gewonnen!</h2><p id="nSiegText"></p><button class="knopf" id="nNochmal">Nochmal</button> <button class="knopf zart" id="nZurueck">Zu den Spielen</button></div></div>
+    <div class="deckblatt" id="nAus" hidden><div class="zettel"><h2>Oje …</h2><p id="nAusText"></p><button class="knopf" id="nNochmal2">Nochmal</button> <button class="knopf zart" id="nZurueck2">Zu den Spielen</button></div></div>
+  </div>
+  <button class="knopf jetztknopf" id="nKnopf">Langsamer!</button>
+  <p class="hilfe">Am Computer: Leertaste. Am Handy: auf den Knopf tippen.</p>
+</section>
+<!-- Spiel 3: Die Herde -->
+<section data-v="herde" class="band">
+  <div class="anzeige"><div>Angebunden: <b id="hZahl">0 / 5</b></div></div>
+  <div class="szene">
+    <svg id="hSvg" viewBox="0 0 1200 600" role="img" aria-label="Innenhof eines Bauernhofs von oben: zwei Anbindebalken mit Anbindestellen. Die Pferde werden im rechten Winkel zur Wand angebunden. Bring Puk, Nash, Scotty, Runa und Sophie hin, ohne dass sich feindliche Nachbarn treffen.">
+      <rect width="1200" height="600" fill="#cdb086"/>
+      <rect x="20" y="20" width="1160" height="560" rx="14" fill="none" stroke="#8a6a44" stroke-width="10"/>
+      <rect x="40" y="40" width="1120" height="64" fill="#b89a70"/><path d="M40 104h1120" stroke="#8a6a44" stroke-width="4"/>
+      <rect x="110" y="114" width="540" height="12" rx="6" fill="#8a6a44"/>
+      <rect x="750" y="114" width="360" height="12" rx="6" fill="#8a6a44"/>
+      <rect x="520" y="572" width="160" height="16" fill="#8a6a44" stroke="#22183a" stroke-width="3"/>
+      <g id="hSpots"></g>
+      <g id="hFeld"></g>
+      <g id="hFx"></g>
+      <g id="hBlasen"></g>
+    </svg>
+    <div class="deckblatt" id="hStart"><div class="zettel"><h2>Die Herde</h2><p>Bind alle fünf Pferde an. Aber Achtung: Nicht jedes Pferd verträgt sich mit seinem Nachbarn – manche schnappen! Tippe ein Pferd an und dann einen Platz. Mit der Zeit findest du heraus, wer neben wem stehen darf.</p><button class="knopf gross" id="hLos">Los geht's</button></div></div>
+    <div class="deckblatt" id="hSieg" hidden><div class="zettel"><h2>Geschafft!</h2><p id="hSiegText"></p><button class="knopf" id="hNochmal">Nochmal</button> <button class="knopf zart" id="hZurueck">Zu den Spielen</button></div></div>
+  </div>
+  <p class="hilfe" id="hHinweis">Tippe ein Pferd an, dann einen freien Platz. Ein besetzter Platz tauscht die Pferde. Die zwei Balken sind getrennt – Pferde an verschiedenen Balken sind keine Nachbarn.</p>
+</section>
+<!-- Spiel 4: Bogenschießen -->
+<section data-v="bogen" class="band">
+  <div class="anzeige" style="gap:10px"><div>Treffer: <b id="bZahl">0 / 6</b></div><div>Pfeile: <b id="bPfeilZahl">10</b></div></div>
+  <div class="szene">
+    <svg id="bSvg" viewBox="0 0 1200 520" role="img" aria-label="Reiterin galoppiert von links nach rechts an Zielscheiben vorbei und schießt mit Pfeil und Bogen auf die Scheiben.">
+      <defs><linearGradient id="bHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdeaf5"/><stop offset="1" stop-color="#e7f6df"/></linearGradient></defs>
+      <rect width="1200" height="520" fill="url(#bHimmel)"/>
+      <rect y="430" width="1200" height="90" fill="#6fae52"/><path d="M0 430h1200" stroke="#22183a" stroke-width="3"/>
+      <g id="bFern" transform="translate(0,430)"></g>
+      <g id="bNah" transform="translate(0,430)"></g>
+      <g id="bZiele"></g>
+      <g id="bReit"><g id="bPferd"></g><g id="bReiter"></g><g id="bBogen"></g></g>
+      <g id="bPfeile"></g>
+      <g id="bFx"></g>
+      <g id="bBlasen"></g>
+    </svg>
+    <div class="deckblatt" id="bStart"><div class="zettel"><h2>Bogenschießen</h2><p>Wähle, wer reiten soll. Du reitest an Zielscheiben vorbei – tippe auf <b>Schießen</b> (oder Leertaste), sobald eine Scheibe vor dir auftaucht, und triff sie mit dem Pfeil!</p><button class="knopf gross" id="bCar" style="margin:4px">Carina auf Nash</button> <button class="knopf gross" id="bMar" style="margin:4px">Mary auf Puk</button></div></div>
+    <div class="deckblatt" id="bSieg" hidden><div class="zettel"><h2>Getroffen!</h2><p id="bSiegText"></p><button class="knopf" id="bNochmal">Nochmal</button> <button class="knopf zart" id="bZurueck">Zu den Spielen</button></div></div>
+    <div class="deckblatt" id="bAus" hidden><div class="zettel"><h2>Pfeile alle …</h2><p id="bAusText"></p><button class="knopf" id="bNochmal2">Nochmal</button> <button class="knopf zart" id="bZurueck2">Zu den Spielen</button></div></div>
+  </div>
+  <button class="knopf jetztknopf" id="bKnopf">Schießen! 🏹</button>
+  <p class="hilfe">Am Computer: Leertaste. Am Handy: auf den Knopf tippen.</p>
+</section>
+</main>
+<script>
+{
+const NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);
+const S=' stroke="#22183a" stroke-width="2.4" stroke-linejoin="round"';
+const Sm=' stroke="#22183a" stroke-width="2" stroke-linejoin="round"';
+// --- Carina stehend (blauer Pulli, blonder Dutt), Gehbeine c1/c2 ---
+function figurCarina(p){
+  return '<g id="'+p+'1"><path d="M-11-72H-1V-5H-15Z" fill="#c9b99a"'+Sm+'/><path d="M-17-6h17v5h-17z" fill="#fff"'+Sm+'/></g>'+
+    '<g id="'+p+'2"><path d="M1-72H11L15-5H1Z" fill="#c9b99a"'+Sm+'/><path d="M0-6h18v5h-18z" fill="#fff"'+Sm+'/></g>'+
+    '<path d="M-14-66Q-17-92-13-112Q0-119 13-112Q17-92 14-66Z" fill="#5b8dd6"'+Sm+'/>'+
+    '<path d="M-14-70h28" stroke="#3f6fb8" stroke-width="3"/>'+
+    '<g id="'+p+'Arm"><rect x="13" y="-112" width="8" height="48" rx="4" fill="#5b8dd6"'+Sm+'/><circle cx="17" cy="-62" r="3.5" fill="#f2c9a5"'+Sm+'/></g>'+
+    '<rect x="-21" y="-112" width="8" height="48" rx="4" fill="#5b8dd6"'+Sm+'/><circle cx="-17" cy="-62" r="3.5" fill="#f2c9a5"'+Sm+'/>'+
+    '<rect x="-4" y="-122" width="8" height="10" fill="#f2c9a5"/>'+
+    '<circle cx="-11" cy="-136" r="8" fill="#ffe07a"'+Sm+'/>'+
+    '<circle cy="-132" r="13" fill="#f2c9a5"'+Sm+'/>'+
+    '<path d="M-13-129Q-15-147 1-147Q14-147 13-137Q7-141 1-141Q-8-141-13-129Z" fill="#ffe07a"'+Sm+'/>'+
+    '<circle cx="7" cy="-134" r="1.8" fill="#22183a"/><path d="M5-126q4 2.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>';
+}
+// --- Mary stehend: größer, dunkle Locken, beerenfarben ---
+function figurMary(p){
+  let curls=""; [[-11,-168,7],[1,-172,7],[-16,-158,6],[-17,-146,5.5],[9,-168,6],[-4,-170,6],[13,-156,5.5]].forEach(c=>curls+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="#3a241a"'+Sm+'/>');
+  return '<g id="'+p+'1"><rect x="-11" y="-92" width="10" height="88" rx="2" fill="#3a3550"'+Sm+'/><path d="M-15-6h16v5h-16z" fill="#fff"'+Sm+'/></g>'+
+    '<g id="'+p+'2"><rect x="1" y="-92" width="10" height="88" rx="2" fill="#3a3550"'+Sm+'/><path d="M0-6h17v5h-17z" fill="#fff"'+Sm+'/></g>'+
+    '<path d="M-16-86Q-19-116-14-140Q0-148 14-140Q19-116 16-86Z" fill="#9a4f86"'+Sm+'/>'+
+    '<rect x="-23" y="-140" width="8" height="54" rx="4" fill="#9a4f86"'+Sm+'/><rect x="15" y="-140" width="8" height="54" rx="4" fill="#9a4f86"'+Sm+'/>'+
+    '<circle cx="-19" cy="-84" r="3.6" fill="#e3b58f"'+Sm+'/><circle cx="19" cy="-84" r="3.6" fill="#e3b58f"'+Sm+'/>'+
+    '<rect x="-4" y="-150" width="8" height="12" fill="#e3b58f"/>'+
+    '<circle cy="-162" r="13" fill="#e3b58f"'+Sm+'/>'+curls+
+    '<circle cx="7" cy="-164" r="1.8" fill="#22183a"/><path d="M5-156q4 2.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>';
+}
+// --- Reiter(in), sitzend, Blick nach rechts; Ursprung (0,0) = Sitz im Sattel ---
+function reiter(o){
+  const h=o.haut, s2=Sm;
+  let hinten, oben;
+  if(o.locken){
+    // dunkler Lockenkopf wie am Startbild: runde Locken rund um den Kopf bis zum Kinn
+    hinten="";
+    oben="";
+    [[-11,-114,7],[1,-118,7],[-16,-104,6.5],[-17,-92,6],[9,-115,6],[-4,-117,6.5],[13,-101,5.5]].forEach(c=>oben+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="'+o.haar+'"'+s2+'/>');
+  } else {
+    // blonder Bob wie am Startbild: runde volle Haarmasse um Hinterkopf bis zum Kinn + Pony
+    hinten='<path d="M3-120 Q-22-120 -24-96 Q-25-78 -14-70 Q-6-80 -10-96 Q-12-110 2-117 Z" fill="'+o.haar+'"'+s2+'/>';
+    oben='<circle cx="-8" cy="-116" r="9" fill="'+o.haar+'"'+s2+'/>'+
+         '<path d="M-13-108 Q-15-128 1-128 Q14-128 13-116 Q6-121 1-121 Q-7-121 -13-108 Z" fill="'+o.haar+'"'+s2+'/>';
+  }
+  return hinten+
+    '<path d="M0-6 Q24-2 26 16 Q27 32 21 48 L8 48 Q13 30 11 14 Q9-2 -9-2 Z" fill="'+o.hose+'"'+s2+'/>'+
+    '<path d="M7 48h16v5h-16z" fill="#fff"'+s2+'/>'+
+    '<path d="M-13-4 Q-16-42-12-84 Q0-92 12-84 Q16-42 13-4 Z" fill="'+o.top+'"'+s2+'/>'+
+    '<path d="M6-80 Q28-76 42-60" stroke="'+o.top+'" stroke-width="9" fill="none" stroke-linecap="round"/>'+
+    '<circle cx="42" cy="-58" r="3.6" fill="'+h+'"'+s2+'/>'+
+    '<rect x="-4" y="-96" width="8" height="12" fill="'+h+'"/>'+
+    '<circle cy="-108" r="12" fill="'+h+'"'+s2+'/>'+oben+
+    '<circle cx="7" cy="-110" r="1.7" fill="#22183a"/><path d="M5-102q4 2.3 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>';
+}
+const reiterCarina=()=>reiter({hose:"#c9b99a",top:"#5b8dd6",haut:"#f2c9a5",haar:"#ffe07a",locken:false});
+const reiterMary=()=>reiter({hose:"#3a3550",top:"#9a4f86",haut:"#e3b58f",haar:"#3a241a",locken:true});
+
+// ein Bein: leicht konisch, mit Huf und angedeutetem Gelenk
+function bein(id,x,len,fill,huf,knie){
+  const t=-len;
+  return '<g id="'+id+'">'+
+    '<path d="M'+(x-6.5)+' '+t+' C'+(x-7)+' '+(t*0.45)+' '+(x-6)+' -16 '+(x-5)+' -4 L'+(x+5)+' -4 C'+(x+6)+' -16 '+(x+7)+' '+(t*0.45)+' '+(x+6.5)+' '+t+' Z" fill="'+fill+'"'+S+'/>'+
+    '<path d="M'+(x-6)+' -5 L'+(x+6)+' -5 L'+(x+5)+' 4 L'+(x-5)+' 4 Z" fill="'+huf+'"'+S+'/>'+
+    '<path d="M'+(x-4.5)+' '+(t*0.5)+' q4.5 2.5 9 0" stroke="'+knie+'" stroke-width="1.6" fill="none" opacity=".45" stroke-linecap="round"/></g>';
+}
+// Nash: eleganter Schimmel, ängstlich
+function figurNash(p){
+  const koerper="#fbfbfd", schatten="#e6e7ee", maehne="#cdd0da", huf="#5a5f7a";
+  const BODY="M-70-128 C-40-139 -10-135 12-132 C38-131 55-151 64-176 C70-185 87-185 93-176 C101-169 109-159 115-149 C117-143 112-136 105-137 C96-139 87-141 80-145 C74-149 70-139 64-127 C58-114 56-95 52-82 C50-73 28-69 0-69 C-30-69 -52-74 -60-82 C-71-91 -75-109 -79-115 C-81-121 -76-126 -70-128 Z";
+  return '<g>'+
+    // Schweif
+    '<path d="M-68-96 C-98-94 -108-58 -92-22 C-98-48 -84-74 -70-80 C-82-64 -82-38 -72-24 C-80-52 -68-80 -60-90 Z" fill="'+maehne+'"'+S+'/>'+
+    bein(p+"P1",-54,78,koerper,huf,"#c8cad4")+bein(p+"P2",-38,76,koerper,huf,"#c8cad4")+
+    '<path d="'+BODY+'" fill="'+koerper+'"'+S+'/>'+
+    '<path d="M50-80 C20-72 -30-72 -58-82 C-48-64 14-60 48-70 Z" fill="'+schatten+'"/>'+
+    bein(p+"P3",28,82,koerper,huf,"#c8cad4")+bein(p+"P4",44,80,koerper,huf,"#c8cad4")+
+    // Mähne am Hals
+    '<path d="M16-130 C34-142 52-160 63-178 C58-156 48-132 36-116 C30-124 22-128 16-130 Z" fill="'+maehne+'"'+S+'/>'+
+    // Schopf
+    '<path d="M90-178 q9 8 4 20 q-7-6-10-14z" fill="'+maehne+'"'+S+'/>'+
+    // Ohr
+    '<path d="M74-176 l-2-15 10 9z" fill="'+koerper+'"'+S+'/>'+
+    // Auge (groß, ängstlich), Nüster, besorgtes Maul
+    '<circle cx="99" cy="-157" r="6" fill="#fff"'+S+'/><circle cx="101" cy="-156" r="2.6" fill="#22183a"/>'+
+    '<path d="M92-166 q7-5 13 1" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+    '<ellipse cx="108" cy="-143" rx="2" ry="2.6" fill="#22183a"/>'+
+    '<path d="M101-137 q6 3 10 -1" stroke="#22183a" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+
+    // Schweißtropfen
+    '<path d="M84-170 q-4 8 0 10 q4-2 0-10z" fill="#8fd3ff" stroke="#22183a" stroke-width="1.3"/>'+
+    '</g>';
+}
+// Puk: schwarz, breit, gemütlich/verfressen
+function figurPuk(p){
+  const koerper="#36313f", schatten="#27232f", maehne="#1a1722", huf="#4a4558";
+  const BODY="M-86-122 C-48-138 -4-132 20-129 C46-128 62-148 70-170 C76-178 92-178 98-170 C106-164 114-154 120-144 C122-138 117-131 111-132 C101-134 92-136 85-140 C79-144 75-132 69-119 C62-104 60-86 54-70 C48-54 18-49 -18-51 C-56-53 -82-63 -90-82 C-98-100 -94-114 -86-122 Z";
+  return '<g>'+
+    '<path d="M-84-92 C-114-90 -124-54 -106-18 C-112-46 -98-70 -84-76 C-96-58 -96-30 -86-16 C-94-46 -82-74 -74-86 Z" fill="'+maehne+'"'+S+'/>'+
+    bein(p+"Q1",-62,62,koerper,huf,"#4a4558")+bein(p+"Q2",-42,60,koerper,huf,"#4a4558")+
+    '<path d="'+BODY+'" fill="'+koerper+'"'+S+'/>'+
+    '<path d="M52-66 C18-54 -28-54 -62-66 C-50-44 20-40 50-54 Z" fill="'+schatten+'"/>'+
+    bein(p+"Q3",30,66,koerper,huf,"#4a4558")+bein(p+"Q4",46,64,koerper,huf,"#4a4558")+
+    '<path d="M22-128 C42-142 62-160 70-172 C64-150 52-126 40-110 C34-118 28-124 22-128 Z" fill="'+maehne+'"'+S+'/>'+
+    '<path d="M96-172 q9 8 4 20 q-7-6-10-14z" fill="'+maehne+'"'+S+'/>'+
+    '<path d="M80-170 l-2-15 10 9z" fill="'+koerper+'"'+S+'/>'+
+    // schläfriges Auge
+    '<path d="M96-150 q6-4 11 1" stroke="#22183a" stroke-width="2.2" fill="none" stroke-linecap="round"/>'+
+    '<ellipse cx="114" cy="-136" rx="2.2" ry="2.8" fill="#1a1722"/>'+
+    '</g>';
+}
+
+// --- Puk von oben (Vogelperspektive), Blick nach rechts ---
+function pukOben(){
+  const k="#36313f",m="#1b1826",s2=' stroke="#22183a" stroke-width="2.4" stroke-linejoin="round"';
+  return '<path d="M-68 0q-30-6-40 0q10 6 40 0z" fill="'+m+'"'+s2+'/>'+
+    '<ellipse cx="-34" cy="-34" rx="9" ry="6" fill="'+m+'"'+s2+'/><ellipse cx="-34" cy="34" rx="9" ry="6" fill="'+m+'"'+s2+'/>'+
+    '<ellipse cx="36" cy="-34" rx="9" ry="6" fill="'+m+'"'+s2+'/><ellipse cx="36" cy="34" rx="9" ry="6" fill="'+m+'"'+s2+'/>'+
+    '<ellipse cx="0" cy="0" rx="72" ry="40" fill="'+k+'"'+s2+'/>'+
+    '<path d="M-10 0q40-6 70 0q-30 6-70 0z" fill="'+m+'" opacity=".6"/>'+
+    '<ellipse cx="86" cy="0" rx="24" ry="19" fill="'+k+'"'+s2+'/>'+
+    '<path d="M70-16l-4-12 12 6zM70 16l-4 12 12-6z" fill="'+k+'"'+s2+'/>'+
+    '<circle cx="92" cy="-8" r="2.4" fill="#22183a"/><circle cx="92" cy="8" r="2.4" fill="#22183a"/>'+
+    '<path d="M104-6q6 2 0 4" stroke="#22183a" stroke-width="2" fill="none"/>';
+}
+// --- Mary von oben, führt (Blick nach rechts) ---
+function maryOben(){
+  const s2=' stroke="#22183a" stroke-width="2.4" stroke-linejoin="round"';
+  let curls=""; [[-6,-12,5],[-10,0,5],[-6,12,5],[2,-10,4.5],[2,10,4.5]].forEach(c=>curls+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="#3a241a"'+s2+'/>');
+  return '<ellipse cx="-4" cy="0" rx="15" ry="19" fill="#9a4f86"'+s2+'/>'+
+    '<circle cx="8" cy="0" r="12" fill="#e3b58f"'+s2+'/>'+curls+
+    '<circle cx="16" cy="-4" r="1.6" fill="#22183a"/><circle cx="16" cy="4" r="1.6" fill="#22183a"/>';
+}
+
+// --- allgemeines Pferd von oben (Vogelperspektive), Blick nach rechts ---
+function pferdOben(o){
+  const s2=' stroke="#22183a" stroke-width="2.4" stroke-linejoin="round"';
+  const k=o.k,m=o.m,gr=o.gr||1,b=+((o.br||40*gr)/gr).toFixed(1),bb=+(b-6).toFixed(1);
+  let extra="";
+  if(o.fluffy) extra='<circle cx="104" cy="0" r="7" fill="'+m+'"'+s2+'/><path d="M-10 0q46-9 90 0q-44 9-90 0z" fill="'+m+'"/>';
+  return '<g transform="scale('+gr+')">'+
+    '<path d="M-68 0q-30-6-42 0q12 6 42 0z" fill="'+m+'"'+s2+'/>'+
+    '<ellipse cx="-34" cy="-'+bb+'" rx="9" ry="6" fill="'+m+'"'+s2+'/><ellipse cx="-34" cy="'+bb+'" rx="9" ry="6" fill="'+m+'"'+s2+'/>'+
+    '<ellipse cx="36" cy="-'+bb+'" rx="9" ry="6" fill="'+m+'"'+s2+'/><ellipse cx="36" cy="'+bb+'" rx="9" ry="6" fill="'+m+'"'+s2+'/>'+
+    '<ellipse cx="0" cy="0" rx="72" ry="'+b+'" fill="'+k+'"'+s2+'/>'+
+    '<path d="M-14 0q44-8 84 0q-40 8-84 0z" fill="'+m+'" opacity=".45"/>'+extra+
+    '<ellipse cx="86" cy="0" rx="24" ry="19" fill="'+k+'"'+s2+'/>'+
+    '<path d="M70-16l-4-12 12 6zM70 16l-4 12 12-6z" fill="'+k+'"'+s2+'/>'+
+    '<circle cx="92" cy="-8" r="2.4" fill="#22183a"/><circle cx="92" cy="8" r="2.4" fill="#22183a"/>'+
+    '</g>';
+}
+
+const zufall=a=>a[Math.floor(Math.random()*a.length)];
+const GY=430;
+function blaseHTML(p){return '<g id="'+p+'" opacity="0"><rect id="'+p+'R" rx="12" height="40" fill="#fff" stroke="#22183a" stroke-width="2.5"/><path id="'+p+'S" d="M0 0l12 15 8-15z" fill="#fff" stroke="#22183a" stroke-width="2.5" stroke-linejoin="round"/><text id="'+p+'T" font-family="Nunito,sans-serif" font-weight="800" font-size="20" fill="#22183a" text-anchor="middle"></text></g>';}
+function zeigeBlase(p,b,kx,ky,dt){b.rest-=dt;const an=b.rest>0&&b.text;$(p).setAttribute("opacity",an?1:0);if(!an)return;if($(p+"T").textContent!==b.text)$(p+"T").textContent=b.text;const br=b.text.length*11+30,bx=Math.min(1180-br,Math.max(10,kx-br/2)),by=ky-54;$(p+"R").setAttribute("x",bx);$(p+"R").setAttribute("y",by);$(p+"R").setAttribute("width",br);$(p+"T").setAttribute("x",bx+br/2);$(p+"T").setAttribute("y",by+27);$(p+"S").setAttribute("transform","translate("+Math.min(bx+br-26,Math.max(bx+8,kx-10))+","+(by+38)+")");}
+function animBeine(defs,t,amp,freq,laufen){defs.forEach(d=>{const a=laufen?Math.sin(t*freq+d[3])*amp:0;$(d[0]).setAttribute("transform","rotate("+a.toFixed(1)+","+d[1]+","+d[2]+")");});}
+
+// ====== gemeinsame Spiel-Engine ======
+function macheSpiel(cfg){
+  let trigs,spawnT,geschafft,phase,tempo,endT,endeGezeigt;
+  function hud(){$(cfg.id+"Zahl").textContent=geschafft+" / "+cfg.ziel;}
+  function reset(){
+    trigs=[];spawnT=cfg.start;geschafft=0;phase="bereit";tempo=cfg.tempo0;endT=0;endeGezeigt=false;
+    $(cfg.id+"Feld").innerHTML="";
+    $(cfg.id+"Start").hidden=false;$(cfg.id+"Sieg").hidden=true;$(cfg.id+"Aus").hidden=true;
+    cfg.reset();hud();cfg.zeichne(0,{tempo,phase,trigs,geschafft,endT});
+  }
+  function los(){$(cfg.id+"Start").hidden=true;phase="laufen";}
+  function aktion(){
+    if(phase!=="laufen")return;
+    const z=trigs.find(t=>!t.erledigt&&t.x<=cfg.warnX&&t.x>cfg.gefahrX);
+    if(z){z.erledigt=true;z.ok=true;z.rt=0;geschafft++;hud();cfg.erfolg(z);
+      if(geschafft>=cfg.ziel){phase="sieg";endT=0;}}
+    else cfg.leer&&cfg.leer();
+  }
+  function tick(dt){
+    if(phase==="laufen"){
+      tempo=cfg.tempoFn(geschafft);
+      spawnT-=dt;
+      if(spawnT<=0){const g=document.createElementNS(NS,"g");const art=cfg.art();g.innerHTML=cfg.bild(art);$(cfg.id+"Feld").appendChild(g);const o={art,x:1290,g,erledigt:false,ok:false,warnte:false,rt:0};cfg.beiSpawn&&cfg.beiSpawn(o);trigs.push(o);spawnT=cfg.abstand(geschafft);}
+      for(const o of trigs){o.x-=tempo*dt;o.rt+=dt;
+        if(!o.erledigt&&!o.warnte&&o.x<=cfg.warnX){o.warnte=true;const w=o.g.querySelector(".warn");if(w)w.setAttribute("opacity",1);cfg.warnung(o);}
+        if(!o.erledigt&&o.x<=cfg.gefahrX){o.erledigt=true;phase="verloren";endT=0;cfg.fehler(o);}}
+      trigs=trigs.filter(o=>{if(o.x<-140){o.g.remove();return false;}return true;});
+    }else if(phase==="sieg"||phase==="verloren"){endT+=dt;
+      if(endT>cfg.endeDauer&&!endeGezeigt){endeGezeigt=true;
+        if(phase==="sieg"){$(cfg.id+"SiegText").textContent=cfg.siegText.replace("#",geschafft);$(cfg.id+"Sieg").hidden=false;}
+        else{$(cfg.id+"AusText").textContent=cfg.ausText;$(cfg.id+"Aus").hidden=false;}}}
+    cfg.zeichne(dt,{tempo,phase,trigs,geschafft,endT});
+  }
+  return {reset,los,aktion,tick};
+}
+
+// ================= Spiel 1: Der verfressene Puk (von oben) =================
+const PUK=(()=>{
+  const PX=330, OBEN=120, UNTEN=400;
+  $("pPuk").innerHTML=pukOben();
+  $("pMary").innerHTML=maryOben();
+  $("pBlasen").innerHTML=blaseHTML("pBP");
+  let bd=""; for(let i=0;i<60;i++){const x=Math.random()*1440,y=120+Math.random()*280;bd+=Math.random()<0.5?'<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(2+Math.random()*3).toFixed(0)+'" fill="#b89a6e"/>':'<path d="M'+x.toFixed(0)+' '+y.toFixed(0)+'q-2-6 1-9" stroke="#9cae63" stroke-width="2.5" fill="none" stroke-linecap="round"/>';} $("pBoden").innerHTML=bd+'<g transform="translate(1440,0)">'+bd+'</g>';
+  const ICON={
+    apfel:'<circle r="13" fill="#e8385f" stroke="#22183a" stroke-width="2.4"/><path d="M0-13q8-6 12 0" fill="#4f8a4f" stroke="#22183a" stroke-width="2"/>',
+    karotte:'<path d="M-14 0 L10-9 L10 9 Z" fill="#e8873d" stroke="#22183a" stroke-width="2.4"/><path d="M10-8l9-4M10 0h10M10 8l9 4" stroke="#4f8a4f" stroke-width="3.5" stroke-linecap="round"/>',
+    heu:'<rect x="-16" y="-16" width="32" height="32" rx="4" fill="#e3c14e" stroke="#22183a" stroke-width="2.4"/><path d="M-16-6h32M-16 6h32M-5-16v32M6-16v32" stroke="#c9a53a" stroke-width="2"/>',
+    eimer:'<circle r="15" fill="#8d93b3" stroke="#22183a" stroke-width="2.4"/><circle r="8" fill="#e3c14e"/>',
+    gras:'<path d="M-12 2q-3-16 1-22M-3 2q0-18 2-24M5 2q3-18 8-22" fill="none" stroke="#4f8a4f" stroke-width="4.5" stroke-linecap="round"/>'
+  };
+  const ARTEN=["apfel","karotte","heu","eimer","gras"];
+  const ZIEL=8;
+  let foods,spawnT,geschafft,phase,puky,maryy,dir,endT,endeGezeigt,essen,lunge,blasen,off;
+  function hud(){$("pZahl").textContent=geschafft+" / "+ZIEL;}
+  function reset(){foods=[];spawnT=1.3;geschafft=0;phase="bereit";puky=260;maryy=260;dir=0;endT=0;endeGezeigt=false;essen=null;lunge=0;blasen={p:{text:"",rest:0}};off=0;
+    $("pFeld").innerHTML="";$("pStart").hidden=false;$("pSieg").hidden=true;$("pAus").hidden=true;hud();zeichne(0);}
+  function los(){$("pStart").hidden=true;phase="laufen";}
+  function setDir(d){dir=d;}
+  function tempo(){return 150+geschafft*11;}
+  function tick(dt){
+    if(phase==="laufen"){
+      off+=tempo()*dt;
+      spawnT-=dt;
+      if(spawnT<=0){const art=ARTEN[Math.floor(Math.random()*ARTEN.length)];const g=document.createElementNS(NS,"g");g.innerHTML=ICON[art];$("pFeld").appendChild(g);
+        foods.push({art,x:1270,y:150+Math.random()*(UNTEN-150),g,erledigt:false,ok:false});spawnT=Math.max(1.5,2.1-geschafft*0.07);}
+      puky+=dir*170*dt;
+      const nah=foods.filter(f=>!f.erledigt&&f.x>PX&&f.x<PX+300).sort((a,b)=>a.x-b.x)[0];
+      if(nah)puky+=Math.sign(nah.y-puky)*30*dt;         // Gier zieht Puk zum Futter
+      puky=Math.max(OBEN,Math.min(UNTEN,puky));
+      maryy+=(puky-maryy)*Math.min(1,dt*4);
+      for(const f of foods){f.x-=tempo()*dt;
+        if(!f.erledigt&&f.x<=PX+58&&f.x>PX-26){ if(Math.abs(f.y-puky)<38){f.erledigt=true;essen=f;phase="verloren";endT=0;blasen.p={text:"Mampf, mampf!",rest:3};} }
+        if(!f.erledigt&&f.x<PX-30){f.erledigt=true;f.ok=true;geschafft++;hud();blasen.p={text:zufall(["Brrr!","Nein, Puk!","Weiter!"]),rest:1.1};
+          if(geschafft>=ZIEL){phase="sieg";endT=0;}}
+      }
+      foods=foods.filter(f=>{if(f.x<-130){f.g.remove();return false;}return true;});
+    }else if(phase==="verloren"||phase==="sieg"){endT+=dt;
+      if(phase==="verloren")lunge=Math.min(1,lunge+dt*3);
+      if(endT>2&&!endeGezeigt){endeGezeigt=true;
+        if(phase==="sieg"){$("pSiegText").textContent="Geschafft! Du hast Puk "+geschafft+" Mal rechtzeitig weggezogen.";$("pSieg").hidden=false;}
+        else{$("pAusText").textContent="Puk hat etwas erwischt! Jetzt ist er einfach zu stark – er zieht dich mit.";$("pAus").hidden=false;}}}
+    zeichne(dt);
+  }
+  function zeichne(dt){
+    const T=performance.now()/1000,laufen=phase==="laufen";
+    $("pBoden").setAttribute("transform","translate("+(-(off%140)).toFixed(1)+",0)");
+    let px=PX, py=puky;
+    if(essen){px=PX+lunge*(essen.x-PX)*0.6;py=puky+lunge*(essen.y-puky)*0.6;}
+    const wig=laufen?Math.sin(T*10)*1.5:0;
+    $("pPuk").setAttribute("transform","translate("+px.toFixed(1)+","+(py+wig).toFixed(1)+")");
+    $("pMary").setAttribute("transform","translate("+(PX+135).toFixed(1)+","+maryy.toFixed(1)+")");
+    $("pSeil").setAttribute("d","M"+(PX+135-14)+" "+maryy+"Q"+(PX+90)+" "+((maryy+py)/2)+" "+(px+104)+" "+py);
+    for(const f of foods){f.g.setAttribute("transform","translate("+f.x.toFixed(1)+","+f.y.toFixed(1)+")");if(f.ok)f.g.setAttribute("opacity",.4);
+      // Warnung: wenn Futter nahe und fast auf Puks Höhe
+      if(!f.erledigt&&f.x<PX+360&&f.x>PX&&Math.abs(f.y-puky)<70){ if(!f.g.querySelector(".w")){const w=document.createElementNS(NS,"g");w.setAttribute("class","w");w.innerHTML='<circle cy="-30" r="13" fill="#fff" stroke="#e8385f" stroke-width="3"/><text y="-23" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="22" fill="#e8385f">!</text>';f.g.appendChild(w);} }
+      else { const w=f.g.querySelector(".w"); if(w)w.remove(); }
+    }
+    zeigeBlase("pBP",blasen.p,px,py-54,dt);
+  }
+  return {reset,los,tick,setDir};
+})();
+
+// ================= Spiel 2: Ausreiten mit Nash (Tempo-Modell) =================
+const NASH=(()=>{
+  const NX=400, SAFE=250, VMAX=560, VSTART=210;
+  // Zaumzeug: Backenstück + Nasenriemen + Trensenring; die Zügel gehen vom Ring in die Hand
+  const zaum=(d,x,y,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="3.4" fill="#e9c46a" stroke="#22183a" stroke-width="1.4"/>`;
+  $("nNash").innerHTML=figurNash("n")+zaum("M75-175 Q82-156 95-141 M111-155 L95-141",95,-141,"#7a4a2b");
+  $("nCarina").innerHTML=reiterCarina();
+  $("nPuk").innerHTML=figurPuk("mp")+zaum("M77-171 Q85-151 99-136 M116-150 L99-136",99,-136,"#c08a4e");
+  $("nMary").innerHTML=reiterMary();
+  $("nBlasen").innerHTML=blaseHTML("nBN")+blaseHTML("nBC");
+  // schönerer Wald: ferne Hügel + ferne Baumreihe + nahe Bäume + Büsche
+  function baum(gr,c1,c2){const t=gr*1.0;return '<rect x="'+(-5*gr)+'" y="'+(-60*gr)+'" width="'+(10*gr)+'" height="'+(60*gr)+'" fill="#6a4a2b" stroke="#22183a" stroke-width="2"/>'+
+    '<circle cx="0" cy="'+(-78*gr)+'" r="'+(34*gr)+'" fill="'+c1+'" stroke="#22183a" stroke-width="2.2"/>'+
+    '<circle cx="'+(-22*gr)+'" cy="'+(-64*gr)+'" r="'+(23*gr)+'" fill="'+c2+'" stroke="#22183a" stroke-width="2.2"/>'+
+    '<circle cx="'+(22*gr)+'" cy="'+(-66*gr)+'" r="'+(25*gr)+'" fill="'+c1+'" stroke="#22183a" stroke-width="2.2"/>'+
+    '<circle cx="'+(-6*gr)+'" cy="'+(-90*gr)+'" r="'+(17*gr)+'" fill="'+c2+'" stroke="#22183a" stroke-width="2.2"/>';}
+  const busch='<circle cx="-10" cy="-10" r="12" fill="#5a9a5a" stroke="#22183a" stroke-width="2.2"/><circle cx="8" cy="-12" r="13" fill="#4f8a4f" stroke="#22183a" stroke-width="2.2"/><circle cx="0" cy="-20" r="11" fill="#5a9a5a" stroke="#22183a" stroke-width="2.2"/>';
+  let fern="";
+  fern+='<path d="M0-60 Q300-110 600-70 T1200-80 T1800-70 V0 H0 Z" fill="#9ccb86" opacity=".7"/>';
+  for(let i=0;i<16;i++) fern+='<g transform="translate('+(i*130+30)+',-70) scale(.6)" opacity=".75">'+baum(1,"#5f9e66","#4f8a52")+'</g>';
+  let nah="";
+  for(let i=0;i<9;i++){const gr=0.95+Math.random()*0.5; nah+='<g transform="translate('+(i*210+60)+','+(-6-Math.random()*16).toFixed(0)+') scale('+gr.toFixed(2)+')">'+baum(1,"#4f8a4f","#5aa85a")+'</g>';}
+  for(let i=0;i<6;i++) nah+='<g transform="translate('+(i*300+170)+',-2)">'+busch+'</g>';
+  $("nWaldFern").innerHTML=fern;
+  $("nBaeume").innerHTML=nah;
+  const WARN='<g class="warn" opacity="0"><circle cy="-62" r="15" fill="#fff" stroke="#e8385f" stroke-width="3"/><text y="-54" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="24" fill="#e8385f">!</text></g>';
+  const ICON={
+    reh:'<ellipse cx="0" cy="-30" rx="19" ry="11" fill="#b5793f" stroke="#22183a" stroke-width="2.4"/><rect x="-15" y="-22" width="4.5" height="22" fill="#b5793f" stroke="#22183a" stroke-width="2"/><rect x="10" y="-22" width="4.5" height="22" fill="#b5793f" stroke="#22183a" stroke-width="2"/><path d="M15-36L24-54" stroke="#b5793f" stroke-width="6" stroke-linecap="round"/><circle cx="26" cy="-56" r="7.5" fill="#b5793f" stroke="#22183a" stroke-width="2.4"/><path d="M23-62l-3-9M29-62l3-9" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="round"/><circle cx="28" cy="-57" r="1.6" fill="#22183a"/><circle cx="-10" cy="-32" r="2" fill="#fff"/>',
+    busch:'<circle cx="-9" cy="-11" r="13" fill="#4f8a4f" stroke="#22183a" stroke-width="2.4"/><circle cx="9" cy="-13" r="14" fill="#5a9a5a" stroke="#22183a" stroke-width="2.4"/><circle cx="0" cy="-22" r="12" fill="#4f8a4f" stroke="#22183a" stroke-width="2.4"/><path d="M-2-30q3-5 7-2M6-28q4-4 7 0" stroke="#3d6b3d" stroke-width="2" fill="none" stroke-linecap="round"/>',
+    wanderer:'<rect x="-6" y="-34" width="13" height="26" rx="4" fill="#4f6ba0" stroke="#22183a" stroke-width="2.4"/><path d="M-10-30h7v18h-7z" fill="#6a4a2b" stroke="#22183a" stroke-width="2"/><rect x="-5" y="-12" width="4.5" height="12" fill="#2b2d42"/><rect x="2" y="-12" width="4.5" height="12" fill="#2b2d42"/><circle cx="1" cy="-42" r="7" fill="#e8c7a0" stroke="#22183a" stroke-width="2.4"/><path d="M4-50q7-3 10 2" fill="#7a5230" stroke="#22183a" stroke-width="2"/><path d="M10-36v34" stroke="#8b5a2b" stroke-width="2.6" stroke-linecap="round"/>'
+  };
+  const ARTEN=["reh","busch","wanderer"], ZIEL=6;
+  const defsN=[["nP1",-54,-78,0],["nP2",-38,-76,Math.PI],["nP3",28,-82,Math.PI],["nP4",44,-80,0]];
+  const defsP=[["mpQ1",-62,-62,0],["mpQ2",-42,-60,Math.PI],["mpQ3",30,-66,Math.PI],["mpQ4",46,-64,0]];
+  let scares,distSeit,geschafft,phase,v,off,endT,endeGezeigt,boltX,bt,endPhase,bremsT,blasen;
+  function herz(x,y){const t=document.createElementNS(NS,"text");t.setAttribute("x",x);t.setAttribute("y",y);t.setAttribute("text-anchor","middle");t.setAttribute("font-size",26);t.setAttribute("fill","#e8385f");t.setAttribute("class","puh");t.textContent="\u2665";$("nFx").appendChild(t);setTimeout(()=>t.remove(),1400);}
+  function hud(){$("nZahl").textContent=geschafft+" / "+ZIEL;}
+  function reset(){scares=[];distSeit=0;geschafft=0;phase="bereit";v=VSTART;off=0;endT=0;endeGezeigt=false;boltX=0;bt=0;endPhase="";bremsT=0;blasen={n:{text:"",rest:0},c:{text:"Ganz ruhig, Nash. \u2665",rest:3}};
+    $("nFeld").innerHTML="";$("nFx").innerHTML="";$("nStart").hidden=false;$("nSieg").hidden=true;$("nAus").hidden=true;hud();zeichne(0);}
+  function los(){$("nStart").hidden=true;phase="laufen";distSeit=600;}
+  function aktion(){if(phase!=="laufen")return; v=Math.max(120,v-190); bremsT=0.35; blasen.c={text:zufall(["Langsam!","Brrr!","Ganz ruhig."]),rest:1};}
+  function spawn(){const art=ARTEN[Math.floor(Math.random()*ARTEN.length)];const g=document.createElementNS(NS,"g");g.innerHTML='<g>'+ICON[art]+'</g>'+WARN;$("nFeld").appendChild(g);
+    scares.push({art,x:1290,g,erledigt:false,ok:false,warnte:false,vonWald:Math.random()<0.5});}
+  function tick(dt){
+    if(phase==="laufen"){
+      bremsT-=dt;
+      if(bremsT<=0) v=Math.min(VMAX, v+58*dt);
+      off+=v*dt; distSeit+=v*dt;
+      const gap=Math.max(1050,1700-geschafft*110);
+      if(distSeit>=gap && scares.filter(s=>!s.erledigt).length===0){spawn();distSeit=0;}
+      for(const s of scares){ s.x-=v*dt;
+        if(!s.warnte&&s.x<=1100){s.warnte=true;const w=s.g.querySelector(".warn");if(w)w.setAttribute("opacity",1);}
+        if(!s.erledigt&&s.x<=545){s.erledigt=true;
+          if(v<=SAFE){s.ok=true;geschafft++;hud();blasen.n={text:zufall(["puh","schnauf"]),rest:1};herz(NX+30,GY-250);if(geschafft>=ZIEL){phase="sieg";endT=0;}}
+          else{phase="verloren";endPhase="bolt";bt=0;blasen.n={text:"!!!",rest:3};}}
+      }
+      scares=scares.filter(s=>{if(s.x<-150){s.g.remove();return false;}return true;});
+    }else if(phase==="sieg"||phase==="verloren"){endT+=dt;
+      if(phase==="verloren"){bt+=dt; if(bt>0.3)boltX+=1100*dt;}
+      if(endT>(phase==="verloren"?2.6:1.2)&&!endeGezeigt){endeGezeigt=true;
+        if(phase==="sieg"){$("nSiegText").textContent="Geschafft! Du hast Nash "+geschafft+" Mal rechtzeitig gebremst und sicher durch den Wald gebracht.";$("nSieg").hidden=false;}
+        else{$("nAusText").textContent="Zu schnell am Hindernis! Nash erschrickt und geht mit dir durch.";$("nAus").hidden=false;}}}
+    zeichne(dt);
+  }
+  function zeichne(dt){
+    const T=performance.now()/1000,laufen=phase==="laufen";
+    $("nWaldFern").setAttribute("transform","translate("+(-((off*0.35)%130)).toFixed(1)+",430)");
+    $("nBaeume").setAttribute("transform","translate("+(-(off%210)).toFixed(1)+",430)");
+    // Tempo-Anzeige
+    const frac=Math.min(1,v/VMAX); $("nTempo").style.width=(frac*100).toFixed(0)+"%"; $("nTempo").style.background=v<=SAFE?"#7cc05a":"#e8385f";
+    // Beine schneller bei mehr Tempo
+    const freq=6+v/50;
+    animBeine(defsN,T,(laufen||endPhase==="bolt")?12:0,freq,laufen||endPhase==="bolt");
+    animBeine(defsP,T,laufen?10:0,10,laufen);
+    let rot=0;
+    if(endPhase==="bolt"){if(bt<0.3)rot=-18*(bt/0.3);else rot=Math.min(0,-18+(bt-0.3)*72);}
+    let nervig=0;
+    if(phase==="bereit")nervig=1;
+    else if(laufen&&endPhase!=="bolt"){ const schnell=v>SAFE?(v-SAFE)/(VMAX-SAFE):0; const nah=scares.some(s=>s.warnte&&!s.erledigt)?0.6:0; nervig=Math.max(schnell,nah); }
+    const zz=nervig*2.6, zx=(Math.random()-0.5)*zz, zy=(Math.random()-0.5)*zz;
+    $("nReit").setAttribute("transform","translate("+(NX+boltX+zx).toFixed(1)+","+(GY+zy).toFixed(1)+") rotate("+rot.toFixed(1)+",0,0)");
+    // ruhige Momente: Herzchen
+    if(laufen&&v<=SAFE&&!scares.some(s=>s.warnte&&!s.erledigt)){ if(Math.random()<dt*0.8) herz(NX+40+(Math.random()-0.5)*60,GY-230); }
+    $("nReins").setAttribute("d","M51 -228Q100 -190 142.5 -211.5");
+    const py=GY-Math.abs(Math.sin(T*(laufen?10:3)))*4;
+    $("nPukGrp").setAttribute("transform","translate(115,"+py.toFixed(1)+") scale(1.18)");
+    for(const s of scares){const yoff=s.vonWald?(-120*Math.max(0,Math.min(1,(s.x-1060)/230))):0;
+      s.g.setAttribute("transform","translate("+s.x.toFixed(1)+","+(GY+yoff).toFixed(1)+")");
+      if(s.ok)s.g.firstChild.setAttribute("opacity",.4);
+      const w=s.g.querySelector(".warn");if(w&&s.warnte&&!s.erledigt)w.setAttribute("transform","translate(0,"+(Math.sin(T*8)*3).toFixed(1)+")");}
+    zeigeBlase("nBN",blasen.n,NX+boltX+160,GY-230,dt);
+    zeigeBlase("nBC",blasen.c,NX+boltX,GY-250,dt);
+  }
+  return {reset,los,aktion,tick};
+})();
+
+// ================= Spiel 3: Die Herde =================
+const HERDE=(()=>{
+  const DEF=[
+    {id:"puk",name:"Puk",o:{k:"#36313f",m:"#1b1826",gr:1.05,br:53}},
+    {id:"nash",name:"Nash",o:{k:"#fbfbfd",m:"#d4d6df",gr:1.0,br:38}},
+    {id:"scotty",name:"Scotty",o:{k:"#b5793f",m:"#5a3a1f",gr:0.72,br:32,fluffy:true}},
+    {id:"runa",name:"Runa",o:{k:"#c68a52",m:"#3a2a18",gr:0.84,br:32,fluffy:true}},
+    {id:"sophie",name:"Sophie",o:{k:"#7a4a2b",m:"#3a2416",gr:1.14,br:45}}
+  ];
+  const NAME={}; DEF.forEach(d=>NAME[d.id]=d.name);
+  // Sophie und Runa schnappen nach ALLEN ausser Puk. (Nash/Scotty vertragen sich mit allen ausser diesen beiden.)
+  const BEISSER=["sophie","runa"];
+  const PUFFER=["puk","scotty"]; // nach Puk und Scotty schnappt niemand
+  function streit(a,b){ // gibt Angreifer zurueck (0..2)
+    const ag=[];
+    if(BEISSER.includes(a)&&!PUFFER.includes(b)) ag.push(a);
+    if(BEISSER.includes(b)&&!PUFFER.includes(a)) ag.push(b);
+    return ag;
+  }
+  // Zwei getrennte Balken: Balken A (3 Plaetze), Balken B (2 Plaetze). Nachbarn nur innerhalb eines Balkens.
+  const SPOTS=[{x:200,bal:0},{x:380,bal:0},{x:560,bal:0},{x:820,bal:1},{x:1000,bal:1}];
+  const OY=236;            // Pferd-Mittelpunkt (im rechten Winkel zur Wand)
+  const NACHBARN=[[0,1],[1,2],[3,4]];
+  const HEIM={}; DEF.forEach((d,i)=>HEIM[d.id]={x:250+i*175,y:476});
+  let spotOf,sel,phase,snap,pos,konfPaare,blasen;
+  // Plaetze: Pfosten + senkrechter Stellplatz + Treffer-Rahmen + Klickflaeche
+  $("hSpots").innerHTML=SPOTS.map((p,i)=>`<g transform="translate(${p.x},0)"><rect x="-4" y="120" width="8" height="30" fill="#9c7b4f" stroke="#22183a" stroke-width="2"/><rect id="hSlot${i}" x="-50" y="${OY-86}" width="100" height="160" rx="16" fill="none" stroke="#9c7b4f" stroke-width="3.5" stroke-dasharray="8 8"/><rect id="hRing${i}" x="-62" y="${OY-90}" width="124" height="168" rx="18" fill="none" stroke="#e8385f" stroke-width="0"/><rect id="hHit${i}" x="-62" y="${OY-92}" width="124" height="176" fill="#000" opacity="0.001" style="cursor:pointer"/></g>`).join("");
+  // Pferde (im rechten Winkel = nach oben gedreht), Name aufrecht darunter
+  $("hFeld").innerHTML=DEF.map(d=>`<g id="hP_${d.id}" style="cursor:pointer"><rect id="hSel_${d.id}" x="-60" y="-94" width="120" height="176" rx="16" fill="none" stroke="#ffd54a" stroke-width="5" opacity="0"/><circle r="54" fill="#000" opacity="0.001"/><g transform="rotate(-90)">${pferdOben(d.o)}</g><text y="100" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="17" fill="#22183a" stroke="#fffdf5" stroke-width="3.5" paint-order="stroke">${d.name}</text></g>`).join("");
+  $("hBlasen").innerHTML=blaseHTML("hBx");
+  $("hFx").innerHTML=`<g id="hBite" opacity="0"><circle r="20" fill="#ffd54a" stroke="#e8385f" stroke-width="3"/><path d="M-13-4l5 9 5-9 5 9 5-9" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M-13 6l5-9 5 9 5-9 5 9" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>`;
+  DEF.forEach(d=>$("hP_"+d.id).addEventListener("click",()=>waehle(d.id)));
+  SPOTS.forEach((p,i)=>$("hHit"+i).addEventListener("click",()=>klickPlatz(i)));
+  function belegung(){const b=[null,null,null,null,null];for(const id in spotOf)if(spotOf[id]!=null)b[spotOf[id]]=id;return b;}
+  function platziere(h,i){const bel=belegung(),occ=bel[i],old=spotOf[h];spotOf[h]=i;if(occ&&occ!==h)spotOf[occ]=(old!=null?old:null);}
+  function waehle(id){
+    if(phase!=="laufen")return;
+    if(sel===null)sel=id;
+    else if(sel===id)sel=null;
+    else{ const ti=spotOf[id]; if(ti!=null){platziere(sel,ti);sel=null;} else sel=id; }
+    update();
+  }
+  function klickPlatz(i){ if(phase!=="laufen"||sel===null)return; platziere(sel,i); sel=null; update(); }
+  function konflikte(){const bel=belegung();const res=[];for(const [i,j] of NACHBARN){const a=bel[i],b=bel[j];if(!a||!b)continue;const ag=streit(a,b);for(const g of ag){const opfer=(g===a?b:a);res.push({ag:g,opfer,si:(g===a?i:j),oi:(g===a?j:i)});}}return res;}
+  function update(){
+    for(const d of DEF)$("hSel_"+d.id).setAttribute("opacity",sel===d.id?1:0);
+    konfPaare=konflikte();
+    const rot=new Set(); konfPaare.forEach(k=>{rot.add(k.si);rot.add(k.oi);});
+    for(let i=0;i<5;i++)$("hRing"+i).setAttribute("stroke-width",rot.has(i)?5:0);
+    const platziert=DEF.filter(d=>spotOf[d.id]!=null).length;
+    $("hZahl").textContent=platziert+" / 5";
+    if(konfPaare.length){const k=konfPaare[0];snap={ag:k.ag,opfer:k.opfer,t:1.1};blasen={rest:2.6,text:NAME[k.ag]+" schnappt nach "+NAME[k.opfer]+"!",sp:k.si};}
+    if(platziert===5&&konfPaare.length===0){phase="sieg";$("hSiegText").textContent="Alle fünf stehen friedlich am Balken.";$("hSieg").hidden=false;}
+  }
+  function reset(){
+    spotOf={};DEF.forEach(d=>spotOf[d.id]=null);sel=null;phase="bereit";snap={ag:null,opfer:null,t:0};konfPaare=[];blasen={rest:0,text:""};
+    pos={};DEF.forEach(d=>pos[d.id]={x:HEIM[d.id].x,y:HEIM[d.id].y});
+    $("hStart").hidden=false;$("hSieg").hidden=true;$("hZahl").textContent="0 / 5";$("hBite").setAttribute("opacity",0);
+    for(const d of DEF)$("hSel_"+d.id).setAttribute("opacity",0);
+    for(let i=0;i<5;i++)$("hRing"+i).setAttribute("stroke-width",0);
+    zeichne(0);
+  }
+  function los(){$("hStart").hidden=true;phase="laufen";}
+  function tick(dt){
+    if(snap.t>0)snap.t-=dt;
+    for(const d of DEF){const si=spotOf[d.id];const zx=si!=null?SPOTS[si].x:HEIM[d.id].x;const zy=si!=null?OY:HEIM[d.id].y;
+      pos[d.id].x+=(zx-pos[d.id].x)*Math.min(1,dt*8);pos[d.id].y+=(zy-pos[d.id].y)*Math.min(1,dt*8);}
+    zeichne(dt);
+  }
+  function zeichne(dt){
+    for(const d of DEF){let x=pos[d.id].x,y=pos[d.id].y,kipp=0;
+      if(snap.ag===d.id&&snap.t>0){const op=snap.opfer;const dir=Math.sign((pos[op]?pos[op].x:x)-x)||1;const w=Math.sin(snap.t*22);x+=dir*(12+w*9);kipp=dir*10;}
+      $("hP_"+d.id).setAttribute("transform","translate("+x.toFixed(1)+","+y.toFixed(1)+") rotate("+kipp.toFixed(1)+")");}
+    // Biss sichtbar: zwischen Angreifer und Opfer
+    if(snap.ag&&snap.t>0&&pos[snap.ag]&&pos[snap.opfer]){const ax=pos[snap.ag].x,ox=pos[snap.opfer].x;const bx=ax+(ox-ax)*0.42,by=OY-6+Math.sin(snap.t*22)*3;$("hBite").setAttribute("opacity",Math.max(0,Math.min(1,snap.t*2)));$("hBite").setAttribute("transform","translate("+bx.toFixed(1)+","+by.toFixed(1)+") scale("+(0.9+Math.abs(Math.sin(snap.t*22))*0.3).toFixed(2)+")");}
+    else $("hBite").setAttribute("opacity",0);
+    if(blasen){blasen.rest-=dt;const an=blasen.rest>0&&blasen.text;if(an){const sp=blasen.sp!=null?blasen.sp:2;const kx=SPOTS[sp]?SPOTS[sp].x:600;zeigeBlase("hBx",{text:blasen.text,rest:99,farbe:"#e8385f"},kx,OY-96,0);}else $("hBx").setAttribute("opacity",0);}
+  }
+  return {reset,los,tick};
+})();
+
+// ================= Spiel 4: Bogenschiessen =================
+const BOGEN=(()=>{
+  const BX=330, V=240, ZIEL=6, PFEILE_MAX=10, ZY=GY-150, GRAV=620, AVX=780, AVY=-40;
+  // Hintergrund (ruhiger Wald)
+  let fern="";
+  for(let i=0;i<16;i++){fern+=`<g transform="translate(${i*130+30},-66) scale(.55)" opacity=".7"><rect x="-5" y="-58" width="10" height="58" fill="#6a4a2b"/><circle cx="0" cy="-74" r="32" fill="#5f9e66" stroke="#22183a" stroke-width="2.4"/><circle cx="-20" cy="-60" r="22" fill="#4f8a52" stroke="#22183a" stroke-width="2.4"/><circle cx="20" cy="-62" r="23" fill="#5f9e66" stroke="#22183a" stroke-width="2.4"/></g>`;}
+  let nah="";
+  for(let i=0;i<7;i++){nah+=`<g transform="translate(${i*230+120},-2)"><circle cx="-10" cy="-10" r="12" fill="#5a9a5a" stroke="#22183a" stroke-width="2.2"/><circle cx="8" cy="-12" r="13" fill="#4f8a4f" stroke="#22183a" stroke-width="2.2"/><circle cx="0" cy="-20" r="11" fill="#5a9a5a" stroke="#22183a" stroke-width="2.2"/></g>`;}
+  $("bFern").innerHTML=fern; $("bNah").innerHTML=nah; $("bBlasen").innerHTML=blaseHTML("bBl");
+  function zielGrafik(){return `<rect x="-4" y="0" width="8" height="150" fill="#9c7b4f" stroke="#22183a" stroke-width="2.4"/><circle r="34" fill="#fffdf5" stroke="#22183a" stroke-width="2.6"/><circle r="26" fill="#e8385f" stroke="#22183a" stroke-width="1.6"/><circle r="17" fill="#fffdf5" stroke="#22183a" stroke-width="1.6"/><circle r="8" fill="#e8385f"/>`;}
+  const PFEIL=`<g><line x1="-22" y1="0" x2="12" y2="0" stroke="#7a5230" stroke-width="3"/><path d="M12 0l-8-5v10z" fill="#4a4558"/><path d="M-22 0l-7-5M-22 0l-7 5" stroke="#d64f6a" stroke-width="2.6" stroke-linecap="round"/></g>`;
+  const defsN=[["bnP1",-54,-78,0],["bnP2",-38,-76,Math.PI],["bnP3",28,-82,Math.PI],["bnP4",44,-80,0]];
+  const defsP=[["bpQ1",-62,-62,0],["bpQ2",-42,-60,Math.PI],["bpQ3",30,-66,Math.PI],["bpQ4",46,-64,0]];
+  let figur,defs,ziele,pfeile,treffer,phase,off,spawnT,spannT,blasen,pfeileUebrig,leerT;
+  function hud(){$("bZahl").textContent=treffer+" / "+ZIEL;$("bPfeilZahl").textContent=pfeileUebrig;}
+  function herz(x,y,z){const t=document.createElementNS(NS,"text");t.setAttribute("x",x);t.setAttribute("y",y);t.setAttribute("text-anchor","middle");t.setAttribute("font-size",26);t.setAttribute("fill","#e8385f");t.setAttribute("class","puh");t.textContent=z||"\u2665";$("bFx").appendChild(t);setTimeout(()=>t.remove(),1400);}
+  function reset(){
+    figur=null;defs=null;ziele=[];pfeile=[];treffer=0;phase="wahl";off=0;spawnT=0;spannT=0;blasen={rest:0,text:""};pfeileUebrig=PFEILE_MAX;leerT=0;
+    $("bZiele").innerHTML="";$("bPfeile").innerHTML="";$("bFx").innerHTML="";$("bBogen").innerHTML="";$("bPferd").innerHTML="";$("bReiter").innerHTML="";
+    $("bStart").hidden=false;$("bSieg").hidden=true;$("bAus").hidden=true;hud();
+  }
+  function waehle(f){
+    figur=f;
+    if(f==="carina"){$("bPferd").innerHTML=`<g transform="scale(1.5)">${figurNash("bn")}</g>`;$("bReiter").innerHTML=`<g transform="translate(-6,-150) scale(1.35)">${reiterCarina()}</g>`;defs=defsN;blasen={rest:2.5,text:"Los, Nash!"};}
+    else{$("bPferd").innerHTML=`<g transform="scale(1.5)">${figurPuk("bp")}</g>`;$("bReiter").innerHTML=`<g transform="translate(-4,-152) scale(1.35)">${reiterMary()}</g>`;defs=defsP;blasen={rest:2.5,text:"Auf geht's, Puk!"};}
+    $("bBogen").innerHTML=`<g transform="translate(56,-222)"><path d="M0-30 Q26 0 0 30" fill="none" stroke="#6a4a2b" stroke-width="5"/><path id="bSehne" d="M0-30 L0 30" stroke="#d8c59a" stroke-width="2"/></g>`;
+    phase="laufen";spawnT=0.6;$("bStart").hidden=true;hud();
+  }
+  function spawn(){const g=document.createElementNS(NS,"g");g.innerHTML=`<g>${zielGrafik()}</g>`;$("bZiele").appendChild(g);ziele.push({x:1280,g,getroffen:false});}
+  function schiessen(){
+    if(phase!=="laufen"||pfeileUebrig<=0)return;
+    pfeileUebrig--; hud(); if(pfeileUebrig<=0)leerT=1.8;
+    spannT=0.18;
+    const sx=BX+64, sy=GY-222;
+    // fester Pfeilflug: der Pfeil fliegt immer gleich – man muss den richtigen Moment treffen!
+    const el=document.createElementNS(NS,"g");el.innerHTML=PFEIL;$("bPfeile").appendChild(el);
+    pfeile.push({x:sx,y:sy,vx:AVX,vy:AVY,el,tot:false});
+    blasen={rest:1,text:zufall(["Zisch!","Fsst!","Hui!"])};
+  }
+  function los(){ if(phase==="wahl"&&figur)phase="laufen"; }
+  function tick(dt){
+    if(phase==="laufen"){
+      off+=V*dt; spawnT-=dt;
+      if(spawnT<=0 && ziele.filter(z=>!z.getroffen&&z.x>700).length===0){spawn();spawnT=1.5+Math.random()*0.7;}
+      for(const z of ziele) z.x-=V*dt;
+      ziele=ziele.filter(z=>{if(z.x<-60){z.g.remove();return false;}return true;});
+      for(const p of pfeile){
+        p.x+=p.vx*dt; p.vy+=GRAV*dt; p.y+=p.vy*dt;
+        for(const z of ziele){ if(z.getroffen)continue;
+          if(Math.abs(p.x-z.x)<20 && Math.abs(p.y-ZY)<26){ z.getroffen=true; p.tot=true; treffer++; hud();
+            z.g.querySelector("g").setAttribute("opacity",.96);
+            const stick=document.createElementNS(NS,"g");stick.setAttribute("transform",`translate(${z.x.toFixed(1)},${ZY.toFixed(1)})`);stick.innerHTML=`<g transform="scale(.9)">${PFEIL}</g>`;stick.dataset.stick=1;stick.dataset.zx=z.x;$("bFx").appendChild(stick);z._stick=stick;
+            herz(z.x,ZY-44,"\u2605");
+            if(treffer>=ZIEL){phase="sieg";setTimeout(()=>{$("bSiegText").textContent="Super gezielt! Du hast "+ZIEL+" Zielscheiben getroffen.";$("bSieg").hidden=false;},500);}
+            break; }
+        }
+        if(p.x>1260||p.y>GY+10)p.tot=true;
+      }
+      pfeile=pfeile.filter(p=>{if(p.tot&&!p._keep){p.el.remove();return false;}return true;});
+      if(phase==="laufen"&&pfeileUebrig<=0){leerT-=dt; if((pfeile.length===0||leerT<=0)&&treffer<ZIEL){phase="aus";setTimeout(()=>{$("bAusText").textContent="Die Pfeile sind alle – du hast "+treffer+" von "+ZIEL+" Scheiben getroffen. Versuch es nochmal!";$("bAus").hidden=false;},400);}}
+    }
+    zeichne(dt);
+  }
+  function zeichne(dt){
+    const T=performance.now()/1000, laufen=phase==="laufen";
+    $("bFern").setAttribute("transform","translate("+(-((off*0.35)%130)).toFixed(1)+",430)");
+    $("bNah").setAttribute("transform","translate("+(-(off%230)).toFixed(1)+",430)");
+    if(defs)animBeine(defs,T,laufen?12:0,6+V/42,laufen);
+    const bob=laufen?Math.abs(Math.sin(T*9))*5:0;
+    $("bReit").setAttribute("transform","translate("+BX+","+(GY-bob).toFixed(1)+")");
+    // Sehne beim Spannen zuruecknehmen
+    if(spannT>0){spannT-=dt;const s=$("bSehne");if(s)s.setAttribute("d","M0-30 Q-12 0 0 30");}
+    else {const s=$("bSehne");if(s)s.setAttribute("d","M0-30 L0 30");}
+    for(const z of ziele) z.g.setAttribute("transform","translate("+z.x.toFixed(1)+","+ZY.toFixed(1)+")");
+    // eingesteckte Pfeile mit dem Ziel mitbewegen
+    $("bFx").querySelectorAll("[data-stick]").forEach(st=>{const z=ziele.find(zz=>zz._stick===st);if(z)st.setAttribute("transform","translate("+z.x.toFixed(1)+","+ZY.toFixed(1)+")");});
+    for(const p of pfeile){const ang=Math.atan2(p.vy,p.vx)*180/Math.PI;p.el.setAttribute("transform","translate("+p.x.toFixed(1)+","+p.y.toFixed(1)+") rotate("+ang.toFixed(1)+")");}
+    zeigeBlase("bBl",blasen,BX+10,GY-250,dt);
+  }
+  return {reset,waehle,los,schiessen,tick};
+})();
+
+// ================= Seiten / Navigation =================
+const SPIELE={puk:PUK,nash:NASH,herde:HERDE,bogen:BOGEN};
+const TITEL={puk:"Der verfressene Puk",nash:"Ausreiten mit Nash",herde:"Die Herde",bogen:"Bogenschießen"};
+let aktiv=null,letzte=0;
+function zeige(name){
+  aktiv=name;
+  document.querySelectorAll("[data-v]").forEach(x=>x.classList.toggle("an",x.dataset.v===name));
+  $("kopf").hidden=!SPIELE[name];
+  if(SPIELE[name]){ $("kopfTitel").textContent=TITEL[name]||""; SPIELE[name].reset(); }
+  scrollTo({top:0});
+}
+$("zurueck").addEventListener("click",()=>zeige("titel"));
+document.querySelectorAll(".spiel[data-spiel]").forEach(b=>b.addEventListener("click",()=>zeige(b.dataset.spiel)));
+// Puk-Steuerung (hoch/runter halten)
+$("pLos").addEventListener("click",()=>PUK.los());
+$("pNochmal").addEventListener("click",()=>PUK.reset());
+$("pNochmal2").addEventListener("click",()=>PUK.reset());
+$("pZurueck").addEventListener("click",()=>zeige("titel"));
+$("pZurueck2").addEventListener("click",()=>zeige("titel"));
+function halt(btn,d){const el=$(btn);const an=e=>{e.preventDefault();PUK.setDir(d);};const aus=e=>{e.preventDefault();PUK.setDir(0);};
+  el.addEventListener("pointerdown",an);el.addEventListener("pointerup",aus);el.addEventListener("pointerleave",aus);el.addEventListener("pointercancel",aus);}
+halt("pHoch",-1);halt("pRunter",1);
+// Nash-Knopf
+$("nLos").addEventListener("click",()=>SPIELE.nash.los());
+$("nKnopf").addEventListener("click",()=>SPIELE.nash.aktion());
+$("nNochmal").addEventListener("click",()=>SPIELE.nash.reset());
+$("nNochmal2").addEventListener("click",()=>SPIELE.nash.reset());
+$("nZurueck").addEventListener("click",()=>zeige("titel"));
+$("nZurueck2").addEventListener("click",()=>zeige("titel"));
+$("hLos").addEventListener("click",()=>HERDE.los());
+$("hNochmal").addEventListener("click",()=>HERDE.reset());
+$("hZurueck").addEventListener("click",()=>zeige("titel"));
+$("bCar").addEventListener("click",()=>BOGEN.waehle("carina"));
+$("bMar").addEventListener("click",()=>BOGEN.waehle("mary"));
+$("bKnopf").addEventListener("click",()=>BOGEN.schiessen());
+$("bNochmal").addEventListener("click",()=>BOGEN.reset());
+$("bNochmal2").addEventListener("click",()=>BOGEN.reset());
+$("bZurueck2").addEventListener("click",()=>zeige("titel"));
+$("bZurueck").addEventListener("click",()=>zeige("titel"));
+addEventListener("keydown",e=>{
+  if(aktiv==="puk"){ if(e.key==="ArrowUp"){e.preventDefault();PUK.setDir(-1);} else if(e.key==="ArrowDown"){e.preventDefault();PUK.setDir(1);} }
+  else if(aktiv==="nash"){ if(e.key===" "||e.key==="ArrowDown"){e.preventDefault();SPIELE.nash.aktion();} }
+  else if(aktiv==="bogen"){ if(e.key===" "){e.preventDefault();BOGEN.schiessen();} }
+});
+addEventListener("keyup",e=>{ if(aktiv==="puk"&&(e.key==="ArrowUp"||e.key==="ArrowDown"))PUK.setDir(0); });
+function schleife(t){const dt=Math.min(0.05,(t-letzte)/1000||0);letzte=t;if(SPIELE[aktiv])SPIELE[aktiv].tick(dt);requestAnimationFrame(schleife);}
+requestAnimationFrame(schleife);
+
+$("buehneFig").innerHTML='<g transform="translate(150,255) scale(1.05)">'+figurCarina("bc")+'</g><g transform="translate(325,252) scale(-1.05,1.05)">'+figurNash("tn")+'</g><g transform="translate(640,255) scale(1.05)">'+figurMary("bm")+'</g><g transform="translate(835,250) scale(-1.2,1.2)">'+figurPuk("tp")+'</g>';
+}
+</script>
+</body>
+</html>

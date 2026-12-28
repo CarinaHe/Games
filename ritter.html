@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Abenteuer des Ritters von der zarten Gestalt und seinem furchtsamen Pferd Nash</title>
+<meta name="claude:search" content="Die Abenteuer des Ritters von der zarten Gestalt und seinem furchtsamen Pferd Nash: drei kleine Browserspiele. Ritter Carina sucht die Prinzessin im Schloss-Labyrinth, weckt die schlafende Prinzessin mit einem Kuss und flieht mit ihr an einem Drachen vorbei. Gezeichneter, verspielter Stil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd54a,#1f1735);--ink:light-dark(#22183a,#fff1c2);--karte:light-dark(#fffdf5,#2e2450);--akzent:light-dark(#e8385f,#ff7a96);--leise:light-dark(#5a4a2a,#c9bfa0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,12px)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
+.knopf{background:#22183a;color:#ffd54a;border:0;border-radius:999px;padding:10px 26px;font-weight:800}
+[data-v]{display:none}[data-v].an{display:block}
+@media (min-width:900px) and (pointer:fine){
+  .band{padding-top:14px;padding-bottom:14px}
+  .kopf h1{font-size:44px}
+  [data-v=s1] .szene,[data-v=s4] .szene,[data-v=s5] .szene,[data-v=s6] .szene,[data-v=s1] .zielknoepfe,[data-v=s5] .zielknoepfe,[data-v] .anzeige{max-width:min(1200px,calc((100vh - 285px) * 2.3))}
+  .hilfe{display:none}
+  .kspalte .szene svg{max-height:calc(100vh - 470px);min-height:200px}
+  .rezeptkarte{padding:18px 22px}.rezeptkarte .zliste{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-bottom:10px}.rezeptkarte .zliste svg{width:28px;height:28px}.rezeptkarte .zliste li{gap:6px;font-size:15px}.rezeptkarte .zliste .st{font-size:11px;padding:0 6px}.rezeptkarte .unter{margin-bottom:8px}.rezeptkarte .reihe .knopf{padding:8px 18px}
+  .jetztknopf{margin-top:8px}
+}
+.vollbild{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;margin-left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.knopf.zart{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.start svg{width:min(460px,92vw)}
+</style>
+</head>
+<body>
+<style>
+.kopf{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;padding-bottom:12px}
+.kopf[hidden]{display:none}.kopf h1{font-family:Caveat,cursive;font-size:clamp(40px,7vw,58px);line-height:1;margin:0}
+.kopf p{margin:2px 0 0;color:var(--leise)}
+.zurueck{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 18px;font-weight:700}
+</style>
+<header class="band kopf" id="kopf" hidden>
+  <div><h1 id="kopfTitel">Ritter Carina und die Prinzessin</h1><p id="kopfUnter">Die Abenteuer des Ritters von der zarten Gestalt</p></div>
+  <div><button class="zurueck" id="zurueck">Zu den Kapiteln</button><button class="vollbild" id="vollbild" hidden>Vollbild</button></div>
+</header>
+<main class="band" style="padding-top:0">
+<style>
+.start{max-width:760px;margin:0 auto;text-align:center;padding-top:clamp(10px,4vw,40px)}
+.start h1{font-family:Caveat,cursive;font-size:clamp(56px,12vw,96px);line-height:1;margin:0}
+.start p{font-size:clamp(18px,3vw,22px);margin:10px auto 18px;max-width:40ch;text-wrap:balance}
+.start svg{width:min(420px,90vw);height:auto;display:block;margin:0 auto 18px}
+.knopf.gross{font-size:21px;padding:14px 38px}
+.einleitung{max-width:640px;margin:clamp(10px,4vw,40px) auto 0}
+.einleitung .zettel{max-width:none;transform:rotate(-.5deg);text-align:left;padding:clamp(20px,4vw,36px)}
+.einleitung .zettel p{font-size:clamp(17px,2.6vw,20px);max-width:none;margin:0;text-wrap:pretty}
+.paarbild{width:100%;height:auto;display:block;margin:6px 0 18px;border:2px solid #22183a;border-radius:16px}
+</style>
+
+<style>
+.start h1.lang{font-size:clamp(46px,8.5vw,84px);max-width:14ch;margin:0 auto}
+.kapitel{display:grid;grid-template-columns:1fr;gap:14px;max-width:620px;margin:18px auto 0;text-align:left}
+.start .untertitel{font-family:Caveat,cursive;font-size:clamp(28px,5vw,42px);margin:4px auto 20px;line-height:1.1}
+.liste h2{font-family:Caveat,cursive;font-size:clamp(46px,8vw,72px);line-height:1;margin:10px 0 0}
+.liste svg.bild{width:min(460px,92vw);height:auto;display:block;margin:14px auto 0;border-radius:20px;overflow:hidden}
+.wahl{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:18px auto 0}
+.wahl .knopf{text-wrap:balance;font-size:15px;padding:8px 16px;line-height:1.3;border-radius:16px}
+.wahl .knopf.gross{font-size:15px;padding:8px 16px}
+.flackern{animation:flackern .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes flackern{to{transform:scale(.9,1.08)}}
+.noten1,.noten2,.noten3{animation:noten 2.4s ease-in-out infinite}.noten2{animation-delay:.8s}.noten3{animation-delay:1.6s}
+@keyframes noten{0%,100%{opacity:.2;transform:translateY(6px)}50%{opacity:1;transform:translateY(-4px)}}
+.abenteuer{position:relative;display:block;width:100%;max-width:620px;aspect-ratio:620/420;margin:22px auto 0;padding:0;border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);background:#bfe3f5;text-align:left;color:#22183a}
+.abenteuer:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}.abenteuer:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.abenteuer svg{position:absolute;inset:0;width:100%;height:100%}
+.abenteuer .atext{position:absolute;left:14px;right:14px;bottom:14px;display:grid;gap:2px;background:rgba(255,253,245,.92);border:2px solid #22183a;border-radius:14px;padding:10px 16px}
+.abenteuer .atext b{font-family:Caveat,cursive;font-size:clamp(28px,5vw,40px);line-height:1}
+.abenteuer .atext span{font-size:15px;color:#5a4a2a}
+.kampfsteuer{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}.kampfsteuer .jetztknopf{margin:0}
+.kampfsteuer .seite{width:64px;height:52px;background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:12px;box-shadow:2px 2px 0 var(--ink);font-size:24px;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none}
+.kampfsteuer .seite.an{background:#22183a;color:#ffd54a}
+.kap{grid-template-columns:auto 1fr}.kap .nr,.kap b,.kap span.txt,.kap i{grid-column:2}
+.kap::before{content:'';grid-row:1/span 4;width:10px;border-radius:99px;background:var(--akzent);margin-right:6px}
+#tNash{animation:zittern .18s infinite}@keyframes zittern{50%{transform:translateX(1.2px)}}
+#tFalter{animation:flattern 3s ease-in-out infinite}@keyframes flattern{0%,100%{transform:translate(428px,150px)}50%{transform:translate(418px,134px) rotate(-12deg)}}
+.kap{background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px;display:grid;gap:4px;align-content:start;text-align:left}
+.kap:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.kap:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.kap .nr{font-family:Caveat,cursive;font-size:22px;color:var(--akzent);line-height:1}
+.kap b{font-family:Caveat,cursive;font-size:30px;line-height:1.05}
+.kap span.txt{font-size:15px;color:var(--leise)}
+.kap i{font-style:normal;font-weight:800;font-size:14px;color:#3d8b5a}
+.aktionen{max-width:1200px;margin:12px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.aktionen button{background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);padding:8px 18px;font-weight:800}
+.aktionen button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.aktionen button.probiert{opacity:.55}
+.hinweis{max-width:760px;margin:12px auto 0;text-align:center;font-weight:800;min-height:1.6em}
+.hinweis.gut{color:#2f7a4a}.hinweis.falsch{color:#c22d3c}
+.aktionen button:disabled{cursor:default}
+.steuer{max-width:1200px;margin:12px auto 0;display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center;touch-action:none}
+.steuer button{background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:12px;box-shadow:2px 2px 0 var(--ink);font-size:22px;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none}
+.steuer button.an{background:#22183a;color:#ffd54a}
+.steuer .o{grid-column:2;grid-row:1}.steuer .l{grid-column:1;grid-row:2}.steuer .u{grid-column:2;grid-row:2}.steuer .r{grid-column:3;grid-row:2}
+@media (min-width:900px) and (pointer:fine){.steuer,.kampfsteuer .seite{display:none}[data-v] .szene,[data-v] .anzeige{max-width:min(1200px,calc((100vh - 200px) * 2.1))}}
+</style>
+<section data-v="titel" class="an">
+  <div class="start">
+    <svg viewBox="0 0 460 300" role="img" aria-label="Ritter Carina in Rüstung neben ihrem ängstlichen Schimmel Nash, die vor einem Schmetterling zurückschreckt">
+      <rect width="460" height="300" rx="20" fill="#bfe3f5"/>
+      <circle cx="390" cy="58" r="28" fill="#ffe07a"/>
+      <g fill="#fff"><ellipse cx="90" cy="60" rx="34" ry="13"/><ellipse cx="118" cy="52" rx="22" ry="12"/><ellipse cx="250" cy="40" rx="26" ry="10"/></g>
+      <path d="M0 200Q80 170 170 190T340 180T460 186V300H0Z" fill="#9fcf8a"/>
+      <g transform="translate(52,150) scale(0.7)"><rect x="0" y="30" width="56" height="62" fill="#c9cdd6" stroke="#22183a" stroke-width="2.5"/><rect x="-14" y="10" width="22" height="82" fill="#d5d8e0" stroke="#22183a" stroke-width="2.5"/><path d="M-17 10L-3-16L11 10Z" fill="#e8385f" stroke="#22183a" stroke-width="2.5"/><path d="M0 30v-8h9v8h9v-8h9v8h9v-8h9v8h11v-8" fill="none" stroke="#22183a" stroke-width="2.5"/><path d="M22 92v-18a7 7 0 0 1 14 0v18Z" fill="#5a3825"/></g>
+      <path d="M0 236Q120 216 240 232T460 226V300H0Z" fill="#7cc072"/>
+      <path d="M0 300V254Q150 240 300 252T460 250V300Z" fill="#6ab05f"/>
+      <g id="tCarina" transform="translate(150,268) scale(1.05)"></g>
+      <g id="tNash"></g>
+      <g id="tFalter"><path d="M0 0q-12-12-14 0q2 10 14 0q12-12 14 0q-2 10-14 0" fill="#e8385f" stroke="#22183a" stroke-width="1.5"/><path d="M0-4v8" stroke="#22183a" stroke-width="2"/></g>
+    </svg>
+    <h1 class="lang">Die Abenteuer des Ritters von der zarten Gestalt</h1>
+    <p class="untertitel">und seinem furchtsamen Pferd Nash</p>
+    <button class="knopf gross" id="zuAbenteuern">Zu den Abenteuern</button>
+  </div>
+</section>
+<section data-v="menu">
+  <div class="start liste">
+    <h2>Die Abenteuer</h2>
+    <button class="abenteuer" id="zurPrinzessin">
+      <svg viewBox="0 0 620 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <defs><linearGradient id="aHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7fc4"/><stop offset=".6" stop-color="#f4a38c"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs>
+        <rect width="620" height="420" fill="url(#aHimmel)"/>
+        <circle cx="150" cy="120" r="42" fill="#ffe07a"/>
+        <g fill="#fff" opacity=".6"><ellipse cx="90" cy="50" rx="50" ry="10"/><ellipse cx="330" cy="40" rx="60" ry="11"/></g>
+        <path d="M300 200Q420 120 560 150L620 160V420H300Z" fill="#6f8d55"/>
+        <g transform="translate(470,128)" stroke="#22183a" stroke-width="2.5">
+          <rect x="-40" y="-20" width="80" height="44" fill="#4a4266"/>
+          <rect x="-56" y="-52" width="24" height="76" fill="#3b3357"/><rect x="32" y="-52" width="24" height="76" fill="#3b3357"/>
+          <path d="M-60-52l16-28 16 28zM28-52l16-28 16 28z" fill="#22183a"/>
+          <rect x="-48" y="-40" width="8" height="12" rx="4" fill="#ffd54a"/><rect x="40" y="-40" width="8" height="12" rx="4" fill="#ffd54a"/>
+          <path d="M-10 24v-16a10 10 0 0 1 20 0v16z" fill="#1b1430"/>
+          <g fill="#5a5f7a" stroke-width="1.5"><ellipse cx="-20" cy="-92" rx="30" ry="11"/><ellipse cx="18" cy="-100" rx="28" ry="12"/></g>
+        </g>
+        <path d="M0 230Q160 190 330 212T620 200V420H0Z" fill="#7cb46a"/>
+        <path d="M-10 330Q140 280 300 240T470 160" stroke="#e8c98a" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <g id="aReiter"></g>
+      </svg>
+      <span class="atext"><b>Ritter Carina und die Prinzessin</b><span>Ein fahrender Sänger, eine traurige Ballade und eine Prinzessin, die auf ihren Ritter wartet.</span></span>
+    </button>
+    <button class="knopf zart" id="zumTitel" style="margin-top:22px">Zur Startseite</button>
+  </div>
+</section>
+<style>
+#mSkip{position:absolute;top:10px;right:10px;z-index:2}
+@media (max-width:700px){#mSkip{top:5px;right:5px;min-height:32px;padding:3px 13px;font-size:14px}}
+</style>
+<section data-v="prinzessin">
+  <div class="start liste" style="max-width:1200px">
+    <h2>Ritter Carina und die Prinzessin</h2>
+  </div>
+  <div class="szene" style="margin-top:14px">
+    <svg id="mSvg" viewBox="0 0 1200 520" role="img" aria-label="Im Saal der Burg Cumberland singt ein Minnesänger die Ballade von der gefangenen Prinzessin. Ritter Carina hört zu und beschließt, sie zu retten. Nash kommt ängstlich aus ihrem Versteck.">
+      <rect width="1200" height="520" fill="#8d82a8"/>
+      <g stroke="#7a7096" stroke-width="3" fill="none">
+        <path d="M0 80h1200M0 160h1200M0 240h1200M0 320h1200M0 400h1200"/>
+        <path d="M100 0v80M300 0v80M500 0v80M700 0v80M900 0v80M1100 0v80M200 80v80M400 80v80M600 80v80M800 80v80M1000 80v80M100 160v80M300 160v80M500 160v80M700 160v80M900 160v80M1100 160v80M200 240v80M400 240v80M600 240v80M800 240v80M1000 240v80M100 320v80M300 320v80M500 320v80M700 320v80M900 320v80M1100 320v80"/>
+      </g>
+      <path d="M330 30h70v170l-35-26-35 26z" fill="#e8385f" stroke="#22183a" stroke-width="3"/><path d="M365 70l13 25-13 25-13-25z" fill="#ffd54a"/>
+      <path d="M1060 30h70v170l-35-26-35 26z" fill="#5b8dd6" stroke="#22183a" stroke-width="3"/><circle cx="1095" cy="100" r="16" fill="#ffd54a"/>
+      <g transform="translate(700,0)"><path d="M0 0v60" stroke="#22183a" stroke-width="3"/><path d="M-70 60h140l-20 20h-100z" fill="#8b5a2b" stroke="#22183a" stroke-width="3"/>
+        <g fill="#fdfdf8" stroke="#22183a" stroke-width="2"><rect x="-60" y="44" width="10" height="18"/><rect x="-5" y="44" width="10" height="18"/><rect x="50" y="44" width="10" height="18"/></g>
+        <g fill="#ffb300"><path class="flackern" d="M-55 42q-6-8 0-16q6 8 0 16z"/><path class="flackern" d="M0 42q-6-8 0-16q6 8 0 16z"/><path class="flackern" d="M55 42q-6-8 0-16q6 8 0 16z"/></g></g>
+      <rect y="440" width="1200" height="80" fill="#8b5a2b"/><path d="M0 440h1200" stroke="#22183a" stroke-width="3"/>
+      <ellipse cx="760" cy="470" rx="360" ry="20" fill="#b33a4f" stroke="#22183a" stroke-width="2"/>
+      <g id="mNash"></g>
+      <rect x="150" y="0" width="80" height="440" fill="#9a90b8" stroke="#22183a" stroke-width="3"/>
+      <rect x="140" y="0" width="100" height="24" fill="#9a90b8" stroke="#22183a" stroke-width="3"/><rect x="140" y="420" width="100" height="22" fill="#9a90b8" stroke="#22183a" stroke-width="3"/>
+      <rect x="290" y="392" width="330" height="16" rx="5" fill="#a8703f" stroke="#22183a" stroke-width="3"/><path d="M310 408v32M600 408v32" stroke="#22183a" stroke-width="7"/>
+      <g id="mLeute"></g>
+      <g id="mCarina"></g>
+      <g id="mSaenger"></g>
+      <g id="mNoten"></g>
+      <g id="mBlasen"></g>
+    </svg>
+    <button class="knopf" id="mSkip">Skip Intro</button>
+    <div class="deckblatt" id="mEnde" hidden style="background:transparent;align-items:flex-end">
+      <div class="zettel" style="padding:12px 18px">
+        <button class="knopf" id="mWeiter">Weiter zu Kapitel 1</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section data-v="reise">
+  <div class="start liste">
+    <h2>Ritter Carina und die Prinzessin</h2>
+    <svg class="bild" viewBox="0 0 460 300" role="img" aria-label="Ritter Carina reitet auf Nash einen Weg entlang, in der Ferne liegt auf einem Berg eine düstere Burg unter dunklen Wolken">
+      <rect width="460" height="300" rx="20" fill="#bfe3f5"/>
+      <circle cx="70" cy="56" r="24" fill="#ffe07a"/>
+      <path d="M200 170L270 70L340 170Z" fill="#9b8a74" stroke="#4a3f33" stroke-width="2.5" stroke-linejoin="round"/><path d="M250 98L270 70L290 98L278 104L268 94L258 104Z" fill="#fff"/>
+      <path d="M300 170L380 60L460 170Z" fill="#8a7a66" stroke="#4a3f33" stroke-width="2.5" stroke-linejoin="round"/>
+      <g transform="translate(380,62)"><rect x="-14" y="-8" width="28" height="18" fill="#4a4266" stroke="#22183a" stroke-width="2"/><rect x="-20" y="-22" width="9" height="32" fill="#3b3357" stroke="#22183a" stroke-width="2"/><rect x="11" y="-22" width="9" height="32" fill="#3b3357" stroke="#22183a" stroke-width="2"/><path d="M-22-22l6.5-12 6.5 12zM9-22l6.5-12 6.5 12z" fill="#22183a"/><g fill="#5a5f7a" stroke="#22183a" stroke-width="1.5"><ellipse cx="-12" cy="-44" rx="18" ry="7"/><ellipse cx="10" cy="-48" rx="16" ry="8"/></g><path d="M-6-34q3-3 6 0q3-3 6 0" stroke="#22183a" stroke-width="1.5" fill="none"/></g>
+      <path d="M0 190Q110 160 230 178T460 168V300H0Z" fill="#9fcf8a"/>
+      <g><circle cx="40" cy="170" r="20" fill="#4f8a4f" stroke="#2f4f35" stroke-width="2"/><circle cx="66" cy="178" r="16" fill="#5a9a62" stroke="#2f4f35" stroke-width="2"/><circle cx="420" cy="182" r="18" fill="#4f8a4f" stroke="#2f4f35" stroke-width="2"/></g>
+      <path d="M0 236Q120 214 240 230T460 222V300H0Z" fill="#7cc072"/>
+      <path d="M-10 300Q140 250 300 236T470 214" stroke="#d9c38f" stroke-width="30" fill="none" stroke-linecap="round"/>
+      <g id="rReiter"></g>
+      <g fill="#e8385f"><circle cx="40" cy="262" r="4"/><circle cx="420" cy="252" r="4"/></g><g fill="#ffd54a"><circle cx="54" cy="270" r="3.5"/><circle cx="436" cy="262" r="3.5"/></g>
+    </svg>
+    <div class="kapitel">
+      <button class="kap" data-ziel="weg"><span class="nr">Kapitel 1</span><b>Auf dem Weg</b><i id="ok-weg"></i></button>
+      <button class="kap" data-ziel="suche"><span class="nr">Kapitel 2</span><b>Die düstere Burg</b><i id="ok-suche"></i></button>
+      <button class="kap" data-ziel="kuss"><span class="nr">Kapitel 3</span><b>Ein tiefer Schlaf</b><i id="ok-kuss"></i></button>
+      <button class="kap" data-ziel="flucht"><span class="nr">Kapitel 4</span><b>Die Flucht</b><i id="ok-flucht"></i></button>
+      <button class="kap" data-ziel="heim"><span class="nr">Kapitel 5</span><b>Der Heimweg</b><i id="ok-heim"></i></button>
+    </div>
+    <button class="knopf zart" id="zurListe" style="margin-top:22px">Zurück zu den Abenteuern</button>
+  </div>
+</section>
+<style>
+.anzeige{max-width:1200px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.anzeige div{background:var(--karte);border:2px solid var(--ink);border-radius:12px;padding:4px 12px;font-weight:700;white-space:nowrap}
+.anzeige b{font-variant-numeric:tabular-nums}
+.herz{color:#e8385f}.herz.weg{color:var(--leise);opacity:.4}
+.szene{position:relative;max-width:1200px;margin:0 auto;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#22183a;touch-action:manipulation}
+.szene svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.deckblatt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(34,24,58,.55)}
+.deckblatt[hidden]{display:none}
+.zettel{background:#fffdf5;color:#22183a;border:2px solid #22183a;border-radius:18px;box-shadow:6px 6px 0 #22183a;padding:clamp(14px,3vw,28px);max-width:460px;text-align:center;transform:rotate(-.8deg)}
+.zettel h2{font-family:Caveat,cursive;font-size:clamp(30px,5vw,42px);line-height:1.05;margin:0 0 6px}
+.zettel p{margin:0 0 12px}.zettel .knopf{margin:4px}
+.zettel .klein{font-size:14px;color:#5a4a2a}
+.plopp{animation:plopp .35s ease;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes plopp{50%{transform:scale(1.06,.95)}}
+.puh{animation:puh 1.6s ease-out forwards;transform-box:fill-box}
+@keyframes puh{from{opacity:0;transform:translateY(10px)}25%{opacity:1}to{opacity:0;transform:translateY(-40px)}}
+.hilfe{max-width:1200px;margin:10px auto 0;color:var(--leise);font-size:15px;text-align:center}
+@media (max-width:600px){.szene{border-radius:12px}.zettel p{font-size:15px}}
+</style><style>
+.zielknoepfe{max-width:1200px;margin:12px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.zielknoepfe button{background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:8px 6px;font-weight:800;display:grid;justify-items:center;gap:2px;touch-action:manipulation}
+.zielknoepfe button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.zielknoepfe svg{width:56px;height:40px}.zielknoepfe .taste{font-style:normal}@media(max-width:600px){.zielknoepfe .taste{display:none}.zielknoepfe button{font-size:14px}}
+.wackel{animation:wackelt .3s}@keyframes wackelt{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.jetztknopf{display:block;margin:12px auto 0;font-size:20px;padding:12px 40px;touch-action:manipulation}
+</style><style>
+.launebalken{display:inline-block;width:120px;height:14px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;vertical-align:middle;background:light-dark(#fff,#2a2148)}
+.launebalken i{display:block;height:100%;transition:background .3s}
+</style>
+
+
+<section data-v="weg">
+  <div class="anzeige">
+    <div>Zeit <b id="gZeit">0 s</b></div>
+    <div>Nashs Nerven <b id="gNerven"></b></div>
+  </div>
+  <div class="szene">
+    <svg id="gSvg" viewBox="0 0 1080 540" role="img" aria-label="Landkarte von oben mit Wäldern, Bergen und Seen: Ritter Carina reitet auf Nash und sucht die düstere Burg">
+      <g id="gWelt"><g id="gBoden"></g><g id="gHind"></g><g id="gBurg"></g><g id="gWesen"></g><g id="gNash"></g></g>
+      <g transform="translate(1020,60)"><circle r="34" fill="#fffdf5" stroke="#8b6b3a" stroke-width="3"/><path d="M0-26L7 0L0 26L-7 0Z" fill="#e8385f" stroke="#22183a" stroke-width="2"/><path d="M0 0L7 0L0 26L-7 0Z" fill="#fffdf5" stroke="#22183a" stroke-width="2"/><text y="-12" x="0" dy="-16" text-anchor="middle" font-family="Caveat,cursive" font-size="20" fill="#22183a">N</text></g>
+      <g id="gBlasen"></g>
+      <g id="gFx"></g>
+    </svg>
+    <div class="deckblatt" id="gStart">
+      <div class="zettel">
+        <h2>Auf dem Weg</h2>
+        <p>Irgendwo hinter Wäldern und Bergen liegt die düstere Burg. Ritter Carina reitet los, auf ihrem treuen, aber leider sehr furchtsamen Pferd Nash. Nash erschrickt vor allem und jedem: vor Bauern, Kühen, Schafen, Hühnern, sogar vor Hasen. Weich allen aus, sonst gehen Nash die Nerven durch!</p>
+        <button class="knopf" id="gLos">Los geht's</button>
+        <p class="klein" style="margin:10px 0 0">Reiten: Pfeiltasten oder WASD. Am Handy: auf dem Bild in die Richtung ziehen oder die Pfeilknöpfe.</p>
+      </div>
+    </div>
+    <div class="deckblatt" id="gEnde" hidden>
+      <div class="zettel">
+        <h2 id="gEndtitel"></h2>
+        <p id="gEndtext"></p>
+        <button class="knopf" id="gWeiter">Weiter zu Kapitel 2</button> <button class="knopf zart" id="gNochmal">Nochmal</button> <button class="knopf zart" data-ueber>Zu den Kapiteln</button>
+      </div>
+    </div>
+  </div>
+  <div class="steuer" id="gSteuer">
+    <button class="o" data-dir="0" aria-label="hoch">↑</button><button class="l" data-dir="3" aria-label="links">←</button><button class="u" data-dir="2" aria-label="runter">↓</button><button class="r" data-dir="1" aria-label="rechts">→</button>
+  </div>
+  <p class="hilfe">Am Handy am besten quer halten.</p>
+</section>
+
+<section data-v="suche">
+  <div class="anzeige">
+    <div>Zeit <b id="sZeit">0 s</b> / <span id="sMax">90</span> s</div>
+    <div>Erwischt <b id="sErwischt">0</b></div>
+  </div>
+  <div class="szene">
+    <svg id="sSvg" viewBox="0 0 1080 540" role="img" aria-label="Das Schloss von oben: Räume und Gänge wie ein Labyrinth">
+      <g id="sBoden"></g>
+      <g id="sDeko"></g>
+      <g id="sPrinz"></g>
+      <g id="sWachen"></g>
+      <g id="sRitter"></g>
+      <g id="sNebel"></g>
+      <g id="sWaende"></g>
+      <g id="sBlasen"></g>
+      <g id="sFx"></g>
+    </svg>
+    <div class="deckblatt" id="sStart">
+      <div class="zettel">
+        <h2>Die düstere Burg</h2>
+        <p>Die Prinzessin befindet sich in einem der Zimmer der düsteren Burg. Ritter Carina muss in jedes Zimmer (?) hineinschauen, um sie zu finden. In den Gängen laufen Schlosswachen herum: Wer erwischt wird, muss zurück zum Tor. In die Zimmer kommen die Wachen aber nicht.</p>
+        <button class="knopf" id="sLos">Los geht's</button>
+        <p class="klein" style="margin:10px 0 0">Laufen: Pfeiltasten oder WASD. Am Handy: wischen oder die Pfeilknöpfe.</p>
+      </div>
+    </div>
+    <div class="deckblatt" id="sEnde" hidden>
+      <div class="zettel">
+        <h2 id="sEndtitel"></h2>
+        <p id="sEndtext"></p>
+        <button class="knopf" id="sNochmal">Nochmal</button> <button class="knopf" id="sWeiter">Weiter zu Kapitel 3</button> <button class="knopf zart" data-ueber>Zu den Kapiteln</button>
+      </div>
+    </div>
+  </div>
+  <div class="steuer" id="sSteuer">
+    <button class="o" data-dir="0" aria-label="hoch">↑</button><button class="l" data-dir="3" aria-label="links">←</button><button class="u" data-dir="2" aria-label="runter">↓</button><button class="r" data-dir="1" aria-label="rechts">→</button>
+  </div>
+  <p class="hilfe">Am Handy am besten quer halten.</p>
+</section>
+
+<section data-v="kuss">
+  <div class="szene">
+    <svg id="kSvg" viewBox="0 0 1200 520" role="img" aria-label="Das Turmzimmer: Die Prinzessin schläft im Bett, Ritter Carina steht daneben">
+      <rect width="1200" height="520" fill="#6b5f8f"/>
+      <g stroke="#5a4f7d" stroke-width="3" fill="none">
+        <path d="M0 80h1200M0 160h1200M0 240h1200M0 320h1200M0 400h1200"/>
+        <path d="M100 0v80M300 0v80M500 0v80M700 0v80M900 0v80M1100 0v80M200 80v80M400 80v80M600 80v80M800 80v80M1000 80v80M100 160v80M300 160v80M500 160v80M700 160v80M900 160v80M1100 160v80M200 240v80M400 240v80M600 240v80M800 240v80M1000 240v80M100 320v80M300 320v80M500 320v80M700 320v80M900 320v80M1100 320v80M200 400v80M400 400v80M600 400v80M800 400v80M1000 400v80"/>
+      </g>
+      <!-- Fenster mit Mond -->
+      <path d="M960 280V140a70 70 0 0 1 140 0v140Z" fill="#1b2350" stroke="#22183a" stroke-width="4"/>
+      <circle cx="1052" cy="140" r="26" fill="#fff3c4"/><circle cx="990" cy="120" r="2" fill="#fff3c4"/><circle cx="1010" cy="220" r="1.5" fill="#fff3c4"/>
+      <path d="M1030 70v210M960 190h140" stroke="#22183a" stroke-width="5"/>
+      <!-- Tür -->
+      <path d="M60 470V250a70 70 0 0 1 140 0v220Z" fill="#5a3825" stroke="#22183a" stroke-width="4"/>
+      <path d="M95 470V260M130 470V240M165 470V260" stroke="#3f2618" stroke-width="3"/><circle cx="180" cy="370" r="6" fill="#ffd54a" stroke="#22183a" stroke-width="2"/>
+      <!-- Teppich und Boden -->
+      <rect y="466" width="1200" height="60" fill="#8b5a2b"/><path d="M0 466h1200" stroke="#22183a" stroke-width="3"/>
+      <ellipse cx="660" cy="490" rx="300" ry="20" fill="#b33a4f" stroke="#22183a" stroke-width="2"/>
+      <!-- Kerze -->
+      <rect x="905" y="390" width="60" height="80" rx="6" fill="#8b5a2b" stroke="#22183a" stroke-width="3"/>
+      <rect x="928" y="360" width="14" height="30" fill="#fdfdf8" stroke="#22183a" stroke-width="2"/><path id="kFlamme" d="M935 358q-8-10 0-22q8 12 0 22z" fill="#ffb300" stroke="#22183a" stroke-width="1.5"/>
+      <!-- Bett -->
+      <rect x="540" y="250" width="26" height="220" rx="6" fill="#8b5a2b" stroke="#22183a" stroke-width="3"/>
+      <rect x="560" y="360" width="320" height="56" rx="8" fill="#fdfdf8" stroke="#22183a" stroke-width="3"/>
+      <ellipse cx="610" cy="352" rx="50" ry="22" fill="#fff" stroke="#22183a" stroke-width="3"/>
+      <g id="kLiegend"></g>
+      <path id="kDecke" d="M640 344Q700 318 880 340L884 404Q760 414 636 404Z" fill="#e8879f" stroke="#22183a" stroke-width="3"/>
+      <path d="M660 360q100-16 210-4" stroke="#f2a7c3" stroke-width="5" fill="none"/>
+      <rect x="560" y="410" width="330" height="22" fill="#8b5a2b" stroke="#22183a" stroke-width="3"/>
+      <rect x="866" y="300" width="22" height="170" rx="6" fill="#8b5a2b" stroke="#22183a" stroke-width="3"/>
+      <rect x="560" y="430" width="14" height="40" fill="#8b5a2b" stroke="#22183a" stroke-width="3"/>
+      <g id="kPrinzStehend"></g>
+      <g id="kCarina"></g>
+      <g id="kZzz"></g>
+      <g id="kBlasen"></g>
+      <g id="kFx"></g>
+    </svg>
+    <div class="deckblatt" id="kStart">
+      <div class="zettel">
+        <h2>Ein tiefer Schlaf</h2>
+        <p>Ritter Carina hat die Prinzessin gefunden. Aber sie schläft tief und fest! Was könnte die Prinzessin bloß aufwecken?</p>
+        <button class="knopf" id="kLos">Mal sehen</button>
+      </div>
+    </div>
+    <div class="deckblatt" id="kEnde" hidden>
+      <div class="zettel">
+        <h2 id="kEndtitel">Aufgewacht!</h2>
+        <p id="kEndtext"></p>
+        <button class="knopf" id="kWeiter">Weiter zu Kapitel 4</button> <button class="knopf zart" id="kNochmal">Nochmal</button> <button class="knopf zart" data-ueber>Zu den Kapiteln</button>
+      </div>
+    </div>
+  </div>
+  <p class="hinweis" id="kHinweis"></p>
+  <div class="aktionen" id="kAktionen"></div>
+</section>
+
+<section data-v="flucht">
+  <div class="anzeige">
+    <div>Zeit <b id="wZeit">0 s</b></div>
+    <div>Carina <span class="launebalken"><i id="wRHP" style="width:100%;background:#3d8b5a"></i></span></div>
+    <div>Drache <span class="launebalken"><i id="wHP" style="width:100%;background:#e8385f"></i></span></div>
+  </div>
+  <div class="szene">
+    <svg id="wSvg" viewBox="0 0 1200 520" role="img" aria-label="Rittersaal der düsteren Burg: Ritter Carina kämpft mit Pfeil und Bogen gegen einen großen grünen Drachen, die Prinzessin steht hinter ihr und feuert sie an">
+      <!-- Rittersaal der düsteren Burg -->
+      <rect width="1200" height="520" fill="#4a4266"/>
+      <g stroke="#3b3357" stroke-width="3" fill="none">
+        <path d="M0 70h1200M0 140h1200M0 210h1200M0 280h1200M0 350h1200M0 420h1200"/>
+        <path d="M60 0v70M220 0v70M380 0v70M540 0v70M700 0v70M860 0v70M1020 0v70M1180 0v70M140 70v70M300 70v70M460 70v70M620 70v70M780 70v70M940 70v70M1100 70v70M60 140v70M220 140v70M380 140v70M540 140v70M700 140v70M860 140v70M1020 140v70M1180 140v70M140 210v70M300 210v70M460 210v70M620 210v70M780 210v70M940 210v70M1100 210v70M60 280v70M220 280v70M380 280v70M540 280v70M700 280v70M860 280v70M1020 280v70M1180 280v70M140 350v70M300 350v70M460 350v70M620 350v70M780 350v70M940 350v70M1100 350v70"/>
+      </g>
+      <path d="M540 260V120a60 60 0 0 1 120 0v140Z" fill="#1b2350" stroke="#22183a" stroke-width="4"/><circle cx="625" cy="110" r="18" fill="#fff3c4"/><path d="M600 60v200M540 160h120" stroke="#22183a" stroke-width="5"/>
+      <g stroke="#22183a" stroke-width="3"><rect x="20" y="0" width="70" height="440" fill="#5a5078"/><rect x="420" y="0" width="60" height="440" fill="#5a5078"/></g>
+      <path d="M110 30h60v150l-30-22-30 22z" fill="#c22d3c" stroke="#22183a" stroke-width="3"/><path d="M140 70l12 22-12 22-12-22z" fill="#ffd54a"/>
+      <path d="M300 30h60v150l-30-22-30 22z" fill="#3d6b8f" stroke="#22183a" stroke-width="3"/><circle cx="330" cy="92" r="14" fill="#ffd54a"/>
+      <g id="wFackeln"><g transform="translate(240,170)"><rect x="-5" y="0" width="10" height="40" fill="#5a3825" stroke="#22183a" stroke-width="2"/><path class="flackern" d="M0-2q-14-16 0-36q14 20 0 36z" fill="#ffb300" stroke="#ff7a1a" stroke-width="2"/></g>
+        <g transform="translate(700,170)"><rect x="-5" y="0" width="10" height="40" fill="#5a3825" stroke="#22183a" stroke-width="2"/><path class="flackern" d="M0-2q-14-16 0-36q14 20 0 36z" fill="#ffb300" stroke="#ff7a1a" stroke-width="2"/></g></g>
+      <path d="M200 440V340a50 50 0 0 1 100 0v100Z" fill="#2b2450" stroke="#22183a" stroke-width="3"/>
+      <rect y="440" width="1200" height="80" fill="#7a7096"/>
+      <path d="M0 440h1200" stroke="#22183a" stroke-width="3"/><g stroke="#665c85" stroke-width="2"><path d="M100 440l-40 80M300 440l-20 80M500 440v80M700 440l20 80M900 440l40 80M1100 440l60 80M0 480h1200"/></g>
+      <ellipse cx="600" cy="478" rx="420" ry="22" fill="#8a2a3a" opacity=".55"/>
+      <g id="wWM"></g>
+      <g id="wNash"></g>
+      <g id="wRitter"></g>
+      <g id="wFuss"></g>
+      <g id="wPfeile"></g>
+      <g id="wPrinz"></g>
+      <g id="wGeschenke"></g>
+      <g id="wKeramikFlug"></g>
+      <g id="wScherben"></g>
+      <g id="wSchnee" fill="#fff" style="display:none"></g>
+      <g id="wBlasen"></g>
+      <g id="wFx"></g>
+    </svg>
+    <div class="deckblatt" id="wStart">
+      <div class="zettel">
+        <h2>Die Flucht</h2>
+        <p>Ein Drache verstellt den beiden den Weg! Ritter Carina schießt mit Pfeil und Bogen. Schieß nicht, wenn er sich hinter seinem Flügel versteckt, und weich seinen Feuerbällen aus. Und wenn die Pfeile ausgehen? Dann eben mit dem Schwert!</p>
+        <button class="knopf" id="wLos">Los geht's</button>
+        <p class="klein" style="margin:10px 0 0">Ausweichen: Pfeiltasten ← → (am Handy die Pfeilknöpfe). Schießen bzw. zuschlagen: Leertaste, aufs Bild tippen oder der Knopf unter dem Bild.</p>
+      </div>
+    </div>
+    <div class="deckblatt" id="wEnde" hidden>
+      <div class="zettel">
+        <h2 id="wEndtitel"></h2>
+        <p id="wEndtext"></p>
+        <button class="knopf" id="wWeiter">Weiter zu Kapitel 5</button> <button class="knopf zart" id="wNochmal">Nochmal</button> <button class="knopf zart" data-ueber>Zu den Kapiteln</button>
+      </div>
+    </div>
+  </div>
+  <div class="kampfsteuer"><button class="seite" id="wLinks" aria-label="nach links ausweichen">←</button><button class="knopf jetztknopf" id="wWerfen">Schießen!</button><button class="seite" id="wRechts" aria-label="nach rechts ausweichen">→</button></div>
+  <p class="hilfe">Am Handy am besten quer halten.</p>
+</section>
+
+<section data-v="heim">
+  <div class="szene">
+    <svg id="hSvg" viewBox="0 0 1200 520" role="img" aria-label="Abendstimmung vor der düsteren Burg: Ritter Carina und die Prinzessin kommen aus dem Tor, Carina hebt die Prinzessin auf Nash und gemeinsam reiten sie in den Sonnenuntergang">
+      <defs><linearGradient id="hHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b6fb8"/><stop offset=".55" stop-color="#f29b8a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs>
+      <rect width="1200" height="520" fill="url(#hHimmel)"/>
+      <circle id="hSonne" cx="1040" cy="330" r="70" fill="#ffe07a" opacity=".95"/>
+      <g fill="#fff" opacity=".55"><ellipse cx="300" cy="90" rx="70" ry="14"/><ellipse cx="760" cy="60" rx="90" ry="16"/><ellipse cx="980" cy="150" rx="60" ry="12"/></g>
+      <path d="M0 400Q300 360 600 384T1200 380V520H0Z" fill="#7a9a5a"/>
+      <path d="M560 420Q800 392 1200 392" stroke="#e8c98a" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <!-- düstere Burg mit Tor -->
+      <g stroke="#22183a" stroke-width="3">
+        <rect x="40" y="170" width="340" height="300" fill="#4a4266"/>
+        <rect x="0" y="100" width="90" height="370" fill="#3b3357"/><rect x="330" y="100" width="90" height="370" fill="#3b3357"/>
+        <path d="M-6 100L45 30L96 100ZM324 100L375 30L426 100Z" fill="#22183a"/>
+        <path d="M90 170v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18" fill="#4a4266"/>
+        <rect x="30" y="150" width="22" height="34" rx="11" fill="#ffd54a"/><rect x="360" y="150" width="22" height="34" rx="11" fill="#ffd54a"/>
+        <path d="M160 470V330a70 70 0 0 1 140 0v140Z" fill="#1b1430"/>
+      </g>
+      <path d="M160 470V330a70 70 0 0 1 140 0" fill="none" stroke="#6b6390" stroke-width="10"/>
+      <rect y="466" width="1200" height="60" fill="#6a8a4a"/>
+      <g id="hPferd1"></g><g id="hPferd2"></g><g id="hPferd3"></g>
+      <g id="hPrinz"></g><g id="hCarina"></g>
+      <rect id="hDaemmerung" width="1200" height="520" fill="#3b2a5a" opacity="0" pointer-events="none"/>
+      <text id="hEndeText" x="600" y="200" text-anchor="middle" font-family="Caveat,cursive" font-size="110" fill="#fff3c4" stroke="#22183a" stroke-width="2" opacity="0">Ende</text>
+      <g id="hFx"></g>
+      <g id="hBlasen"></g>
+    </svg>
+    <div class="deckblatt" id="hStart">
+      <div class="zettel">
+        <h2>Der Heimweg</h2>
+        <p>Der Drache ist besiegt, die Prinzessin ist frei. Jetzt aber nichts wie nach Hause!</p>
+      </div>
+    </div>
+    <div class="deckblatt" id="hEnde" hidden style="background:transparent;align-items:flex-end">
+      <div class="zettel" style="padding:12px 18px">
+        <button class="knopf" id="hNochmal">Nochmal ansehen</button> <button class="knopf zart" data-ueber>Zu den Kapiteln</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+{
+// ================= HIER ANPASSEN =================
+// Kapitel 1: Auf dem Weg
+const WEG_TEMPO = 210;           // Reittempo
+const WEG_NERVEN = 5;            // so oft darf Nash sich erschrecken
+const WEG_ABSTAND = 55;          // so nah darf man an Bauern und Tiere heran
+const WEG_BAUERN = 8;            // Anzahl Bauern (Tiere: siehe ANZAHL weiter unten)
+const WEG_HINWEIS = "Der Sänger sagte: im Nordosten!";
+const WEG_UNTERWEGS = ["Weiter, Nash!", "Immer Richtung Nordosten.", "Ganz ruhig, Nash.", "Hinter den Bergen…"];
+const WEG_CARINA = {bauer: "Nash, das ist doch nur ein Bauer!", kuh: "Eine Kuh, Nash. Eine KUH.", schaf: "Ein Schaf! Wie gefährlich…", huhn: "Ein Huhn?! Ernsthaft, Nash?", hase: "Nash! Das war ein Hase!"};
+// Kapitel 2: Die düstere Burg
+const SUCHE_DAUER = 90;          // Sekunden Zeit, um die Prinzessin zu finden
+const SUCHE_WACHEN = 2;          // so viele Wachen laufen durch die Gänge (in die Zimmer gehen sie nicht)
+const SUCHE_SCHRITT = 0.17;      // Sekunden pro Feld für Carina (kleiner = schneller)
+const SUCHE_WACHE_SCHRITT = 0.5; // Sekunden pro Feld für die Wachen
+const SUCHE_CARINA = ["Prinzessin?", "Hallo-o?", "Wo steckt sie nur?", "Nächstes Zimmer!"];
+const SUCHE_WACHE = ["Halt! Wer da?", "Raus hier!", "Zurück zum Tor!"];
+const SUCHE_LEER = ["Hier auch nicht…", "Leer!", "Nur Staub.", "Nope.", "Weiter suchen!"];
+const SUCHE_PRINZESSIN = "Zzz…";
+// Kapitel 3: Ein tiefer Schlaf  (Knöpfe der Reihe nach; "art" bestimmt die Bewegung)
+const WASNUN = [
+  {knopf: "Ein Lied singen", art: "lied", carina: "♪ La-la-laaa ♪"},
+  {knopf: "Ihre Hand berühren", art: "hand", carina: "Prinzessin?"},
+  {knopf: "Lippenbalsam auftragen", art: "balsam", carina: "Ein bisschen Balsam…"},
+  {knopf: "Laut rufen", art: "rufen", carina: "AUFWACHEN!"},
+  {knopf: "Sie hinaustragen", art: "tragen", carina: "Hau… ruck!", carina2: "Ich bin halt zart gebaut."},
+  {knopf: "Die Prinzessin küssen", art: "kuss", carina: "", carina2: "Nichts wie raus hier!"}
+];
+const WASNUN_LOESUNG = ["hand", "lied", "kuss"];   // die richtige Reihenfolge
+const WASNUN_FALSCH = "Die Prinzessin murrt im Schlaf. Das scheint ihr gar nicht zu gefallen.";
+const WASNUN_GUT = "Das scheint ihr zu gefallen, sie lächelt. Aber aufwachen tut sie noch nicht.";
+const WASNUN_MURREN = ["Mmmpf…", "Grmbl…", "Hmpf!"];
+const WASNUN_LAECHELN = ["Mmmh…", "Hihi…", "Zzz… schön…"];
+const WASNUN_WACH = "Mein Ritter!";
+const WASNUN_VERLOREN = "Die Prinzessin dreht sich auf die andere Seite und schnarcht weiter. Vielleicht war die Reihenfolge nicht ganz richtig? Versuch es nochmal!";
+// Kapitel 4: Die Flucht (der Spieler ist Ritter Carina, die Prinzessin gibt Ratschläge)
+const DRACHE_PFEILE = 30;        // so viele Pfeile hat Carina im Köcher
+const DRACHE_PFEIL = 4;          // Schaden pro Pfeil (der Drache hat 100)
+const DRACHE_TEMPO = 260;        // so schnell weicht Carina mit den Pfeiltasten aus
+const DRACHE_FEUER_SCHADEN = 25; // so viel Kraft kostet Carina ein Feuerball (sie hat 100)
+const DRACHE_VERLOREN = "Nachdem die Prinzessin Ritter Carina mit Streicheleinheiten und Küssen wiederbelebt hat, kannst du es nochmal versuchen.";
+const DRACHE_SCHWERT = 4;        // Schaden pro Schwerthieb
+const DRACHE_SCHWERT_AB = 20;    // ab so wenig Drachen-Kraft (oder wenn die Pfeile alle sind) kommt das Schwert
+const DRACHE_CARINA = ["Für meine Prinzessin!", "Ich beschütze dich!", "Nimm das, Drache!"];
+const DRACHE_SAGT = ["Grrraaah!", "Meine Schuppen!", "Aua, mein Schwanz!", "Wer schießt hier?!"];
+const DRACHE_SIEG = "Aaarrgghhh…";
+// liebe, hilfreiche Ratschläge der Prinzessin
+const DRACHE_RAT = ["Du machst das super!", "Ziel auf den Bauch, da ist er weich!", "Ich glaub an dich, mein Ritter!", "Ganz ruhig, du schaffst das!", "Weiter so, mein Ritter!", "Er wird schon müde!", "Atme durch und ziel in Ruhe."];
+const DRACHE_RAT_FLUEGEL = ["Warte kurz, er versteckt sich hinter dem Flügel.", "Jetzt lieber nicht, der Flügel ist oben.", "Geduld, gleich kommt er wieder raus."];
+const DRACHE_RAT_JETZT = ["Jetzt! Der Flügel ist weg!", "Jetzt hast du freie Bahn!", "Los, jetzt!"];
+const DRACHE_RAT_FEUER = ["Vorsicht, ein Feuerball!", "Achtung, weich aus!", "Pass auf, Feuer!"];
+const DRACHE_RAT_AUSGEWICHEN = ["Super ausgewichen!", "Wow, wie elegant!", "Gut gemacht!"];
+const DRACHE_RAT_TREFFER = ["Oh nein! Geht's dir gut?", "Beweg dich ein bisschen, dann trifft er dich nicht!", "Halte durch, mein Ritter!"];
+const DRACHE_RAT_SCHWERT = ["Du bist so mutig!", "Gleich hast du ihn!", "Nur noch ein bisschen!", "Pass auf den Flügel auf!", "Was für ein Ritter!"];
+const DRACHE_RAT_SIEG = "Du warst großartig, mein Ritter!";
+const DRACHE_ENDE = "Dank der Unterstützung und der aufmunternden Worte seiner Prinzessin hat er diesen schweren Kampf gewonnen.";
+// Kapitel 5: Der Heimweg (kleiner Film)
+const HEIM_CARINA1 = "Da ist ja mein tapferes Pferd!";
+const HEIM_PRINZESSIN1 = "Tapfer? Sie zittert ja!";
+const HEIM_CARINA2 = "Darf ich bitten, Prinzessin?";
+const HEIM_PRINZESSIN2 = "Mein Ritter!";
+// Film: der Minnesänger auf Burg Cumberland (startet nach 2 Sekunden)
+const FILM1_LIED = ["♪ Hört, ihr Leut', ich sing euch ein Lied…", "♪ …von einer holden Maid…", "♪ …gefangen in tiefer Not…", "♪ …auf einer düsteren Burg, weit, weit fort…", "♪ …sie wartet auf einen mutigen Ritter! ♪"];
+const FILM1_DENKT = ["Eine traurige Prinzessin, wie in meinem Traum letzte Nacht!", "Ich muss sofort zu ihrer Rettung eilen!"];
+const FILM1_RUFT = "Nash, komm aus deinem Versteck, wir müssen los!";
+const FILM1_NASH = "Muss das sein?";
+// ================= ENDE ANPASSEN =================
+
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const zufall = a => a[Math.floor(Math.random() * a.length)];
+const ARTEN = ["schal", "socken", "jacke", "haube"];
+const MASSE = {schal: {b: 64, h: 24}, socken: {b: 44, h: 34}, jacke: {b: 68, h: 42}, haube: {b: 42, h: 41}};
+const BODEN = 480;
+
+const S = ' stroke="#22183a" stroke-width="2" stroke-linejoin="round"';
+function gesicht(extraMund) {
+  return '<path d="M12.5-135q4 3 0 6" fill="#f2c9a5"' + S + '/>' +
+    '<circle cx="6" cy="-134" r="1.8" fill="#22183a"/><path d="M5-137l4-1" stroke="#22183a" stroke-width="1.5" stroke-linecap="round"/>' + extraMund;
+}
+function blaseHTML(p) {
+  return '<g id="' + p + '" opacity="0"><rect id="' + p + 'R" rx="12" height="40" fill="#fff" stroke="#22183a" stroke-width="2.5"/><path id="' + p + 'S" d="M0 0l10 14l8-14z" fill="#fff" stroke="#22183a" stroke-width="2.5" stroke-linejoin="round"/><text id="' + p + 'T" font-family="Nunito,sans-serif" font-weight="700" font-size="19" fill="#22183a"></text></g>';
+}
+// Sprechblase
+function zeichneBlase(p, b, kopfX, kopfY, dt, lo = 10, hi = 1190, mitte = kopfX) {
+  b.rest -= dt;
+  const an = b.rest > 0 && b.text;
+  $(p).setAttribute("opacity", an ? 1 : 0);
+  if (!an) return;
+  if ($(p + "T").textContent !== b.text) $(p + "T").textContent = b.text;
+  const breite = b.text.length * 10 + 28;
+  const bx = Math.min(hi - breite, Math.max(lo, mitte - breite / 2)), by = kopfY - 50;
+  $(p + "R").setAttribute("x", bx); $(p + "R").setAttribute("y", by); $(p + "R").setAttribute("width", breite);
+  $(p + "T").setAttribute("x", bx + 14); $(p + "T").setAttribute("y", by + 27);
+  $(p + "S").setAttribute("transform", "translate(" + Math.min(bx + breite - 24, Math.max(bx + 8, kopfX - 9)) + "," + (by + 38) + ")");
+}
+function effekt(ebene, x, y, text, farbe) {
+  const t = document.createElementNS(NS, "text");
+  t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("text-anchor", "middle");
+  t.setAttribute("font-family", "Caveat,cursive"); t.setAttribute("font-size", "40"); t.setAttribute("fill", farbe || "#22183a");
+  t.setAttribute("class", "puh"); t.textContent = text;
+  $(ebene).appendChild(t);
+  setTimeout(() => t.remove(), 1700);
+}
+
+const PRINZ_HAAR = "#8f3d22", PRINZ_GLANZ = "#c9693f";   // Haarfarbe der Prinzessin: rotbraun
+function figurPrinzessin(p, ohneRock = false) {
+  // die Freundin als Prinzessin: Krone, rosa Kleid, lange rotbraune Locken; rechter Arm wirft (Gruppe wArm)
+  // Seitenansicht (Blick nach rechts): ein Arm vorne, Brust vorne, Rücken hinten
+  return '' +
+    // tailliertes Kleid im Profil: kleine Brust vorne, schmale Taille, ausgestellter Rock
+    // ohneRock: nur der Oberkörper bis zur Taille (z. B. wenn sie unter der Decke liegt)
+    '<path d="M-6-112Q-1-114 4-112C7-110 10-108 11-105C15.5-104 16-97 12-94C10-92 9-88 8-82' + (ohneRock ? 'L8-74L-8-74' : 'L8-78L32-2Q0 5-32-2L-8-78') + 'L-8-82C-10-92-9-104-6-112Z" fill="#f2a7c3"' + S + '/>' +
+    '<path d="M-8-80H8" stroke="#e8879f" stroke-width="4"/><path d="M9-95q3 1 5 0" stroke="#e8879f" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+    (ohneRock ? '' : '<path d="M-26-14Q0-8 26-14" stroke="#e8879f" stroke-width="3" fill="none"/>') +
+    '<rect x="-4" y="-122" width="8" height="10" fill="#f2c9a5"/>' +
+    // lange Locken, fallen über den Rücken
+    '<path d="M2-146C-11-151-21-142-18-133C-26-129-26-119-20-115C-28-110-27-100-20-97C-27-92-26-82-19-79C-24-72-16-64-10-69C-4-66 1-73-3-79C2-86 1-94-3-98C1-105 0-113-4-118Z" fill="' + PRINZ_HAAR + '"' + S + '/>' +
+    '<path d="M-14-130q-7 5 0 10t-1 10t0 10t0 10t1 9M-8-116q-4 5 0 9t0 9t0 9t1 8" fill="none" stroke="' + PRINZ_GLANZ + '" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<circle cy="-132" r="13" fill="#f2c9a5"' + S + '/>' +
+    '<path d="M-13-124C-19-127-18-135-15-137C-17-144-9-149-4-147C1-150 9-148 11-143C15-141 15-136 12-134C9-135 8-139 5-140C1-137-3-139-5-137C-4-133-8-131-8-128C-7-124-10-121-13-124Z" fill="' + PRINZ_HAAR + '"' + S + '/>' +
+    '<path d="M-13-133q2-6 7-7M0-143q4-1 7 2" fill="none" stroke="' + PRINZ_GLANZ + '" stroke-width="1.8" stroke-linecap="round"/>' +
+    // eine Locke vor dem Ohr
+    '<path d="M-7-131q-5 5 0 9t0 9t0 8" fill="none" stroke="#22183a" stroke-width="7.5" stroke-linecap="round"/><path d="M-7-131q-5 5 0 9t0 9t0 8" fill="none" stroke="' + PRINZ_HAAR + '" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M-10-146l3-10 5 6 4-8 4 8 5-6 2 10z" fill="#ffd54a"' + S + '/>' +
+    gesicht('<path d="M5-126q4 2.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>') +
+    '<g id="' + p + 'Arm"><rect x="-4" y="-110" width="8" height="46" rx="4" fill="#f2a7c3"' + S + '/>' +
+    '<g id="' + p + 'Schuh" opacity="0"><path d="M-3-62v-14q0-4 4-4h3v8q8 0 12 6v4h-6l-2-3h-4l-1 7h-3l1-7z" fill="#e8385f"' + S + '/></g>' +
+    '<circle cy="-62" r="4" fill="#f2c9a5"' + S + '/></g>';
+}
+function figurRitter(p, mitReiterin = true) {
+  // Carina in Rüstung auf weißem Pferd, Blick nach rechts; Beine des Pferds: wP1..wP4, Schwertarm: wSchwert
+  const s = S, bein = (id, x) => '<g id="' + id + '"><rect x="' + (x - 5) + '" y="-56" width="10" height="52" rx="4" fill="#fafafa"' + s + '/><rect x="' + (x - 6) + '" y="-8" width="12" height="8" rx="2" fill="#5a5f7a"' + s + '/></g>';
+  return '<path d="M-58-78q-26 4-24 40q8-24 22-30" fill="#d9d9e3"' + s + '/>' +
+    bein(p + "P1", -40) + bein(p + "P2", -24) +
+    '<ellipse cx="0" cy="-74" rx="62" ry="26" fill="#fafafa"' + s + '/>' +
+    bein(p + "P3", 30) + bein(p + "P4", 46) +
+    '<path d="M42-88L62-128Q66-134 74-132L92-118Q96-110 88-108L70-108L58-80Z" fill="#fafafa"' + s + '/>' +
+    '<path d="M60-130q-14 12-22 40" stroke="#d9d9e3" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+    '<path d="M66-132l2-10 6 8" fill="#fafafa"' + s + '/><circle cx="80" cy="-122" r="2" fill="#22183a"/>' +
+    '<path d="M-22-98h44l-4 20h-36z" fill="#e8385f"' + s + '/>' +
+    (mitReiterin ? '<path d="M-6-96v34" stroke="#22183a" stroke-width="12" stroke-linecap="round"/><path d="M-6-96v34" stroke="#c9cdd6" stroke-width="8" stroke-linecap="round"/>' +
+    '<path d="M-13-94Q-15-116-11-138Q0-145 11-138Q15-116 13-94Z" fill="#c9cdd6"' + s + '/><path d="M-10-118h20M0-138v44" stroke="#9aa0b5" stroke-width="2"/>' +
+    '<rect x="-4" y="-148" width="8" height="10" fill="#f2c9a5"/>' +
+    '<ellipse cx="-14" cy="-152" rx="6" ry="5" fill="#ffe07a"' + s + '/>' +
+    '<circle cy="-158" r="13" fill="#f2c9a5"' + s + '/>' +
+    '<path d="M-14-156Q-15-175 0-175Q14-175 14-160H4V-156Z" fill="#c9cdd6"' + s + '/><path d="M-2-175q-14-14-24 2" stroke="#e8385f" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="7" cy="-157" r="1.8" fill="#22183a"/><path d="M6-150q4 2.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<g id="' + p + 'Schwert"><rect x="2" y="-140" width="30" height="8" rx="4" fill="#c9cdd6"' + s + '/><circle cx="34" cy="-136" r="4.5" fill="#f2c9a5"' + s + '/><path d="M26-136h16" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/><path d="M31-140V-200l3-8 3 8V-140Z" fill="#eef1f8"' + s + '/></g>' : '');
+}
+function figurDrache() {
+  // großer grüner Drache, Blick nach links; Flügel (wFluegel) dient als Schild
+  const s = S, gruen = "#5a9a62", dunkel = "#3d6b4f";
+  let stacheln = "";
+  for (let i = 0; i < 6; i++) { const x = -70 + i * 32, y = -196 + Math.abs(i - 2) * 4; stacheln += '<path d="M' + (x - 12) + ' ' + (y + 8) + 'l12-26 12 26z" fill="#e8c35a"' + s + '/>'; }
+  return '<path d="M90-70Q190-40 230-70Q260-95 250-120Q240-60 160-60Q120-60 90-100Z" fill="' + gruen + '"' + s + '/><path d="M248-122l18-18 2 26z" fill="#e8c35a"' + s + '/>' +
+    '<rect x="40" y="-80" width="44" height="80" rx="14" fill="' + dunkel + '"' + s + '/>' + stacheln +
+    '<ellipse cx="10" cy="-120" rx="125" ry="82" fill="' + gruen + '"' + s + '/>' +
+    '<ellipse cx="-30" cy="-98" rx="72" ry="52" fill="#e6d28a"' + s + '/><path d="M-90-110h120M-96-90h130M-90-70h118" stroke="#c9b26a" stroke-width="3"/>' +
+    '<rect x="-80" y="-80" width="42" height="80" rx="14" fill="' + gruen + '"' + s + '/><path d="M-84-4l6-8 6 8 6-8 6 8 6-8 6 8" fill="#fff" stroke="#22183a" stroke-width="1.5"/>' +
+    '<path d="M-50-170Q-110-200-130-246" stroke="#22183a" stroke-width="62" fill="none" stroke-linecap="round"/><path d="M-50-170Q-110-200-130-246" stroke="' + gruen + '" stroke-width="56" fill="none" stroke-linecap="round"/>' +
+    '<g transform="translate(-150,-262)">' +
+      '<path d="M18-26l26-34 2 38zM-4-30l8-36 14 30z" fill="#e8c35a"' + s + '/>' +
+      '<ellipse rx="50" ry="34" fill="' + gruen + '"' + s + '/><ellipse cx="-46" cy="10" rx="36" ry="20" fill="' + gruen + '"' + s + '/>' +
+      '<path d="M-78 22l6 10 6-10 6 10 6-10" fill="#fff" stroke="#22183a" stroke-width="1.5"/>' +
+      '<circle cx="-70" cy="2" r="3" fill="#22183a"/>' +
+      '<g id="wDAuge"><circle cx="-8" cy="-10" r="11" fill="#fff8c0"' + s + '/><ellipse cx="-10" cy="-10" rx="3" ry="8" fill="#22183a"/><path d="M-22-24l26 6" stroke="#22183a" stroke-width="4" stroke-linecap="round"/></g>' +
+      '<g id="wDTot" opacity="0" stroke="#22183a" stroke-width="4" stroke-linecap="round"><path d="M-16-18l14 14M-2-18l-14 14"/></g>' +
+      '<g id="wDFlamme" opacity="0"><path d="M-82 10q-30-18-50 0q20 6 0 14q24 6 50-6z" fill="#ffb300" stroke="#ff7a1a" stroke-width="3"/></g>' +
+    '</g>' +
+    '<g id="wFluegel"><path d="M0 0L40-150L90-135L140-175L175-70Q140-60 120-30Q95-55 70-10Q40-35 0 0Z" fill="' + dunkel + '"' + s + '/>' +
+      '<path d="M0 0L40-150L90-135L140-175M90-135L120-30M90-135L70-10" stroke="#22183a" stroke-width="3" fill="none"/></g>';
+}
+const KERAMIK = [
+  '<path d="M-6-18h12v5q9 4 9 13 0 9-8 13h-14q-8-4-8-13 0-9 9-13z" fill="#fdfdf8"' + S + '/><path d="M-8-2h16M-9 5h18" stroke="#5b8dd6" stroke-width="3"/>',
+  '<ellipse rx="18" ry="7" fill="#fdfdf8"' + S + '/><ellipse rx="10" ry="3.5" fill="none" stroke="#5b8dd6" stroke-width="2.5"/>',
+  '<path d="M-10 14h20l-3-8h-14z" fill="#c98d5a"' + S + '/><path d="M-6 6q-2-10 6-12q8 2 6 12z" fill="#e6c48f"' + S + '/><circle cy="-12" r="7" fill="#e6c48f"' + S + '/>',
+  '<path d="M-10-16h20l-3 30h-14z" fill="#c98d5a"' + S + '/><path d="M-9-6h18" stroke="#fdfdf8" stroke-width="3"/>'
+];
+const FEUERBALL = '<path d="M-34 0Q-20-14 0-16Q16-14 16 0Q16 14 0 16Q-20 14-34 0Z" fill="#ff7a1a" stroke="#22183a" stroke-width="2"/><circle cx="2" r="9" fill="#ffd54a"/>';
+
+
+// Schwert in der Hand, im 45-Grad-Winkel zum Arm (für figurCarinaStehend: in die Arm-Gruppe einsetzen)
+const SCHWERT_IN_HAND = '<g transform="rotate(-45,0,-66)"><path d="M0-76v18" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/><circle cy="-78" r="3.5" fill="#ffd54a"' + S + '/><path d="M-9-57h18" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/><path d="M-3-55v52l3 8 3-8v-52z" fill="#eef1f8"' + S + '/></g>';
+// Carina in Rüstung, stehend, Blick nach rechts
+function figurCarinaStehend(p = "k") {
+  const s = S;
+  return '<rect x="-11" y="-70" width="10" height="66" rx="4" fill="#c9cdd6"' + s + '/><rect x="1" y="-70" width="10" height="66" rx="4" fill="#c9cdd6"' + s + '/>' +
+    '<rect x="-13" y="-8" width="13" height="8" rx="2" fill="#5a5f7a"' + s + '/><rect x="1" y="-8" width="14" height="8" rx="2" fill="#5a5f7a"' + s + '/>' +
+    '<path d="M-14-66Q-16-90-12-112Q0-119 12-112Q16-90 14-66Z" fill="#c9cdd6"' + s + '/><path d="M-11-90h22M0-112v46" stroke="#9aa0b5" stroke-width="2"/>' +
+    '<path d="M-15-70h30" stroke="#e8385f" stroke-width="5"/>' +
+    '<rect x="-4" y="-122" width="8" height="10" fill="#f2c9a5"/>' +
+    '<ellipse cx="-14" cy="-126" rx="6" ry="5" fill="#ffe07a"' + s + '/>' +
+    '<circle cy="-132" r="13" fill="#f2c9a5"' + s + '/>' +
+    '<path d="M-14-130Q-15-149 0-149Q14-149 14-134H4V-130Z" fill="#c9cdd6"' + s + '/><path d="M-2-149q-14-14-24 2" stroke="#e8385f" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="7" cy="-131" r="1.8" fill="#22183a"/><path d="M6-124q4 2.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<g id="' + p + 'CArm"><rect x="-4" y="-110" width="8" height="42" rx="4" fill="#c9cdd6"' + s + '/><circle cy="-66" r="4.5" fill="#f2c9a5"' + s + '/></g>';
+}
+// Carina beim Klettern, von hinten
+function figurKletterin() {
+  const s = S;
+  return '<g id="kBL"><rect x="-12" y="-70" width="10" height="66" rx="4" fill="#c9cdd6"' + s + '/><rect x="-13" y="-8" width="12" height="8" rx="2" fill="#5a5f7a"' + s + '/></g>' +
+    '<g id="kBR"><rect x="2" y="-70" width="10" height="66" rx="4" fill="#c9cdd6"' + s + '/><rect x="1" y="-8" width="12" height="8" rx="2" fill="#5a5f7a"' + s + '/></g>' +
+    '<g id="kAL"><rect x="-24" y="-150" width="9" height="46" rx="4" fill="#c9cdd6"' + s + '/><circle cx="-19.5" cy="-152" r="4.5" fill="#f2c9a5"' + s + '/></g>' +
+    '<g id="kAR"><rect x="15" y="-150" width="9" height="46" rx="4" fill="#c9cdd6"' + s + '/><circle cx="19.5" cy="-152" r="4.5" fill="#f2c9a5"' + s + '/></g>' +
+    '<path d="M-16-66Q-18-92-14-112Q0-118 14-112Q18-92 16-66Z" fill="#c9cdd6"' + s + '/><path d="M0-112v46M-13-88h26" stroke="#9aa0b5" stroke-width="2"/>' +
+    '<path d="M-16-70h32" stroke="#e8385f" stroke-width="5"/>' +
+    '<circle cy="-132" r="13" fill="#c9cdd6"' + s + '/><ellipse cy="-119" rx="7" ry="5.5" fill="#ffe07a"' + s + '/>' +
+    '<path d="M0-145q-2-14 10-18" stroke="#e8385f" stroke-width="6" fill="none" stroke-linecap="round"/>';
+}
+// Figuren von oben (für das Labyrinth)
+const OBEN_CARINA = '<g id="sCarina"><ellipse rx="22" ry="15" fill="#c9cdd6"' + S + '/><rect x="10" y="-22" width="6" height="30" rx="3" fill="#eef1f8"' + S + ' transform="rotate(20)"/>' +
+  '<circle r="12" fill="#c9cdd6"' + S + '/><ellipse cx="-10" rx="5" ry="4.5" fill="#ffe07a"' + S + '/><path d="M-8 0h16" stroke="#e8385f" stroke-width="5" stroke-linecap="round"/></g>';
+const OBEN_WACHE = '<ellipse rx="22" ry="15" fill="#5b6b9e"' + S + '/><path d="M6-26L14 26" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round"/><path d="M4-34l4 10 4-10z" fill="#c9cdd6"' + S + '/>' +
+  '<circle r="12" fill="#8d93b3"' + S + '/><circle r="5" fill="#9aa0b5"/>' +
+  '<circle cx="-18" cy="14" r="6" fill="#ffd54a"' + S + '/>';
+const OBEN_PRINZ = '<rect x="-28" y="-38" width="56" height="76" rx="6" fill="#8b5a2b"' + S + '/><rect x="-23" y="-33" width="46" height="20" rx="7" fill="#fff"' + S + '/>' +
+  [[-10,-25,5],[10,-25,5],[-13,-17,5.5],[13,-17,5.5],[-14,-8,5],[14,-8,5],[-12,1,4.5],[12,1,4.5]].map(([x,y,q]) => '<circle cx="' + x + '" cy="' + y + '" r="' + q + '" fill="' + PRINZ_HAAR + '"' + S + '/>').join("") +
+  '<circle cy="-21" r="10" fill="' + PRINZ_HAAR + '"' + S + '/><path d="M-7-27l2.5-5 2.5 3.5 2-5 2 5 2.5-3.5 2.5 5z" fill="#ffd54a"' + S + '/>' +
+  '<path d="M-24-8Q0-16 24-8V32H-24Z" fill="#e8879f"' + S + '/><path d="M-18 2q18-6 36 0" stroke="#f2a7c3" stroke-width="3" fill="none"/>';
+
+// =============== Kapitel 1: Auf dem Weg (Landkarte von oben) ===============
+const WEG = (() => {
+  const W = 2600, H = 1500, VW = 1080, VH = 540;
+  const START = {x: 170, y: H - 170};
+  let hind, wesen, burg, p, winkel, schreck, flieh, nerven, modus, zeit, t, blasen, endT, cam, tasten, joy, redeT, schutzWesen;
+  $("gBlasen").innerHTML = blaseHTML("gBC") + blaseHTML("gBN");
+  // ---- Kartenteile ----
+  const baum = (x, y, r) => '<circle cx="' + x + '" cy="' + (y + r * 0.7) + '" r="' + (r * 0.25) + '" fill="#7a5230"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#4f8a4f" stroke="#2f4f35" stroke-width="2.5"/><circle cx="' + (x - r * 0.3) + '" cy="' + (y - r * 0.3) + '" r="' + (r * 0.35) + '" fill="#6aa866"/>';
+  const berg = (x, y, s) => '<path d="M' + (x - s) + ' ' + (y + s * 0.6) + 'L' + x + ' ' + (y - s * 0.9) + 'L' + (x + s) + ' ' + (y + s * 0.6) + 'Z" fill="#9b8a74" stroke="#4a3f33" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M' + x + ' ' + (y - s * 0.9) + 'L' + (x + s) + ' ' + (y + s * 0.6) + 'H' + (x + s * 0.2) + 'Z" fill="#7d6e5c"/>' +
+    '<path d="M' + (x - s * 0.33) + ' ' + (y - s * 0.4) + 'L' + x + ' ' + (y - s * 0.9) + 'L' + (x + s * 0.33) + ' ' + (y - s * 0.4) + 'L' + (x + s * 0.12) + ' ' + (y - s * 0.3) + 'L' + (x - s * 0.08) + ' ' + (y - s * 0.45) + 'Z" fill="#fff" stroke="#4a3f33" stroke-width="2" stroke-linejoin="round"/>';
+  function zeichneHindernis(h) {
+    let o = "";
+    if (h.art === "wald") {
+      const n = Math.round(h.r / 9);
+      for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * h.r * 0.72; o += baum(h.x + Math.cos(a) * d, h.y + Math.sin(a) * d, 18 + Math.random() * 10); }
+    } else if (h.art === "berg") {
+      const n = 2 + Math.floor(h.r / 45);
+      const teile = Array.from({length: n}, () => { const a = Math.random() * Math.PI * 2, d = Math.random() * h.r * 0.45; return {x: h.x + Math.cos(a) * d, y: h.y + Math.sin(a) * d, s: h.r * (0.5 + Math.random() * 0.3)}; }).sort((a, b) => a.y - b.y);
+      teile.forEach(b => o += berg(b.x, b.y, b.s));
+    } else {
+      o += '<ellipse cx="' + h.x + '" cy="' + h.y + '" rx="' + h.r + '" ry="' + (h.r * 0.78) + '" fill="#7fb8e0" stroke="#3d6b8f" stroke-width="3"/>' +
+        '<path d="M' + (h.x - h.r * 0.4) + ' ' + h.y + 'q10-8 20 0t20 0M' + (h.x + h.r * 0.05) + ' ' + (h.y + h.r * 0.3) + 'q10-8 20 0t20 0" stroke="#d8ecf8" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    }
+    return o;
+  }
+  // ---- Wesen, vor denen Nash sich fürchtet ----
+  const ART = {
+    bauer: {r: 16, tempo: 45, bild: '<ellipse rx="13" ry="10" fill="#8b5a2b"' + S + '/><path d="M6-14L16 14" stroke="#7a5230" stroke-width="3" stroke-linecap="round"/><path d="M2-18l4 6 4-6M6-18v6" stroke="#9aa0b5" stroke-width="2" fill="none"/><circle r="11" fill="#e8c35a"' + S + '/><circle r="5" fill="none" stroke="#c98d2a" stroke-width="2"/>'},
+    kuh: {r: 20, tempo: 22, bild: '<ellipse rx="22" ry="13" fill="#fdfdf8"' + S + '/><circle cx="-8" cy="-4" r="5" fill="#22183a"/><circle cx="6" cy="5" r="4" fill="#22183a"/><ellipse cx="24" rx="8" ry="7" fill="#f2b8b8"' + S + '/><path d="M20-7l-3-6M20 7l-3 6" stroke="#22183a" stroke-width="2"/>'},
+    schaf: {r: 15, tempo: 28, bild: '<g fill="#fff" stroke="#22183a" stroke-width="1.5"><circle cx="-6" cy="-5" r="8"/><circle cx="5" cy="-5" r="8"/><circle cx="-6" cy="5" r="8"/><circle cx="5" cy="5" r="8"/><circle r="8" stroke="none"/></g><ellipse cx="15" rx="6" ry="5" fill="#3b3357"/>'},
+    huhn: {r: 10, tempo: 60, bild: '<ellipse rx="9" ry="7" fill="#fff"' + S + '/><circle cx="8" r="4.5" fill="#fff"' + S + '/><path d="M12-1l5 1-5 1z" fill="#ffb300"/><path d="M6-5q2-3 4 0" stroke="#e8385f" stroke-width="2.5" fill="none"/>'},
+    hase: {r: 10, tempo: 90, bild: '<ellipse rx="9" ry="6" fill="#b08a64"' + S + '/><circle cx="-9" r="3" fill="#fff"/><circle cx="8" r="5" fill="#b08a64"' + S + '/><ellipse cx="8" cy="-8" rx="2.5" ry="7" fill="#b08a64"' + S + ' transform="rotate(-30 8 -8)"/><ellipse cx="11" cy="-7" rx="2.5" ry="7" fill="#b08a64"' + S + ' transform="rotate(-10 11 -7)"/>'}
+  };
+  const ANZAHL = {bauer: WEG_BAUERN, kuh: 7, schaf: 9, huhn: 7, hase: 7};
+  const NASH = '<g id="gNashBild"><path d="M-30 0q-16 0-22 -6" stroke="#d9d9e3" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+    '<ellipse rx="30" ry="15" fill="#fafafa"' + S + '/><ellipse cx="38" rx="13" ry="8" fill="#fafafa"' + S + '/>' +
+    '<path d="M24-6q8-2 14 0" stroke="#d9d9e3" stroke-width="5" fill="none"/><circle cx="44" cy="-5" r="2" fill="#22183a"/><circle cx="44" cy="5" r="2" fill="#22183a"/>' +
+    '<ellipse cx="-2" rx="14" ry="12" fill="#c9cdd6"' + S + '/><path d="M-14 0h4" stroke="#e8385f" stroke-width="5"/>' +
+    '<circle cx="-2" r="8.5" fill="#c9cdd6"' + S + '/><ellipse cx="-11" rx="4" ry="3.5" fill="#ffe07a"' + S + '/><path d="M-6 0h8" stroke="#e8385f" stroke-width="4" stroke-linecap="round"/></g>';
+  $("gNash").innerHTML = NASH;
+  const frei = (x, y, rand) => hind.every(h => Math.hypot(h.x - x, h.y - y) > h.r * 0.85 + rand) && x > rand && y > rand && x < W - rand && y < H - rand;
+  function erreichbar() {
+    const G = 40, gw = Math.ceil(W / G), gh = Math.ceil(H / G), seen = new Uint8Array(gw * gh);
+    const sx = Math.floor(START.x / G), sy = Math.floor(START.y / G), q = [[sx, sy]]; seen[sy * gw + sx] = 1;
+    while (q.length) {
+      const [x, y] = q.shift();
+      if (Math.hypot(x * G + 20 - burg.x, y * G + 20 - burg.y) < 90) return true;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= gw || ny >= gh || seen[ny * gw + nx]) continue;
+        seen[ny * gw + nx] = 1;
+        if (frei(nx * G + 20, ny * G + 20, 22)) q.push([nx, ny]);
+      }
+    }
+    return false;
+  }
+  function karte() {
+    let versuch = 0;
+    do {
+      versuch++;
+      burg = {x: W - 260 - Math.random() * 500, y: 220 + Math.random() * 300};
+      hind = [];
+      // Bergkette quer über die Karte, mit Pässen
+      for (let i = 0; i < 9; i++) {
+        const f = i / 8, x = 700 + f * 1300 + (Math.random() - 0.5) * 120, y = 250 + f * 900 + (Math.random() - 0.5) * 160;
+        if (Math.random() < 0.8) hind.push({x, y, r: 70 + Math.random() * 40, art: "berg"});
+      }
+      const arten = ["wald", "wald", "wald", "berg", "see"];
+      for (let i = 0; i < 300 && hind.length < 34; i++) {
+        const h = {x: Math.random() * W, y: Math.random() * H, r: 55 + Math.random() * 70, art: zufall(arten)};
+        if (h.art === "see") h.r = 60 + Math.random() * 40;
+        if (Math.hypot(h.x - START.x, h.y - START.y) < h.r + 160) continue;
+        if (Math.hypot(h.x - burg.x, h.y - burg.y) < h.r + 170) continue;
+        if (hind.some(o => Math.hypot(o.x - h.x, o.y - h.y) < o.r + h.r + 50)) continue;
+        hind.push(h);
+      }
+    } while (!erreichbar() && versuch < 20);
+  }
+  function zeichneKarte() {
+    let boden = '<rect width="' + W + '" height="' + H + '" fill="#e9dcb3"/>';
+    for (let i = 0; i < 140; i++) boden += '<circle cx="' + (Math.random() * W).toFixed(0) + '" cy="' + (Math.random() * H).toFixed(0) + '" r="' + (20 + Math.random() * 60).toFixed(0) + '" fill="#d9e3a2" opacity=".45"/>';
+    for (let i = 0; i < 90; i++) { const x = Math.random() * W, y = Math.random() * H; boden += '<path d="M' + x.toFixed(0) + ' ' + y.toFixed(0) + 'l3-7 3 7M' + (x + 8).toFixed(0) + ' ' + (y + 2).toFixed(0) + 'l3-6 3 6" stroke="#9cb36b" stroke-width="2" fill="none"/>'; }
+    boden += '<rect x="6" y="6" width="' + (W - 12) + '" height="' + (H - 12) + '" fill="none" stroke="#8b6b3a" stroke-width="10" stroke-dasharray="30 12"/>';
+    // Burg Cumberland beim Start
+    boden += '<g transform="translate(' + (START.x - 80) + ',' + (START.y + 20) + ')"><rect x="-30" y="-30" width="60" height="44" fill="#c9cdd6" stroke="#22183a" stroke-width="3"/><path d="M-30-30v-10h12v10h12v-10h12v10h12v-10h12v10" fill="#c9cdd6" stroke="#22183a" stroke-width="3"/><path d="M-36-40l14-24 14 24z" fill="#e8385f" stroke="#22183a" stroke-width="3"/><path d="M-6 14v-14a6 6 0 0 1 12 0v14z" fill="#5a3825"/><text y="40" text-anchor="middle" font-family="Caveat,cursive" font-size="24" fill="#5a3825">Burg Cumberland</text></g>';
+    let h = hind.map(zeichneHindernis).join("");
+    // die düstere Burg mit dunklen Wolken
+    const b = '<g transform="translate(' + burg.x + ',' + burg.y + ')">' +
+      '<circle r="150" fill="#3b3357" opacity=".18"/><circle r="100" fill="#3b3357" opacity=".18"/>' +
+      '<rect x="-46" y="-34" width="92" height="64" fill="#4a4266" stroke="#22183a" stroke-width="3"/>' +
+      '<rect x="-62" y="-70" width="30" height="100" fill="#3b3357" stroke="#22183a" stroke-width="3"/><rect x="32" y="-70" width="30" height="100" fill="#3b3357" stroke="#22183a" stroke-width="3"/>' +
+      '<path d="M-66-70l19-38 19 38zM28-70l19-38 19 38z" fill="#22183a"/>' +
+      '<rect x="-52" y="-50" width="10" height="16" rx="5" fill="#ffd54a"/><rect x="42" y="-50" width="10" height="16" rx="5" fill="#ffd54a"/>' +
+      '<path d="M-12 30v-24a12 12 0 0 1 24 0v24z" fill="#22183a"/>' +
+      '<g fill="#5a5f7a" stroke="#22183a" stroke-width="2"><ellipse cx="-40" cy="-130" rx="44" ry="18"/><ellipse cx="10" cy="-140" rx="40" ry="20"/><ellipse cx="50" cy="-124" rx="36" ry="16"/></g>' +
+      '<g id="gRaben" fill="#22183a"><path d="M-20-100q8-8 16 0q8-8 16 0q-8-3-16 3q-8-6-16-3z"/><path d="M30-90q6-6 12 0q6-6 12 0q-6-2-12 2q-6-4-12-2z"/></g>' +
+      '</g>';
+    $("gBoden").innerHTML = boden; $("gHind").innerHTML = h; $("gBurg").innerHTML = b;
+  }
+  function neueWesen() {
+    $("gWesen").innerHTML = ""; wesen = [];
+    for (const art in ANZAHL) for (let i = 0; i < ANZAHL[art]; i++) {
+      let x, y, n = 0;
+      do { x = 100 + Math.random() * (W - 200); y = 100 + Math.random() * (H - 200); n++; }
+      while ((!frei(x, y, 40) || Math.hypot(x - START.x, y - START.y) < 380 || Math.hypot(x - burg.x, y - burg.y) < 200) && n < 200);
+      const el = document.createElementNS(NS, "g"); el.innerHTML = ART[art].bild; $("gWesen").appendChild(el);
+      wesen.push({art, el, x, y, hx: x, hy: y, zx: x, zy: y, w: 0, pause: Math.random() * 2});
+    }
+  }
+  function reset() {
+    karte(); zeichneKarte(); neueWesen();
+    p = {x: START.x, y: START.y}; winkel = -40; schreck = 0; flieh = {x: 0, y: 0}; nerven = WEG_NERVEN; schutzWesen = null;
+    modus = "start"; zeit = 0; t = 0; endT = 0; tasten = []; joy = null; redeT = 7;
+    blasen = {c: {text: "", rest: 0}, n: {text: "", rest: 0}};
+    $("gFx").innerHTML = "";
+    anzeige(); zeichne(0);
+    $("gStart").hidden = false; $("gEnde").hidden = true;
+  }
+  function start() { reset(); $("gStart").hidden = true; modus = "spiel"; blasen.c = {text: WEG_HINWEIS, rest: 3}; }
+  function anzeige() {
+    $("gZeit").textContent = Math.floor(zeit) + " s";
+    $("gNerven").innerHTML = Array.from({length: WEG_NERVEN}, (_, i) => '<span class="herz' + (i < nerven ? "" : " weg") + '">♥</span>').join("");
+  }
+  function erschrecken(w) {
+    nerven--; schreck = 0.9; schutzWesen = w;
+    const dx = p.x - w.x, dy = p.y - w.y, d = Math.hypot(dx, dy) || 1;
+    flieh = {x: dx / d * 420, y: dy / d * 420};
+    blasen.n = {text: zufall(["Iiiih!", "Hilfe!", "Waaah!", "Ein Monster!"]), rest: 1.2};
+    blasen.c = {text: WEG_CARINA[w.art], rest: 2};
+    anzeige();
+    if (nerven <= 0) { modus = "streik"; endT = 0; schreck = 2.5; blasen.c = {text: "Nash? Nash! Komm zurück!", rest: 999}; }
+  }
+  function tick(dt) {
+    t += dt;
+    if (modus === "spiel" || modus === "streik") {
+      if (modus === "spiel") zeit += dt;
+      // Steuerung
+      let vx = 0, vy = 0;
+      if (modus === "spiel" && schreck <= 0) {
+        for (const d of tasten) { vx += [0, 1, 0, -1][d]; vy += [-1, 0, 1, 0][d]; }
+        if (joy && joy.dx !== undefined) { const l = Math.hypot(joy.dx, joy.dy); if (l > 12) { vx += joy.dx / l; vy += joy.dy / l; } }
+        const l = Math.hypot(vx, vy); if (l > 0) { vx = vx / l * WEG_TEMPO; vy = vy / l * WEG_TEMPO; }
+      }
+      if (schreck > 0) {
+        schreck -= dt; vx = flieh.x; vy = flieh.y; flieh.x *= Math.pow(0.08, dt); flieh.y *= Math.pow(0.08, dt);
+      }
+      if (vx || vy) winkel = Math.atan2(vy, vx) * 180 / Math.PI * (schreck > 0 ? 1 : 1);
+      if (schreck > 0 && (vx || vy)) winkel = Math.atan2(-vy, -vx) * 180 / Math.PI; // beim Zurückweichen schaut Nash zum Schreck
+      p.x += vx * dt; p.y += vy * dt;
+      for (const h of hind) {
+        const dx = p.x - h.x, dy = p.y - h.y, d = Math.hypot(dx, dy), min = h.r * 0.85 + 20;
+        if (d < min) { p.x = h.x + dx / (d || 1) * min; p.y = h.y + dy / (d || 1) * min; }
+      }
+      p.x = Math.max(30, Math.min(W - 30, p.x)); p.y = Math.max(30, Math.min(H - 30, p.y));
+      // Wesen bewegen
+      for (const w of wesen) {
+        const a = ART[w.art];
+        if (w.pause > 0) { w.pause -= dt; continue; }
+        const dx = w.zx - w.x, dy = w.zy - w.y, d = Math.hypot(dx, dy);
+        if (d < 4) {
+          w.pause = 0.5 + Math.random() * 2.5;
+          for (let k = 0; k < 10; k++) { const zx = w.hx + (Math.random() - 0.5) * 520, zy = w.hy + (Math.random() - 0.5) * 520; if (frei(zx, zy, a.r + 10)) { w.zx = zx; w.zy = zy; break; } }
+          continue;
+        }
+        const nx = w.x + dx / d * a.tempo * dt, ny = w.y + dy / d * a.tempo * dt;
+        if (frei(nx, ny, a.r)) { w.x = nx; w.y = ny; w.w = Math.atan2(dy, dx) * 180 / Math.PI; } else { w.zx = w.x; w.zy = w.y; }
+      }
+      // Schreck?
+      if (modus === "spiel" && schreck <= 0) {
+        for (const w of wesen) {
+          if (w === schutzWesen && Math.hypot(w.x - p.x, w.y - p.y) < 160) continue;
+          if (Math.hypot(w.x - p.x, w.y - p.y) < ART[w.art].r + WEG_ABSTAND) { erschrecken(w); break; }
+        }
+        if (schutzWesen && Math.hypot(schutzWesen.x - p.x, schutzWesen.y - p.y) >= 160) schutzWesen = null;
+      }
+      if (modus === "spiel") {
+        redeT -= dt;
+        if (redeT <= 0) { redeT = 9 + Math.random() * 5; if (!blasen.c.rest || blasen.c.rest < 0) blasen.c = {text: zufall(WEG_UNTERWEGS), rest: 1.8}; }
+        if (Math.hypot(p.x - burg.x, p.y - burg.y) < 130) {
+          modus = "da"; endT = 0;
+          blasen.c = {text: "Da ist sie: die düstere Burg!", rest: 999}; blasen.n = {text: "Ich will nach Hause…", rest: 999};
+        }
+      } else if (modus === "streik") {
+        endT += dt;
+        if (endT > 2) beenden(false);
+      }
+      anzeige();
+    } else if (modus === "da") {
+      endT += dt;
+      if (endT > 2.6) beenden(true);
+    }
+    zeichne(dt);
+  }
+  function beenden(ok) {
+    modus = "ende";
+    if (ok) {
+      markiere("weg");
+      $("gEndtitel").textContent = "Die düstere Burg!";
+      $("gEndtext").textContent = "Nach " + Math.round(zeit) + " Sekunden Ritt" + (WEG_NERVEN - nerven === 1 ? " und einem Schreckmoment" : nerven < WEG_NERVEN ? " und " + (WEG_NERVEN - nerven) + " Schreckmomenten" : ", ganz ohne Schreckmoment") + " liegt sie vor ihnen: die düstere Burg. Nash zittert. Ritter Carina ein kleines bisschen auch.";
+      $("gWeiter").hidden = false; $("gEnde").hidden = false; $("gWeiter").focus();
+    } else {
+      $("gEndtitel").textContent = "Nash streikt!";
+      $("gEndtext").textContent = "Nash hat sich so oft erschreckt, dass sie keinen Schritt mehr weitergeht. Ein bisschen gut zureden, und dann nochmal?";
+      $("gWeiter").hidden = true; $("gEnde").hidden = false; $("gNochmal").focus();
+    }
+  }
+  function zeichne(dt) {
+    cam = {x: Math.max(0, Math.min(W - VW, p.x - VW / 2)), y: Math.max(0, Math.min(H - VH, p.y - VH / 2))};
+    $("gWelt").setAttribute("transform", "translate(" + (-cam.x).toFixed(1) + "," + (-cam.y).toFixed(1) + ")");
+    const zittern = schreck > 0 || modus === "da" ? Math.sin(t * 60) * 2.5 : 0;
+    const huepf = modus === "spiel" ? Math.abs(Math.sin(t * 12)) * 0.05 : 0;
+    $("gNash").setAttribute("transform", "translate(" + (p.x + zittern).toFixed(1) + "," + p.y.toFixed(1) + ") rotate(" + winkel.toFixed(1) + ") scale(" + (1 + huepf).toFixed(3) + ")");
+    for (const w of wesen) {
+      const sichtbar = w.x > cam.x - 60 && w.x < cam.x + VW + 60 && w.y > cam.y - 60 && w.y < cam.y + VH + 60;
+      w.el.style.display = sichtbar ? "" : "none";
+      if (sichtbar) w.el.setAttribute("transform", "translate(" + w.x.toFixed(1) + "," + w.y.toFixed(1) + ") rotate(" + w.w.toFixed(0) + ")");
+    }
+    if ($("gRaben")) $("gRaben").setAttribute("transform", "translate(" + (Math.sin(t) * 20).toFixed(1) + "," + (Math.cos(t * 1.3) * 8).toFixed(1) + ")");
+    const sx = p.x - cam.x, sy = p.y - cam.y;
+    zeichneBlase("gBC", blasen.c, sx, sy - 22, dt, 10, 1070);
+    zeichneBlase("gBN", blasen.n, sx + 30, sy + 76, dt, 10, 1070);
+    // Kompass zeigt grob Richtung Nordosten
+  }
+  // Steuerung
+  const TASTEN = {ArrowUp: 0, w: 0, W: 0, ArrowRight: 1, d: 1, D: 1, ArrowDown: 2, s: 2, S: 2, ArrowLeft: 3, a: 3, A: 3};
+  function taste(e, an) {
+    if (!(e.key in TASTEN)) return false;
+    const d = TASTEN[e.key], i = tasten.indexOf(d);
+    if (i >= 0) tasten.splice(i, 1);
+    if (an) tasten.push(d);
+    return modus === "spiel";
+  }
+  document.querySelectorAll("#gSteuer button").forEach(b => {
+    const d = +b.dataset.dir;
+    b.addEventListener("pointerdown", e => { e.preventDefault(); if (!tasten.includes(d)) tasten.push(d); b.classList.add("an"); });
+    const los = () => { const i = tasten.indexOf(d); if (i >= 0) tasten.splice(i, 1); b.classList.remove("an"); };
+    b.addEventListener("pointerup", los); b.addEventListener("pointercancel", los); b.addEventListener("pointerleave", los);
+  });
+  // Auf dem Bild ziehen: Nash folgt der Zugrichtung
+  $("gSvg").addEventListener("pointerdown", e => { joy = {x: e.clientX, y: e.clientY}; });
+  $("gSvg").addEventListener("pointermove", e => { if (joy) { joy.dx = e.clientX - joy.x; joy.dy = e.clientY - joy.y; } });
+  addEventListener("pointerup", () => { joy = null; });
+  $("gSvg").style.touchAction = "none";
+  $("gLos").addEventListener("click", start);
+  $("gNochmal").addEventListener("click", start);
+  $("gWeiter").addEventListener("click", () => zeige("suche"));
+  return {reset, tick, taste};
+})();
+
+// =============== Abenteuer 1: Die Suche (Labyrinth von oben) ===============
+const SUCHE = (() => {
+  const B = 12, H = 6, Z = 90;                 // 12 × 6 Räume, je 90 Einheiten
+  const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0]; // 0 hoch, 1 rechts, 2 runter, 3 links
+  const START = {x: 0, y: H - 1};
+  let offen, gesehen, raum, prinz, carina, wachen, modus, zeit, erwischt, richtung, wunsch, schutz, t, blasen, endT, gefundenGesagt, redeT;
+  $("sBlasen").innerHTML = blaseHTML("sBC") + blaseHTML("sBW") + blaseHTML("sBP");
+  const idx = (x, y) => y * B + x;
+  const drin = (x, y) => x >= 0 && y >= 0 && x < B && y < H;
+  function labyrinth() {
+    offen = Array.from({length: B * H}, () => [false, false, false, false]);
+    const besucht = new Array(B * H).fill(false), stapel = [START];
+    besucht[idx(START.x, START.y)] = true;
+    while (stapel.length) {
+      const c = stapel[stapel.length - 1];
+      const n = [0, 1, 2, 3].filter(d => drin(c.x + DX[d], c.y + DY[d]) && !besucht[idx(c.x + DX[d], c.y + DY[d])]);
+      if (!n.length) { stapel.pop(); continue; }
+      const d = zufall(n), nx = c.x + DX[d], ny = c.y + DY[d];
+      offen[idx(c.x, c.y)][d] = true; offen[idx(nx, ny)][(d + 2) % 4] = true;
+      besucht[idx(nx, ny)] = true; stapel.push({x: nx, y: ny});
+    }
+    // Zimmer = Sackgassen (nur eine Tür); die Gänge dazwischen bekommen ein paar Abkürzungen
+    raum = offen.map((o, i) => i !== idx(START.x, START.y) && o.filter(Boolean).length === 1);
+    for (let i = 0; i < 40; i++) {
+      const x = Math.floor(Math.random() * B), y = Math.floor(Math.random() * H), d = Math.floor(Math.random() * 4);
+      const nx = x + DX[d], ny = y + DY[d];
+      if (drin(nx, ny) && !raum[idx(x, y)] && !raum[idx(nx, ny)] && !(i % 3)) { offen[idx(x, y)][d] = true; offen[idx(nx, ny)][(d + 2) % 4] = true; }
+    }
+  }
+  function abstaende(von) {
+    const dist = new Array(B * H).fill(-1), q = [von]; dist[idx(von.x, von.y)] = 0;
+    while (q.length) {
+      const c = q.shift();
+      for (let d = 0; d < 4; d++) if (offen[idx(c.x, c.y)][d]) {
+        const nx = c.x + DX[d], ny = c.y + DY[d];
+        if (dist[idx(nx, ny)] < 0) { dist[idx(nx, ny)] = dist[idx(c.x, c.y)] + 1; q.push({x: nx, y: ny}); }
+      }
+    }
+    return dist;
+  }
+  function zeichneSchloss() {
+    let boden = "", deko = "", waende = "", nebel = "";
+    const teppich = ["#b33a4f", "#3d6b8f", "#4f7a4a", "#8a5a9e"];
+    for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) {
+      const px = x * Z, py = y * Z;
+      const zi = raum[idx(x, y)];
+      boden += '<rect x="' + px + '" y="' + py + '" width="' + Z + '" height="' + Z + '" fill="' + (zi ? ((x + y) % 2 ? "#c8925a" : "#bf8a52") : ((x + y) % 2 ? "#d9cdb4" : "#cfc2a6")) + '"/>';
+      if (zi) boden += '<path d="M' + px + ' ' + (py + 22) + 'h90M' + px + ' ' + (py + 45) + 'h90M' + px + ' ' + (py + 68) + 'h90" stroke="#a8703f" stroke-width="2"/>';
+      const r = Math.random() * 0.44;
+      if (x === START.x && y === START.y) continue;
+      if (!zi) continue;
+      if (x === prinz.x && y === prinz.y) { deko += '<rect x="' + (px + 12) + '" y="' + (py + 12) + '" width="66" height="66" rx="8" fill="#e8879f" stroke="#22183a" stroke-width="2"/><rect x="' + (px + 20) + '" y="' + (py + 20) + '" width="50" height="50" rx="5" fill="none" stroke="#ffd54a" stroke-width="3"/>'; continue; }
+      if (r < 0.18) deko += '<rect x="' + (px + 16) + '" y="' + (py + 22) + '" width="58" height="46" rx="6" fill="' + zufall(teppich) + '" stroke="#22183a" stroke-width="2"/><rect x="' + (px + 23) + '" y="' + (py + 29) + '" width="44" height="32" rx="3" fill="none" stroke="#ffd54a" stroke-width="2"/>';
+      else if (r < 0.3) deko += '<rect x="' + (px + 22) + '" y="' + (py + 26) + '" width="46" height="38" rx="5" fill="#8b5a2b" stroke="#22183a" stroke-width="2"/><circle cx="' + (px + 45) + '" cy="' + (py + 45) + '" r="6" fill="#ffd54a" stroke="#22183a" stroke-width="1.5"/>';
+      else if (r < 0.38) deko += '<circle cx="' + (px + 22) + '" cy="' + (py + 22) + '" r="8" fill="#fdfdf8" stroke="#22183a" stroke-width="2"/><circle cx="' + (px + 22) + '" cy="' + (py + 22) + '" r="3.5" fill="#ffb300"/>';
+      else if (r < 0.44) deko += '<path d="M' + (px + 60) + ' ' + (py + 24) + 'l12 0 0 12-12 0z" fill="#3d6b4f" stroke="#22183a" stroke-width="2"/><circle cx="' + (px + 66) + '" cy="' + (py + 30) + '" r="10" fill="#5a9a62" stroke="#22183a" stroke-width="1.5"/>';
+    }
+    // Tor beim Start
+    deko += '<path d="M' + (START.x * Z + 20) + ' ' + (H * Z) + 'v-10h50v10" fill="#5a3825" stroke="#22183a" stroke-width="3"/>';
+    const w = (x1, y1, x2, y2) => 'M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2;
+    let d = "";
+    for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) {
+      const o = offen[idx(x, y)], px = x * Z, py = y * Z;
+      if (!o[0]) d += w(px, py, px + Z, py);
+      if (!o[3]) d += w(px, py, px, py + Z);
+      if (y === H - 1 && !(x === START.x)) d += w(px, py + Z, px + Z, py + Z);
+      if (x === B - 1) d += w(px + Z, py, px + Z, py + Z);
+    }
+    waende = '<path d="' + d + '" stroke="#3b3357" stroke-width="12" stroke-linecap="round" fill="none"/><path d="' + d + '" stroke="#6b6390" stroke-width="5" stroke-linecap="round" fill="none"/>';
+    // Türen der Zimmer
+    for (let i = 0; i < B * H; i++) if (raum[i]) {
+      const x = i % B, y = Math.floor(i / B), dd = offen[i].indexOf(true), cx = x * Z + 45 + DX[dd] * 45, cy = y * Z + 45 + DY[dd] * 45;
+      waende += DX[dd] ? '<path d="M' + cx + ' ' + (cy - 30) + 'v-6M' + cx + ' ' + (cy + 30) + 'v6" stroke="#5a3825" stroke-width="14" stroke-linecap="round"/>' :
+        '<path d="M' + (cx - 30) + ' ' + cy + 'h-6M' + (cx + 30) + ' ' + cy + 'h6" stroke="#5a3825" stroke-width="14" stroke-linecap="round"/>';
+    }
+    for (let y = 0; y < H; y++) for (let x = 0; x < B; x++)
+      nebel += '<rect id="sN' + idx(x, y) + '" x="' + (x * Z - 1) + '" y="' + (y * Z - 1) + '" width="' + (Z + 2) + '" height="' + (Z + 2) + '" fill="' + (raum[idx(x, y)] ? "#2e2350" : "#22183a") + '" style="transition:opacity .35s"/>' + (raum[idx(x, y)] ? '<text id="sQ' + idx(x, y) + '" x="' + (x * Z + 45) + '" y="' + (y * Z + 58) + '" text-anchor="middle" font-family="Caveat,cursive" font-size="40" fill="#8d82b8">?</text>' : '');
+    $("sBoden").innerHTML = boden; $("sDeko").innerHTML = deko; $("sWaende").innerHTML = waende; $("sNebel").innerHTML = nebel;
+    $("sPrinz").innerHTML = '<g transform="translate(' + (prinz.x * Z + 45) + ',' + (prinz.y * Z + 45) + ')">' + OBEN_PRINZ + '</g>';
+  }
+  function umschauen() {
+    const sehen = (x, y) => { if (!gesehen[idx(x, y)]) { gesehen[idx(x, y)] = true; $("sN" + idx(x, y)).style.opacity = 0; if ($("sQ" + idx(x, y))) $("sQ" + idx(x, y)).remove(); } };
+    const neu = !gesehen[idx(carina.x, carina.y)];
+    sehen(carina.x, carina.y);
+    if (raum[idx(carina.x, carina.y)]) {
+      if (neu && !(carina.x === prinz.x && carina.y === prinz.y)) blasen.c = {text: zufall(SUCHE_LEER), rest: 1.5};
+      return;
+    }
+    for (let d = 0; d < 4; d++) {
+      let x = carina.x, y = carina.y;
+      for (let k = 0; k < 3 && offen[idx(x, y)][d]; k++) { x += DX[d]; y += DY[d]; if (raum[idx(x, y)]) break; sehen(x, y); }
+    }
+    if (!gefundenGesagt && gesehen[idx(prinz.x, prinz.y)]) { gefundenGesagt = true; blasen.p = {text: "Zzz…", rest: 2}; }
+  }
+  function reset() {
+    do labyrinth(); while (raum.filter(Boolean).length < 7);
+    const dist = abstaende(START);
+    let best = 0;
+    dist.forEach((d, i) => { if (d > dist[best] || (d === dist[best] && Math.random() < 0.3)) best = i; });
+    // nicht immer ganz hinten: unter den 6 weitesten zufällig wählen
+    const zimmer = dist.map((d, i) => ({d, i})).filter(o => raum[o.i]).sort((a, b) => b.d - a.d);
+    const weit = zimmer.slice(0, Math.max(3, Math.ceil(zimmer.length / 2)));
+    best = zufall(weit).i;
+    prinz = {x: best % B, y: Math.floor(best / B)};
+    gesehen = new Array(B * H).fill(false);
+    zeichneSchloss();
+    carina = {x: START.x, y: START.y, vx: START.x, vy: START.y, f: 1, nx: START.x, ny: START.y, blick: 0};
+    $("sWachen").innerHTML = "";
+    wachen = [];
+    const kandidaten = dist.map((d, i) => ({d, i})).filter(o => o.d >= 6 && !raum[o.i]);
+    for (let k = 0; k < SUCHE_WACHEN && kandidaten.length; k++) {
+      const o = kandidaten.splice(Math.floor(Math.random() * kandidaten.length), 1)[0];
+      const el = document.createElementNS(NS, "g"); el.innerHTML = OBEN_WACHE; $("sWachen").appendChild(el);
+      const x = o.i % B, y = Math.floor(o.i / B);
+      wachen.push({el, x, y, nx: x, ny: y, f: 1, d: Math.floor(Math.random() * 4), px: x, py: y});
+    }
+    modus = "start"; zeit = 0; erwischt = 0; richtung = -1; wunsch = -1; schutz = 0; t = 0; endT = 0; gefundenGesagt = false; redeT = 4;
+    blasen = {c: {text: "", rest: 0}, w: {text: "", rest: 0}, p: {text: "", rest: 0}};
+    $("sFx").innerHTML = "";
+    umschauen(); anzeige(); zeichne(0);
+    $("sStart").hidden = false; $("sEnde").hidden = true;
+  }
+  function start() { reset(); $("sStart").hidden = true; modus = "spiel"; blasen.c = {text: "Prinzessin, ich komme!", rest: 1.8}; }
+  function anzeige() {
+    $("sZeit").textContent = Math.floor(Math.min(zeit, SUCHE_DAUER)) + " s";
+    $("sErwischt").textContent = erwischt;
+  }
+  const pos = o => ({x: (o.x + (o.nx - o.x) * Math.min(1, o.f)) * Z + Z / 2, y: (o.y + (o.ny - o.y) * Math.min(1, o.f)) * Z + Z / 2});
+  function tick(dt) {
+    t += dt;
+    if (modus === "spiel") {
+      zeit += dt; schutz = Math.max(0, schutz - dt);
+      // Carina bewegen
+      const c = carina;
+      if (c.f < 1) { c.f += dt / SUCHE_SCHRITT; if (c.f >= 1) { c.f = 1; c.x = c.nx; c.y = c.ny; umschauen(); } }
+      if (c.f >= 1) {
+        const d = wunsch >= 0 ? wunsch : richtung;
+        if (d >= 0 && offen[idx(c.x, c.y)][d]) { c.nx = c.x + DX[d]; c.ny = c.y + DY[d]; c.f = 0; c.blick = d; }
+      }
+      // Wachen laufen herum
+      for (const w of wachen) {
+        w.f += dt / SUCHE_WACHE_SCHRITT;
+        if (w.f >= 1) {
+          w.px = w.x; w.py = w.y; w.x = w.nx; w.y = w.ny; w.f = 0;
+          const o = offen[idx(w.x, w.y)];
+          const frei = d => o[d] && !raum[idx(w.x + DX[d], w.y + DY[d])];
+          let wege = [0, 1, 2, 3].filter(d => frei(d) && d !== (w.d + 2) % 4 && !(w.x + DX[d] === START.x && w.y + DY[d] === START.y));
+          if (!wege.length) wege = [0, 1, 2, 3].filter(frei);
+          if (wege.includes(w.d) && Math.random() < 0.55) {} else w.d = zufall(wege);
+          w.nx = w.x + DX[w.d]; w.ny = w.y + DY[w.d];
+        }
+        const a = pos(w), b = pos(c);
+        const imZimmer = raum[idx(c.x, c.y)] || (c.f < 1 && raum[idx(c.nx, c.ny)]);
+        if (schutz <= 0 && !imZimmer && Math.hypot(a.x - b.x, a.y - b.y) < 48) {
+          erwischt++; schutz = 1.5;
+          blasen.w = {text: zufall(SUCHE_WACHE), rest: 1.6, x: a.x, y: a.y};
+          effekt("sFx", b.x, b.y - 20, "Halt!", "#e8385f");
+          c.x = c.nx = START.x; c.y = c.ny = START.y; c.f = 1; richtung = -1;
+          umschauen();
+        }
+      }
+      // ab und zu etwas sagen
+      redeT -= dt;
+      if (redeT <= 0) { redeT = 6 + Math.random() * 4; if (!gefundenGesagt) blasen.c = {text: zufall(SUCHE_CARINA), rest: 1.6}; }
+      // gefunden?
+      if (c.f >= 1 && c.x === prinz.x && c.y === prinz.y) {
+        modus = "gefunden"; endT = 0;
+        blasen.p = {text: SUCHE_PRINZESSIN, rest: 999}; blasen.c = {text: "", rest: 0}; blasen.w.rest = 0;
+        for (let i = 0; i < B * H; i++) { gesehen[i] = true; $("sN" + i).style.opacity = 0.55; if ($("sQ" + i)) $("sQ" + i).remove(); }
+        $("sN" + idx(prinz.x, prinz.y)).style.opacity = 0;
+      } else if (zeit >= SUCHE_DAUER) {
+        modus = "zuspaet"; endT = 0; blasen.c = {text: "Wo ist sie nur?", rest: 999};
+      }
+      anzeige();
+    } else if (modus === "gefunden" || modus === "zuspaet") {
+      endT += dt;
+      if (endT > 2.4) {
+        const ok = modus === "gefunden";
+        modus = "ende";
+        if (ok) {
+          markiere("suche");
+          $("sEndtitel").textContent = "Gefunden!";
+          $("sEndtext").textContent = "Ritter Carina hat die Prinzessin gefunden, in " + Math.round(zeit) + " Sekunden" + (erwischt ? " (" + erwischt + "-mal von den Wachen erwischt)" : ", ganz ohne Ärger mit den Wachen") + ". Aber was ist das? Sie schläft tief und fest…";
+          $("sWeiter").hidden = false;
+        } else {
+          $("sEndtitel").textContent = "Die Zeit ist um!";
+          $("sEndtext").textContent = "Das Schloss ist einfach zu groß. Aber die Prinzessin wartet noch. Nochmal?";
+          $("sWeiter").hidden = true;
+        }
+        $("sEnde").hidden = false; $("sNochmal").focus();
+      }
+    }
+    zeichne(dt);
+  }
+  function zeichne(dt) {
+    const c = carina, p = pos(c);
+    const wackel = c.f < 1 ? Math.sin(t * 22) * 3 : 0;
+    $("sRitter").innerHTML || ($("sRitter").innerHTML = OBEN_CARINA);
+    $("sRitter").setAttribute("transform", "translate(" + p.x.toFixed(1) + "," + p.y.toFixed(1) + ") rotate(" + (c.blick * 90 + wackel) + ")");
+    $("sRitter").setAttribute("opacity", schutz > 0 && Math.floor(schutz * 10) % 2 ? 0.35 : 1);
+    for (const w of wachen) {
+      const a = pos(w);
+      const sicht = gesehen[idx(w.x, w.y)] || gesehen[idx(w.nx, w.ny)];
+      w.el.setAttribute("transform", "translate(" + a.x.toFixed(1) + "," + a.y.toFixed(1) + ") rotate(" + (w.d * 90) + ")");
+      w.el.setAttribute("opacity", sicht ? 1 : 0);
+    }
+    zeichneBlase("sBC", blasen.c, p.x, p.y - 10, dt, 10, 1070);
+    zeichneBlase("sBW", blasen.w, blasen.w.x || 0, (blasen.w.y || 0) - 10, dt, 10, 1070);
+    zeichneBlase("sBP", blasen.p, prinz.x * Z + 45, prinz.y * Z + 30, dt, 10, 1070);
+  }
+  // Steuerung
+  const TASTEN = {ArrowUp: 0, w: 0, W: 0, ArrowRight: 1, d: 1, D: 1, ArrowDown: 2, s: 2, S: 2, ArrowLeft: 3, a: 3, A: 3};
+  const gedrueckt = [];
+  function taste(e, an) {
+    if (!(e.key in TASTEN)) return false;
+    const d = TASTEN[e.key];
+    const i = gedrueckt.indexOf(d); if (i >= 0) gedrueckt.splice(i, 1);
+    if (an) gedrueckt.push(d);
+    wunsch = gedrueckt.length ? gedrueckt[gedrueckt.length - 1] : -1;
+    if (an) richtung = -1;
+    return modus === "spiel";
+  }
+  document.querySelectorAll("#sSteuer button").forEach(b => {
+    const d = +b.dataset.dir;
+    b.addEventListener("pointerdown", e => { e.preventDefault(); wunsch = d; richtung = d; b.classList.add("an"); });
+    const los = () => { if (wunsch === d) wunsch = -1; richtung = -1; b.classList.remove("an"); };
+    b.addEventListener("pointerup", los); b.addEventListener("pointercancel", los); b.addEventListener("pointerleave", los);
+  });
+  // Wischen auf dem Bild: Carina läuft in die Richtung, bis eine Wand kommt
+  let wisch = null;
+  $("sSvg").addEventListener("pointerdown", e => { wisch = {x: e.clientX, y: e.clientY}; });
+  $("sSvg").addEventListener("pointermove", e => {
+    if (!wisch) return;
+    const dx = e.clientX - wisch.x, dy = e.clientY - wisch.y;
+    if (Math.hypot(dx, dy) > 24) { richtung = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0); wisch = {x: e.clientX, y: e.clientY}; }
+  });
+  addEventListener("pointerup", () => { wisch = null; });
+  $("sSvg").style.touchAction = "none";
+  $("sLos").addEventListener("click", start);
+  $("sNochmal").addEventListener("click", start);
+  $("sWeiter").addEventListener("click", () => zeige("kuss"));
+  return {reset, tick, taste};
+})();
+
+// =============== Abenteuer 2: Was nun? ===============
+const KUSS = (() => {
+  const BODEN_K = 470, CX0 = 430, SK = 1.4;
+  let modus, akt, aT, cx, cBlick, lehnen, armW, wach, prinzX, raus, t, blasen, zzzT, schritt, versuche, fortschritt, gesicht, gesichtT, reagiert;
+  $("kLiegend").innerHTML = '<g transform="translate(795,342) scale(' + SK + ') rotate(-90)">' + figurPrinzessin("kl", true) +
+    '<g id="kAugen"><circle cx="6" cy="-134" r="2.9" fill="#f2c9a5"/><path d="M3-133.5q3 2.5 6 0" stroke="#22183a" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>' +
+    '<g id="kMurr" opacity="0"><rect x="3" y="-129" width="11" height="6" fill="#f2c9a5"/><path d="M5-124.5q3.5-3 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M3-139l5 2" stroke="#22183a" stroke-width="1.6" stroke-linecap="round"/></g>' +
+    '<g id="kLaecheln" opacity="0"><rect x="3" y="-129" width="11" height="6" fill="#f2c9a5"/><path d="M4-127q4.5 4.5 9 0" stroke="#22183a" stroke-width="2.2" fill="#fff" stroke-linecap="round"/><circle cx="10" cy="-128" r="3" fill="#f2a7c3" opacity=".7"/></g></g>';
+  $("kPrinzStehend").innerHTML = figurPrinzessin("ks");
+  $("kCarina").innerHTML = figurCarinaStehend();
+  $("kBlasen").innerHTML = blaseHTML("kBC") + blaseHTML("kBP");
+  WASNUN.forEach((a, i) => {
+    const b = document.createElement("button"); b.textContent = a.knopf; b.dataset.i = i;
+    b.addEventListener("click", () => aktion(i));
+    $("kAktionen").appendChild(b);
+  });
+  t = 0;
+  function reset() {
+    modus = "start"; akt = null; aT = 0; cx = CX0; cBlick = 1; lehnen = 0; armW = 0; wach = false; prinzX = 640; raus = 0; zzzT = 0; schritt = 0; versuche = 0; fortschritt = 0; gesicht = ""; gesichtT = 0;
+    $("kHinweis").textContent = ""; $("kHinweis").className = "hinweis";
+    blasen = {c: {text: "", rest: 0}, p: {text: "", rest: 0}};
+    $("kFx").innerHTML = ""; $("kZzz").innerHTML = "";
+    $("kAktionen").querySelectorAll("button").forEach(b => { b.classList.remove("probiert"); b.disabled = true; });
+    zeichne(0);
+    $("kStart").hidden = false; $("kEnde").hidden = true;
+  }
+  function start() { reset(); $("kStart").hidden = true; modus = "warte"; knoepfe(true); blasen.c = {text: "Was mach ich jetzt?", rest: 2}; }
+  function knoepfe(an) { $("kAktionen").querySelectorAll("button").forEach(b => b.disabled = !an); }
+  function aktion(i) {
+    if (modus !== "warte") return;
+    akt = Object.assign({}, WASNUN[i]); aT = 0; modus = "aktion"; versuche++; reagiert = false;
+    $("kHinweis").textContent = "";
+    knoepfe(false);
+    $("kAktionen").children[i].classList.add("probiert");
+  }
+  // wohin Carina für eine Aktion geht
+  const ZIEL = {lied: CX0, rufen: CX0, hand: 520, balsam: 548, tragen: 540, kuss: 556};
+  // Wie reagiert die Prinzessin? "wach", "gut" oder "falsch"
+  function bewerte(art) {
+    const i = WASNUN_LOESUNG.indexOf(art);
+    if (i < 0) { fortschritt = 0; return "falsch"; }
+    if (i === fortschritt) { fortschritt++; return fortschritt === WASNUN_LOESUNG.length ? "wach" : "gut"; }
+    fortschritt = i === 0 ? 1 : 0; return "gut";
+  }
+  function reaktion() {
+    reagiert = true;
+    const r = bewerte(akt.art);
+    if (r === "wach") return r;
+    gesicht = r; gesichtT = 2.6;
+    blasen.p = {text: zufall(r === "gut" ? WASNUN_LAECHELN : WASNUN_MURREN), rest: 1.8};
+    $("kHinweis").textContent = r === "gut" ? WASNUN_GUT : WASNUN_FALSCH;
+    $("kHinweis").className = "hinweis " + r;
+    return r;
+  }
+  function laufeZu(ziel, dt, tempo = 260) {
+    const d = ziel - cx;
+    if (Math.abs(d) < 2) { cx = ziel; return true; }
+    cx += Math.sign(d) * Math.min(Math.abs(d), tempo * dt); cBlick = d > 0 ? 1 : -1; schritt += dt * 12;
+    return false;
+  }
+  function tick(dt) {
+    t += dt;
+    // schlafen: Zzz steigt auf
+    if (!wach && modus !== "start") {
+      zzzT -= dt;
+      if (zzzT <= 0) { zzzT = 1.1; effekt("kZzz", 600 + Math.random() * 20, 300, "z", "#fff3c4"); }
+    }
+    if (modus === "aktion") {
+      aT += dt;
+      const art = akt.art, ziel = ZIEL[art] || CX0;
+      // Phase 1: hingehen
+      if (aT < 5 && !akt.da) { if (laufeZu(ziel, dt)) { akt.da = true; aT = 0; cBlick = 1; blasen.c = {text: akt.carina, rest: art === "kuss" ? 0 : 1.8}; } }
+      else {
+        const RT = {lied: 1.4, hand: 1.0, balsam: 1.3, rufen: 1.4, tragen: 2.2, kuss: 1.4}[art], ENDE = {lied: 3.3, hand: 3, balsam: 3.2, rufen: 3, tragen: 3.8, kuss: 3.2}[art];
+        if (art === "lied" && aT < 2.2 && Math.floor(aT * 4) !== Math.floor((aT - dt) * 4)) effekt("kFx", cx + 20 + Math.random() * 40, 250, Math.random() < 0.5 ? "♪" : "♫", "#ffd54a");
+        if (art === "hand") armW = Math.min(1, aT / 0.4) * (aT < 2.4 ? 1 : 0);
+        if (art === "balsam") { armW = Math.min(1, aT / 0.4) * (aT < 2.2 ? 1 : 0); if (aT > 0.7 && aT - dt <= 0.7) { effekt("kFx", 600, 330, "✦", "#e8879f"); setTimeout(() => effekt("kFx", 616, 320, "✦", "#f2a7c3"), 250); } }
+        if (art === "rufen" && aT < 0.6 && Math.floor(aT * 10) % 2) effekt("kFx", cx + 60, 240, "!", "#e8385f");
+        if (art === "tragen") { armW = aT < 2.6 ? 1 : 0; lehnen = aT < 2.6 ? 14 + Math.sin(aT * 40) * 3 : 0; if (aT > 1.4 && aT - dt <= 1.4) blasen.c = {text: akt.carina2 || "", rest: 2}; }
+        if (art === "kuss") {
+          lehnen = Math.min(1, aT / 0.5) * 22 * (aT < 2 ? 1 : Math.max(0, 1 - (aT - 2) / 0.3));
+          if (aT > 0.6 && aT - dt <= 0.6) for (let i = 0; i < 6; i++) setTimeout(() => effekt("kFx", 600 + (Math.random() - 0.5) * 80, 290 - Math.random() * 30, "♥", "#e8385f"), i * 200);
+        }
+        if (!reagiert && aT > RT) {
+          if (reaktion() === "wach") { wach = true; $("kZzz").innerHTML = ""; blasen.p = {text: WASNUN_WACH, rest: 1.8}; $("kHinweis").textContent = ""; }
+        }
+        if (wach && aT > 2.8) { modus = "raus"; raus = 0; }
+        else if (!wach && aT > ENDE) fertig();
+      }
+    } else if (modus === "raus") {
+      raus += dt;
+      if (raus > 0.3 && raus - dt <= 0.3) { blasen.p = {text: "", rest: 0}; blasen.c = {text: akt.carina2 || "Nichts wie raus hier!", rest: 1.8}; }
+      if (raus > 0.4) {
+        laufeZu(-60, dt, 300);
+        if (prinzX > -60) prinzX -= 300 * dt;
+      }
+      if (raus > 3.2) {
+        modus = "ende"; markiere("kuss");
+        $("kEndtext").textContent = "Hand halten, ein Lied, ein Kuss, und die Prinzessin ist hellwach" + (versuche > 3 ? " (nach " + versuche + " Versuchen)" : "") + ". Jetzt aber schnell raus aus der düsteren Burg!";
+        $("kEndtitel").textContent = "Aufgewacht!"; $("kWeiter").hidden = false;
+        $("kEnde").hidden = false; $("kWeiter").focus();
+      }
+    }
+    zeichne(dt);
+  }
+  function fertig() {
+    // zurück an den Platz, dann wieder wählen
+    akt.da = false; akt.zurueck = true; armW = 0; lehnen = 0;
+    modus = "zurueck";
+  }
+  function zeichne(dt) {
+    if (modus === "zurueck") {
+      if (laufeZu(CX0, dt)) {
+        cBlick = 1;
+        // Kuss ohne Erfolg oder alles schon probiert: das Spiel ist vorbei
+        const allesProbiert = [...$("kAktionen").children].every(b => b.classList.contains("probiert"));
+        if (akt.art === "kuss" || allesProbiert) {
+          modus = "ende";
+          $("kEndtitel").textContent = "Sie schläft weiter…";
+          $("kEndtext").textContent = WASNUN_VERLOREN;
+          $("kWeiter").hidden = true; $("kEnde").hidden = false; $("kNochmal").focus();
+        } else { modus = "warte"; knoepfe(true); }
+      }
+    }
+    const bob = (modus === "raus" || (akt && !akt.da && modus === "aktion") || modus === "zurueck") ? Math.abs(Math.sin(schritt)) * 5 : 0;
+    $("kCarina").setAttribute("transform", "translate(" + cx.toFixed(1) + "," + (BODEN_K - bob).toFixed(1) + ") scale(" + (SK * cBlick) + "," + SK + ") rotate(" + lehnen.toFixed(1) + ")");
+    $("kCArm").setAttribute("transform", "rotate(" + (-armW * 75).toFixed(1) + ",0,-108)");
+    $("kCarina").setAttribute("opacity", cx < 60 ? Math.max(0, (cx + 60) / 120) : 1);
+    // Prinzessin
+    $("kAugen").setAttribute("opacity", wach ? 0 : 1);
+    gesichtT -= dt || 0; if (gesichtT <= 0) gesicht = "";
+    $("kMurr").setAttribute("opacity", gesicht === "falsch" && !wach ? 1 : 0);
+    $("kLaecheln").setAttribute("opacity", (gesicht === "gut" || wach) ? 1 : 0);
+    const steht = wach && (modus === "raus" || modus === "ende");
+    $("kLiegend").setAttribute("opacity", steht ? 0 : 1);
+    $("kPrinzStehend").setAttribute("opacity", steht ? (prinzX < 60 ? Math.max(0, (prinzX + 60) / 120) : 1) : 0);
+    $("kPrinzStehend").setAttribute("transform", "translate(" + prinzX.toFixed(1) + "," + (BODEN_K - (modus === "raus" && raus > 0.4 ? Math.abs(Math.sin(t * 12)) * 5 : 0)).toFixed(1) + ") scale(" + (-SK) + "," + SK + ")");
+    $("kFlamme").setAttribute("transform", "translate(935,358) scale(" + (1 + Math.sin(t * 9) * 0.06).toFixed(3) + ") translate(-935,-358)");
+    zeichneBlase("kBC", blasen.c, cx + 10 * cBlick, BODEN_K - 150 * SK - 14, dt);
+    zeichneBlase("kBP", blasen.p, steht ? prinzX : 610, steht ? BODEN_K - 150 * SK - 14 : 318, dt, 500, 1190, steht ? prinzX : 740);
+  }
+  $("kLos").addEventListener("click", start);
+  $("kNochmal").addEventListener("click", start);
+  $("kWeiter").addEventListener("click", () => zeige("flucht"));
+  return {reset, tick, taste() { return false; }};
+})();
+
+// =============== Abenteuer 3: Die Flucht ===============
+const S6 = (() => {
+  const RX0 = 400, KX_MIN = 330, KX_MAX = 600, PX = 250, FX_KAMPF = 850, WX = 960, BODEN_W = 470;
+  const MAUL = {x: 762, y: 222};
+  let leben, pxP, nT, kx, links, rechts, pfeile, modus, zeit, hp, vorrat, kuehl, betaeubt, feuer, scherben, schild, schildZiel, schildT, feuerT, ritter, endZeit, schnee, t, blasen, schwert, ratT, zeigeT;
+  $("wPrinz").innerHTML = figurPrinzessin("w");
+  const koecher = (id, x, y, n) => '<g transform="translate(' + x + ',' + y + ') rotate(-25)">' +
+    Array.from({length: n}, (_, i) => '<g id="' + id + i + '"><path d="M' + (-5 + i * 2.5) + '-26v-16" stroke="#8b5a2b" stroke-width="2"/><path d="M' + (-5 + i * 2.5) + '-42l-3-6M' + (-5 + i * 2.5) + '-42l3-6" stroke="#e8385f" stroke-width="2.5" stroke-linecap="round"/></g>').join("") +
+    '<rect x="-8" y="-28" width="16" height="48" rx="4" fill="#8b5a2b"' + S + '/><path d="M-8-18h16M-8 10h16" stroke="#5a3825" stroke-width="2.5"/></g>';
+  // Carina mit Pfeil und Bogen
+  $("wRitter").innerHTML = koecher("wKP", -16, -90, 5) + figurCarinaStehend("wb") +
+    '<g id="wBogen" transform="translate(0,28)">' +
+      '<rect x="2" y="-140" width="38" height="8" rx="4" fill="#c9cdd6"' + S + '/>' +
+      '<path id="wSehne" d="M30-178L14-136L30-94" stroke="#fff" stroke-width="1.8" fill="none"/>' +
+      '<path d="M30-178Q54-136 30-94" stroke="#8b5a2b" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<g id="wPfeilAuf"><path d="M14-136h50" stroke="#8b5a2b" stroke-width="3"/><path d="M62-141l11 5-11 5z" fill="#c9cdd6" stroke="#22183a" stroke-width="1.5"/><path d="M14-136l-6-5M14-136l-6 5" stroke="#e8385f" stroke-width="2.5"/></g>' +
+      '<circle cx="41" cy="-136" r="4.5" fill="#f2c9a5"' + S + '/>' +
+      '<path id="wZugArm" d="M-2-132L14-136" stroke="#22183a" stroke-width="10" stroke-linecap="round"/><path id="wZugArm2" d="M-2-132L14-136" stroke="#c9cdd6" stroke-width="6" stroke-linecap="round"/>' +
+      '<circle id="wZugHand" cx="14" cy="-136" r="4.5" fill="#f2c9a5"' + S + '/></g>';
+  $("wbCArm").setAttribute("opacity", 0);
+  // Carina mit Schwert
+  $("wFuss").innerHTML = koecher("wKL", -16, -90, 0) + figurCarinaStehend("wf");
+  $("wfCArm").insertAdjacentHTML("afterbegin", SCHWERT_IN_HAND);
+  const PFEIL = '<path d="M-26 0h46" stroke="#8b5a2b" stroke-width="3"/><path d="M18-5l12 5-12 5z" fill="#c9cdd6" stroke="#22183a" stroke-width="1.5"/><path d="M-26 0l-7-6M-26 0l-7 6M-20 0l-7-6M-20 0l-7 6" stroke="#e8385f" stroke-width="2.5"/>';
+  $("wWM").innerHTML = figurDrache();
+  $("wBlasen").innerHTML = blaseHTML("wBP") + blaseHTML("wBR") + blaseHTML("wBW");
+  schnee = [];
+  t = 0;
+  const sagP = (text, dauer = 1.8) => { blasen.p = {text, rest: dauer}; ratT = 2.8 + Math.random() * 1.5; zeigeT = Math.min(dauer, 1.2); };
+
+  function reset() {
+    (feuer || []).forEach(g => g.el.remove()); (pfeile || []).forEach(g => g.el.remove()); (scherben || []).forEach(g => g.el.remove());
+    leben = 100; pxP = PX; nT = 0; kx = RX0; links = false; rechts = false; modus = "start"; zeit = 0; hp = 100; vorrat = DRACHE_PFEILE; kuehl = 0; betaeubt = 0; endZeit = 0; schwert = false; ratT = 2; zeigeT = 0;
+    pfeile = []; feuer = []; scherben = []; schild = 0; schildZiel = 0; schildT = 3; feuerT = 3.5;
+    ritter = {fx: RX0, phase: "warten", st: 0, schwung: 0, getroffen: false, lauf: 0, bogen: 0};
+    blasen = {p: {text: "", rest: 0}, r: {text: "", rest: 0}, w: {text: "", rest: 0}};
+    $("wFx").innerHTML = ""; $("wWerfen").textContent = "Schießen!";
+    $("wDTot").setAttribute("opacity", 0); $("wDAuge").setAttribute("opacity", 1);
+    anzeige(); zeichne(0);
+    $("wStart").hidden = false; $("wEnde").hidden = true;
+  }
+  function start() { reset(); $("wStart").hidden = true; modus = "spiel"; blasen.w = {text: "Grrraaah!", rest: 1.5}; sagP("Los, mein Ritter! Du schaffst das!", 2.2); }
+  function anzeige() {
+    $("wZeit").textContent = Math.floor(zeit) + " s";
+    $("wHP").style.width = Math.max(0, hp) + "%";
+    $("wRHP").style.width = Math.max(0, leben) + "%";
+    $("wRHP").style.background = leben > 50 ? "#3d8b5a" : leben > 25 ? "#e8a33d" : "#e8385f";
+  }
+  // Spieler: Pfeil schießen bzw. mit dem Schwert zuschlagen
+  function aktion() {
+    if (modus !== "spiel" || betaeubt > 0 || kuehl > 0) return;
+    const r = ritter;
+    if (schwert) {
+      if (r.fx < FX_KAMPF || r.phase !== "warten") return;
+      kuehl = 0.45; r.phase = "schlag"; r.st = 0; r.getroffen = false;
+      return;
+    }
+    if (vorrat <= 0) return;
+    vorrat--; kuehl = 0.45; r.bogen = 0.3;
+    const el = document.createElementNS(NS, "g"); el.innerHTML = PFEIL; $("wPfeile").appendChild(el);
+    pfeile.push({el, f: 0, sx: kx + 51, sy: BODEN_W - 86, zx: 850, zy: 230 + Math.random() * 100});
+    if (Math.random() < 0.15) blasen.r = {text: zufall(DRACHE_CARINA), rest: 1.2};
+    if (schild > 0.6 && Math.random() < 0.7) sagP(zufall(DRACHE_RAT_FLUEGEL));
+    if (vorrat === 5) sagP("Nur noch fünf Pfeile, ziel gut!");
+  }
+  function splitter(x, y, farben) {
+    for (let i = 0; i < 7; i++) {
+      const el = document.createElementNS(NS, "path");
+      el.setAttribute("d", "M0-5l5 8h-10z"); el.setAttribute("fill", zufall(farben)); el.setAttribute("stroke", "#22183a"); el.setAttribute("stroke-width", "1");
+      $("wScherben").appendChild(el);
+      scherben.push({el, x, y, vx: (Math.random() - 0.5) * 360, vy: -120 - Math.random() * 220, rot: Math.random() * 360, rest: 0.7});
+    }
+  }
+  function schaden(n) {
+    hp = Math.max(0, hp - n);
+    if (Math.random() < 0.25) blasen.w = {text: zufall(DRACHE_SAGT), rest: 1.3};
+    $("wWM").setAttribute("opacity", 0.6);
+    setTimeout(() => $("wWM").setAttribute("opacity", 1), 120);
+  }
+  function zumSchwert() {
+    schwert = true; vorrat = 0; ritter.fx = kx; ritter.phase = "warten";
+    $("wWerfen").textContent = "Zuschlagen!";
+    feuer.forEach(g => g.el.remove()); feuer = [];
+    pfeile.forEach(q => q.el.remove()); pfeile = [];
+    blasen.r = {text: "Keine Pfeile mehr? Dann eben das Schwert!", rest: 2.2};
+    sagP("Jetzt mit dem Schwert, du schaffst das!", 2.2);
+  }
+  function tick(dt) {
+    t += dt;
+    if (modus === "spiel") {
+      zeit += dt;
+      kuehl = Math.max(0, kuehl - dt); betaeubt = Math.max(0, betaeubt - dt);
+      // Flügel als Schild
+      schildT -= dt;
+      if (schildT <= 0) {
+        if (schildZiel === 0) { schildZiel = 1; schildT = 1.2 + Math.random() * 0.8; if (Math.random() < 0.5) sagP(zufall(DRACHE_RAT_FLUEGEL)); }
+        else { schildZiel = 0; schildT = 2.2 + Math.random() * 2; if (Math.random() < 0.4) sagP(zufall(DRACHE_RAT_JETZT)); }
+      }
+      // Feuerbälle auf Carina (nur in der Bogen-Phase)
+      feuerT -= dt;
+      if (!schwert && feuerT <= 0 && schildZiel === 0) {
+        feuerT = 3 + Math.random() * 1.8;
+        const el = document.createElementNS(NS, "g"); el.innerHTML = FEUERBALL; $("wGeschenke").appendChild(el);
+        feuer.push({el, f: 0, dauer: 1.7, zx: kx + 20});  // zielt dorthin, wo Carina gerade steht
+        blasen.w = {text: "Fauch!", rest: 1};
+        sagP(zufall(DRACHE_RAT_FEUER), 1.4);
+      }
+      // Ausweichen mit den Pfeiltasten (nur mit dem Bogen)
+      if (!schwert && betaeubt <= 0) kx = Math.max(KX_MIN, Math.min(KX_MAX, kx + ((rechts ? 1 : 0) - (links ? 1 : 0)) * DRACHE_TEMPO * dt));
+      // Carina mit dem Schwert
+      const r = ritter;
+      r.bogen = Math.max(0, r.bogen - dt);
+      if (schwert) {
+        if (r.fx < FX_KAMPF) { r.fx = Math.min(FX_KAMPF, r.fx + 260 * dt); r.lauf += dt * 14; }
+        else r.lauf = 0;
+        if (r.phase === "schlag") {
+          r.st += dt; r.schwung = Math.sin(Math.min(1, r.st / 0.35) * Math.PI);
+          if (!r.getroffen && r.st > 0.18) {
+            r.getroffen = true;
+            if (schild > 0.6) { effekt("wFx", 905, 320, "Klong!"); betaeubt = 0.8; sagP(zufall(DRACHE_RAT_TREFFER)); }
+            else { schaden(DRACHE_SCHWERT); effekt("wFx", 910, 330, "Zack!", "#e8385f"); }
+          }
+          if (r.st > 0.4) { r.phase = "warten"; r.schwung = 0; }
+        }
+      }
+      // Pfeile im Flug (treffen Drachen oder Feuerbälle)
+      for (let i = pfeile.length - 1; i >= 0; i--) {
+        const q = pfeile[i];
+        q.f += dt / 0.5;
+        q.x = q.sx + (q.zx - q.sx) * q.f; q.y = q.sy + (q.zy - q.sy) * q.f - 40 * Math.sin(Math.PI * Math.min(1, q.f));
+        const g = feuer.find(g => Math.hypot(g.x - q.x, g.y - q.y) < 40);
+        if (g) {
+          splitter(q.x, q.y, ["#ffb300", "#ff7a1a", "#e8385f"]); effekt("wFx", q.x, q.y - 20, "Zisch!", "#ff7a1a");
+          q.el.remove(); pfeile.splice(i, 1); g.el.remove(); feuer.splice(feuer.indexOf(g), 1);
+          if (Math.random() < 0.5) sagP("Super Schuss!");
+          continue;
+        }
+        if (q.f >= 1) {
+          q.el.remove(); pfeile.splice(i, 1);
+          if (schild > 0.6) effekt("wFx", q.zx - 20, q.zy - 20, "Klong!"); else { schaden(DRACHE_PFEIL); effekt("wFx", q.zx, q.zy - 20, "Tschak!", "#e8385f"); }
+        }
+      }
+      // Feuerbälle fliegen auf Carina
+      for (let i = feuer.length - 1; i >= 0; i--) {
+        const g = feuer[i];
+        g.f += dt / g.dauer;
+        g.x = MAUL.x + (g.zx - MAUL.x) * g.f; g.y = MAUL.y + (420 - MAUL.y) * g.f - 90 * Math.sin(Math.PI * Math.min(1, g.f));
+        if (g.f >= 1) {
+          g.el.remove(); feuer.splice(i, 1);
+          if (Math.abs(g.zx - (kx + 20)) < 42) {
+            betaeubt = 1.2; effekt("wFx", kx, 300, "Heiß!", "#ff7a1a"); splitter(kx, 380, ["#ffb300", "#ff7a1a"]);
+            leben = Math.max(0, leben - DRACHE_FEUER_SCHADEN);
+            blasen.r = {text: "Autsch!", rest: 1}; sagP(zufall(DRACHE_RAT_TREFFER));
+            if (leben <= 0) {
+              modus = "niederlage"; nT = 0; links = rechts = false;
+              feuer.forEach(f => f.el.remove()); pfeile.forEach(q => q.el.remove()); feuer = []; pfeile = [];
+              blasen.r = {text: "", rest: 0}; blasen.w = {text: "Grrrhahaha!", rest: 2.5};
+              sagP("Mein Ritter! Oh nein!", 1.6);
+              break;
+            }
+          } else {
+            effekt("wFx", g.zx, 420, "Puff!", "#ff7a1a"); splitter(g.zx, 430, ["#ffb300", "#ff7a1a"]);
+            if (Math.random() < 0.5) sagP(zufall(DRACHE_RAT_AUSGEWICHEN));
+          }
+        }
+      }
+      if (modus !== "spiel") { anzeige(); zeichne(dt); return; }
+      // Pfeile alle (oder Drache fast besiegt): weiter mit dem Schwert
+      if (!schwert && hp > 0 && (hp <= DRACHE_SCHWERT_AB || (vorrat === 0 && !pfeile.length))) zumSchwert();
+      // allgemeine Ratschläge der Prinzessin
+      ratT -= dt;
+      if (ratT <= 0) sagP(zufall(schwert ? DRACHE_RAT_SCHWERT : DRACHE_RAT));
+      if (hp <= 0) {
+        modus = "sieg"; endZeit = 0; blasen.w = {text: DRACHE_SIEG, rest: 999}; blasen.r = {text: "Gewonnen!", rest: 999};
+        feuer.forEach(g => g.el.remove()); pfeile.forEach(q => q.el.remove()); feuer = []; pfeile = [];
+        $("wDTot").setAttribute("opacity", 1); $("wDAuge").setAttribute("opacity", 0);
+        sagP(DRACHE_RAT_SIEG, 999);
+      }
+      anzeige();
+    } else if (modus === "niederlage") {
+      // Carina fällt um, die Prinzessin holt sie und zieht sie nach hinten aus dem Bild
+      nT += dt;
+      if (nT > 0.9 && nT < 2.4) pxP = Math.min(kx - 125, pxP + 160 * dt);
+      if (nT > 2 && nT - dt <= 2) sagP("Komm, ich bring dich hier raus.", 2.4);
+      if (nT > 2.6) { const d = 150 * dt; kx -= d; pxP -= d; }
+      if (nT > 6.2) {
+        modus = "ende";
+        $("wEndtitel").textContent = "Ritter Carina ist gefallen!";
+        $("wEndtext").textContent = DRACHE_VERLOREN;
+        $("wWeiter").hidden = true; $("wEnde").hidden = false; $("wNochmal").focus();
+      }
+    } else if (modus === "sieg") {
+      endZeit += dt;
+      schildZiel = 0; ritter.schwung = 0; ritter.lauf = 0;
+      if (endZeit > 3) {
+        modus = "ende"; markiere("flucht"); $("wWeiter").hidden = false;
+        $("wEndtitel").textContent = "Der Drache ist besiegt!";
+        $("wEndtext").textContent = "Ritter Carina hat den Drachen nach nur " + Math.round(zeit) + " Sekunden besiegt. " + DRACHE_ENDE;
+        $("wEnde").hidden = false; $("wWeiter").focus();
+      }
+    }
+    zeichne(dt);
+  }
+  function zeichne(dt) {
+    schild += (schildZiel - schild) * Math.min(1, dt * 5);
+    let dT = "translate(" + WX + "," + (BODEN_W - Math.abs(Math.sin(t * 2)) * 4).toFixed(1) + ")";
+    if (modus === "sieg" || (modus === "ende" && hp <= 0)) dT = "translate(" + (WX + 120) + "," + BODEN_W + ") rotate(" + Math.min(75, endZeit * 55).toFixed(1) + ") translate(-120,0)";
+    $("wWM").setAttribute("transform", dT);
+    $("wFluegel").setAttribute("transform", "translate(-10,-190) rotate(" + (-105 * schild + Math.sin(t * 3) * 4).toFixed(1) + ")");
+    $("wDFlamme").setAttribute("opacity", feuer.some(g => g.f < 0.2) ? 1 : 0);
+    // Carina: Bogen oder Schwert
+    const r = ritter, lauf = r.lauf ? Math.sin(r.lauf) : 0;
+    const blink = betaeubt > 0 && Math.floor(betaeubt * 10) % 2 ? 0.4 : 1;
+    $("wRitter").setAttribute("opacity", schwert ? 0 : blink);
+    $("wFuss").setAttribute("opacity", schwert ? blink : 0);
+    const geht = !schwert && modus === "spiel" && (links !== rechts) ? Math.abs(Math.sin(t * 14)) * 4 : 0;
+    const gefallen = modus === "niederlage" || (modus === "ende" && leben <= 0);
+    const kipp = gefallen ? -90 * Math.min(1, nT / 0.6) : 0;
+    $("wRitter").setAttribute("transform", "translate(" + kx.toFixed(1) + "," + (BODEN_W - geht - (gefallen ? 6 : 0)).toFixed(1) + ") rotate(" + kipp.toFixed(1) + ") scale(0.8)");
+    if (gefallen) $("wRitter").setAttribute("opacity", 1);
+    const sx = r.bogen > 0 ? 30 : 14;
+    $("wSehne").setAttribute("d", "M30-178L" + sx + "-136L30-94");
+    $("wPfeilAuf").setAttribute("opacity", r.bogen > 0 || vorrat <= 0 ? 0 : 1);
+    $("wZugArm").setAttribute("d", "M-2-132L" + sx + "-136"); $("wZugArm2").setAttribute("d", "M-2-132L" + sx + "-136");
+    $("wZugHand").setAttribute("cx", sx);
+    const imKoecher = schwert ? 0 : Math.ceil(5 * vorrat / DRACHE_PFEILE);
+    for (let i = 0; i < 5; i++) $("wKP" + i).setAttribute("opacity", i < imKoecher ? 1 : 0);
+    $("wFuss").setAttribute("transform", "translate(" + r.fx.toFixed(1) + "," + (BODEN_W - Math.abs(lauf) * 5).toFixed(1) + ") scale(0.8)");
+    $("wfCArm").setAttribute("transform", "rotate(" + (r.fx < FX_KAMPF ? -40 : -150 + r.schwung * 105).toFixed(1) + ",0,-108)");
+    for (const q of pfeile) q.el.setAttribute("transform", "translate(" + q.x.toFixed(1) + "," + q.y.toFixed(1) + ") rotate(" + (Math.atan2(q.zy - q.sy - 40 * Math.PI * Math.cos(Math.PI * q.f), q.zx - q.sx) * 180 / Math.PI).toFixed(0) + ")");
+    // Prinzessin steht hinter Carina und zeigt beim Reden mit dem Finger nach vorne
+    zeigeT = Math.max(0, zeigeT - (dt || 0));
+    const ziehen = gefallen && nT > 2.4;
+    const laeuft = gefallen && ((nT > 0.9 && nT < 2.4 && pxP < kx - 126) || ziehen);
+    $("wArm").setAttribute("transform", "rotate(" + (ziehen ? -40 : zeigeT > 0 ? -95 + Math.sin(t * 14) * 8 : 0).toFixed(1) + ",0,-108)");
+    $("wPrinz").setAttribute("transform", "translate(" + pxP.toFixed(1) + "," + (BODEN_W - (laeuft ? Math.abs(Math.sin(t * 12)) * 4 : 0)).toFixed(1) + ") scale(" + (ziehen ? -0.8 : 0.8) + ",0.8)");
+    for (const g of feuer) g.el.setAttribute("transform", "translate(" + g.x.toFixed(1) + "," + g.y.toFixed(1) + ") rotate(" + (Math.atan2(420 - MAUL.y, g.zx - MAUL.x) * 180 / Math.PI).toFixed(0) + ") scale(" + (1 + Math.sin(t * 30) * 0.08).toFixed(2) + ")");
+    for (let i = scherben.length - 1; i >= 0; i--) {
+      const p = scherben[i]; p.rest -= dt; p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += 500 * dt;
+      if (p.rest <= 0) { p.el.remove(); scherben.splice(i, 1); continue; }
+      p.el.setAttribute("transform", "translate(" + p.x.toFixed(1) + "," + p.y.toFixed(1) + ") rotate(" + p.rot.toFixed(0) + ")");
+    }
+    zeichneBlase("wBP", blasen.p, Math.max(30, pxP + 6), 345, dt, 10, 1190, Math.max(120, pxP + 60));
+    zeichneBlase("wBR", blasen.r, schwert ? ritter.fx : kx + 10, schwert ? 345 : 270, dt);
+    zeichneBlase("wBW", blasen.w, 790, 150, dt, 560, 1190, 900);
+  }
+  $("wSvg").addEventListener("pointerdown", aktion);
+  $("wWerfen").addEventListener("click", aktion);
+  $("wLos").addEventListener("click", start);
+  $("wNochmal").addEventListener("click", start);
+  $("wWeiter").addEventListener("click", () => zeige("heim"));
+  // Pfeilknöpfe am Handy
+  for (const [id, seite] of [["wLinks", "l"], ["wRechts", "r"]]) {
+    const b = $(id);
+    b.addEventListener("pointerdown", e => { e.preventDefault(); if (seite === "l") links = true; else rechts = true; b.classList.add("an"); });
+    const los = () => { if (seite === "l") links = false; else rechts = false; b.classList.remove("an"); };
+    b.addEventListener("pointerup", los); b.addEventListener("pointercancel", los); b.addEventListener("pointerleave", los);
+  }
+  function taste(e, an) {
+    if (["ArrowLeft", "a", "A"].includes(e.key)) { links = an; return modus === "spiel"; }
+    if (["ArrowRight", "d", "D"].includes(e.key)) { rechts = an; return modus === "spiel"; }
+    if (e.key !== " " && e.key !== "Enter") return false;
+    if (an && !e.repeat) aktion();
+    return modus === "spiel";
+  }
+  return {reset, tick, taste, loslassen() {}};
+})();
+
+
+
+
+// =============== Kapitel 5: Der Heimweg (kleiner Film) ===============
+const HEIM = (() => {
+  const B = 470, NX = 660, TORX = 230;
+  let t, laeuft, blasen, warte;
+  // Nash allein, Nash mit Prinzessin, Nash mit beiden
+  const nashAngst = '<g id="hAngst"><path d="M60-140q-4 8 0 11q4-3 0-11z" fill="#8fd3ff" stroke="#22183a" stroke-width="1.2"/><path d="M52-128q-3 6 0 8q3-2 0-8z" fill="#8fd3ff" stroke="#22183a" stroke-width="1.2"/></g>';
+  // sitzende Prinzessin (vor Carina), Rock hängt seitlich am Pferd herunter
+  const sitzend = p => '<g transform="translate(24,-20) scale(0.9)">' +
+    '<path d="M-10-80L12-80Q26-50 22-20Q0-12-20-20Q-22-50-10-80Z" fill="#f2a7c3"' + S + '/><path d="M-18-24Q0-18 20-24" stroke="#e8879f" stroke-width="3" fill="none"/>' +
+    figurPrinzessin(p, true) + '</g>';
+  $("hPferd1").innerHTML = figurRitter("h1", false) + nashAngst;
+  $("hPferd2").innerHTML = figurRitter("h2", false) + sitzend("hs2");
+  $("hPferd3").innerHTML = figurRitter("h3", true) + sitzend("hs3");
+  $("h3Schwert").setAttribute("opacity", 0);
+  $("hCarina").innerHTML = figurCarinaStehend("hc");
+  $("hPrinz").innerHTML = figurPrinzessin("hp");
+  $("hBlasen").innerHTML = blaseHTML("hBC") + blaseHTML("hBP") + blaseHTML("hBN");
+  const sag = (wer, text, dauer) => { blasen[wer] = {text, rest: dauer}; };
+  // Drehbuch: [Zeitpunkt, Aktion]
+  const SZENEN = [
+    [0.6, () => sag("n", "Ist der Drache weg?", 2)],
+    [3.0, () => sag("c", HEIM_CARINA1, 2.2)],
+    [5.4, () => sag("p", HEIM_PRINZESSIN1, 1.8)],
+    [7.6, () => sag("c", HEIM_CARINA2, 1.8)],
+    [10.6, () => sag("p", HEIM_PRINZESSIN2, 2.2)]
+  ];
+  let naechste;
+  const ein = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+  const glatt = x => x * x * (3 - 2 * x);
+  function reset() {
+    t = 0; laeuft = false; naechste = 0; warte = 3;
+    blasen = {c: {text: "", rest: 0}, p: {text: "", rest: 0}, n: {text: "", rest: 0}};
+    $("hFx").innerHTML = "";
+    zeichne(0);
+    $("hStart").hidden = false; $("hEnde").hidden = true; $("hEndeText").setAttribute("opacity", 0);
+  }
+  function start() { reset(); $("hStart").hidden = true; laeuft = true; warte = 0; }
+  function tick(dt) {
+    if (!laeuft) { if (warte > 0) { warte -= dt; if (warte <= 0) start(); } return; }
+    t += dt;
+    while (naechste < SZENEN.length && t >= SZENEN[naechste][0]) SZENEN[naechste++][1]();
+    if (t > 9.4 && t - dt <= 9.4) for (let i = 0; i < 5; i++) setTimeout(() => effekt("hFx", NX + 10 + (Math.random() - 0.5) * 60, 260, "♥", "#e8385f"), i * 180);
+    if (t > 21) { laeuft = false; markiere("heim"); $("hEnde").hidden = false; $("hNochmal").focus(); }
+    zeichne(dt);
+  }
+  function zeichne(dt) {
+    // 1) Carina und Prinzessin kommen aus dem Tor (0–3 s)
+    const raus = glatt(ein(0.3, 3, t));
+    const cx = TORX + (NX - 120 - TORX) * raus, px = TORX - 50 + (NX - 190 - TORX + 50) * raus;
+    const gehen = t > 0.3 && t < 3 ? Math.abs(Math.sin(t * 10)) * 4 : 0;
+    // 2) Carina hebt die Prinzessin aufs Pferd (5.4–7 s)
+    const heben = glatt(ein(5.6, 7, t));
+    const sitztP = t >= 7;
+    const hx = px + (NX + 22 - px) * heben, hy = B - Math.sin(heben * Math.PI) * 40 - heben * 98;
+    // Carina geht zur Prinzessin, hebt, dann schwingt sie sich hinauf (8.4–9.4 s)
+    // beim Heben geht Carina mit der Prinzessin mit bis ans Pferd
+    const cx2 = t < 4.6 ? cx : t < 5.6 ? cx + (px - 30 - cx) * glatt(ein(4.6, 5.4, t)) : (px - 30) + (NX - 70 - (px - 30)) * heben;
+    const sprung = glatt(ein(8.4, 9.4, t));
+    const sitztC = t >= 9.4;
+    const ccx = cx2 + (NX - 6 - cx2) * sprung, ccy = B - Math.sin(sprung * Math.PI) * 70 - sprung * 26;
+    // 3) Ritt in den Sonnenuntergang (11–19 s)
+    const ritt = ein(11.5, 19.5, t), weit = glatt(ritt);
+    const rx = NX + (1040 - NX) * weit, ry = B - (B - 392) * weit, rs = 1 - 0.78 * weit;
+    const galopp = ritt > 0 && ritt < 1 ? Math.sin(t * 16) : 0;
+    // Pferde-Gruppen
+    $("hPferd1").setAttribute("opacity", !sitztP ? 1 : 0);
+    $("hPferd2").setAttribute("opacity", sitztP && !sitztC ? 1 : 0);
+    $("hPferd3").setAttribute("opacity", sitztC ? 1 : 0);
+    const zittern = t < 9.4 ? Math.sin(t * 50) * 1.3 : 0;
+    $("hPferd1").setAttribute("transform", "translate(" + (NX + zittern).toFixed(1) + "," + B + ")");
+    $("hPferd2").setAttribute("transform", "translate(" + (NX + zittern).toFixed(1) + "," + B + ")");
+    $("hPferd3").setAttribute("transform", "translate(" + rx.toFixed(1) + "," + (ry - Math.abs(galopp) * 6 * rs).toFixed(1) + ") scale(" + rs.toFixed(3) + ")");
+    for (const n of ["h3P1", "h3P3"]) $(n).setAttribute("transform", "rotate(" + (galopp * 24).toFixed(1) + "," + (n === "h3P1" ? -40 : 30) + ",-56)");
+    for (const n of ["h3P2", "h3P4"]) $(n).setAttribute("transform", "rotate(" + (-galopp * 24).toFixed(1) + "," + (n === "h3P2" ? -24 : 46) + ",-56)");
+    // Figuren zu Fuß
+    $("hPrinz").setAttribute("opacity", sitztP ? 0 : 1);
+    $("hPrinz").setAttribute("transform", "translate(" + hx.toFixed(1) + "," + (hy - (raus < 1 ? gehen : 0)).toFixed(1) + ") scale(0.8)");
+    $("hCarina").setAttribute("opacity", sitztC ? 0 : 1);
+    $("hCarina").setAttribute("transform", "translate(" + ccx.toFixed(1) + "," + (ccy - gehen).toFixed(1) + ") scale(0.8)");
+    $("hcCArm").setAttribute("transform", "rotate(" + (heben > 0 && heben < 1 ? -150 : 0) + ",0,-108)");
+    // Himmel wird abendlicher, Sonne sinkt
+    $("hSonne").setAttribute("cy", (330 + 60 * ein(8, 21, t)).toFixed(1));
+    $("hDaemmerung").setAttribute("opacity", (0.45 * ein(10, 21, t)).toFixed(2));
+    $("hEndeText").setAttribute("opacity", ein(18.5, 20.5, t).toFixed(2));
+    // Sprechblasen
+    zeichneBlase("hBN", blasen.n, NX + 80, B - 140, dt);
+    zeichneBlase("hBC", blasen.c, sitztC ? rx : ccx, (sitztC ? ry - 175 * rs : ccy - 125), dt);
+    zeichneBlase("hBP", blasen.p, sitztP ? (sitztC ? rx + 20 : NX + 22) : hx, sitztP ? B - 150 : hy - 125, dt);
+  }
+  $("hNochmal").addEventListener("click", start);
+  return {reset, tick, taste() { return false; }};
+})();
+
+// =============== Startbild: Carina und Nash ===============
+$("tCarina").innerHTML = figurCarinaStehend("t");
+$("tCArm").insertAdjacentHTML("afterbegin", SCHWERT_IN_HAND);
+$("tCArm").setAttribute("transform", "rotate(-100,0,-108)");
+// Nash schaut ängstlich auf den Schmetterling: große Augen, Schweißtropfen, leicht zurückgelehnt
+$("tNash").innerHTML = '<g transform="translate(290,268) rotate(-6) scale(1.05)">' + figurRitter("t", false) +
+  '<circle cx="80" cy="-122" r="5.5" fill="#fff"' + S + '/><circle cx="82" cy="-121" r="2.3" fill="#22183a"/>' +
+  '<path d="M74-131q6-5 12 1" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+  '<path d="M88-108q4 3 8 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+  '<path d="M60-140q-4 8 0 11q4-3 0-11z" fill="#8fd3ff" stroke="#22183a" stroke-width="1.2"/><path d="M52-128q-3 6 0 8q3-2 0-8z" fill="#8fd3ff" stroke="#22183a" stroke-width="1.2"/></g>';
+
+// =============== Film: der Minnesänger auf Burg Cumberland ===============
+function figurZuhoerer(kleid, haar, x, y, s, hut) {
+  // sitzende Zuhörer, Blick nach rechts
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+    '<path d="M-12-40Q-16-60-12-78Q0-84 12-78Q16-60 14-40L18 0H-14Z" fill="' + kleid + '"' + S + '/>' +
+    '<path d="M2-30h22v6h-4v24h-6v-24H2z" fill="' + kleid + '"' + S + '/>' +
+    '<rect x="-4" y="-88" width="8" height="10" fill="#f2c9a5"/><circle cy="-98" r="12" fill="#f2c9a5"' + S + '/>' +
+    '<path d="M-13-96Q-14-113 0-113Q12-113 12-102Q4-106-4-104Q-8-100-12-92Z" fill="' + haar + '"' + S + '/>' +
+    (hut ? '<path d="M-16-106h30M-10-106q2-14 14-12q8 2 6 12" fill="' + hut + '"' + S + '/>' : '') +
+    '<circle cx="6" cy="-100" r="1.6" fill="#22183a"/><path d="M5-93q3 2 6 0" stroke="#22183a" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>';
+}
+// Minnesänger mit Laute, Blick nach links (gespiegelt gezeichnet)
+function figurSaenger() {
+  return '<g transform="scale(-1,1)">' +
+  '<rect x="-10" y="-62" width="9" height="58" rx="4" fill="#e8385f"' + S + '/><rect x="2" y="-62" width="9" height="58" rx="4" fill="#ffd54a"' + S + '/>' +
+  '<path d="M-14-6h14v6h-16zM1-6h14l2 6H1z" fill="#5a3825"' + S + '/>' +
+  '<path d="M-16-60Q-18-90-13-112Q0-118 13-112Q18-90 16-60Z" fill="#4f8a4f"' + S + '/><path d="M-16-66h32" stroke="#8b5a2b" stroke-width="5"/>' +
+  '<rect x="-4" y="-122" width="8" height="10" fill="#f2c9a5"/><circle cy="-132" r="13" fill="#f2c9a5"' + S + '/>' +
+  '<path d="M-14-128Q-15-144 0-145Q-8-136-14-128Z" fill="#a8703f"' + S + '/>' +
+  '<circle cx="6" cy="-134" r="1.8" fill="#22183a"/><ellipse cx="8" cy="-125" rx="3" ry="3.5" fill="#22183a"/>' +
+  '<path d="M-18-142Q0-162 20-142Z" fill="#e8385f"' + S + '/><path d="M-4-154q-22-20-30-2" stroke="#ffd54a" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+  '<path d="M8-82l40-34" stroke="#5a3825" stroke-width="5" stroke-linecap="round"/><path d="M46-120l8-6" stroke="#22183a" stroke-width="4" stroke-linecap="round"/>' +
+  '<path d="M-8-74Q-12-96 6-98Q26-96 22-76Q16-58 6-58Q-6-58-8-74Z" fill="#c98d5a"' + S + '/><circle cx="7" cy="-80" r="5" fill="#5a3825"/>' +
+  '<rect x="-14" y="-108" width="8" height="34" rx="4" fill="#4f8a4f"' + S + ' transform="rotate(-30,-10,-106)"/>' +
+  '<rect x="10" y="-108" width="8" height="30" rx="4" fill="#4f8a4f"' + S + ' transform="rotate(-70,14,-106)"/></g>';
+}
+function denkHTML(p) {
+  return '<g id="' + p + '" opacity="0"><rect id="' + p + 'R" rx="22" height="44" fill="#fff" stroke="#22183a" stroke-width="2.5" stroke-dasharray="7 4"/>' +
+    '<circle id="' + p + 'K1" r="7" fill="#fff" stroke="#22183a" stroke-width="2.5"/><circle id="' + p + 'K2" r="4.5" fill="#fff" stroke="#22183a" stroke-width="2.5"/>' +
+    '<text id="' + p + 'T" font-family="Nunito,sans-serif" font-style="italic" font-weight="700" font-size="19" fill="#22183a"></text></g>';
+}
+const FILM1 = (() => {
+  const B = 440, CX = 640, SX = 960;
+  let t, laeuft, warte, blasen, naechste, nashX, blick;
+  $("mLeute").innerHTML = figurZuhoerer("#5b8dd6", "#8b5a2b", 340, B, 1.5, "") + figurZuhoerer("#8a5a9e", "#e8c35a", 440, B, 1.5, "#3d6b4f") + figurZuhoerer("#c98d5a", "#3b3357", 540, B, 1.5, "");
+  $("mCarina").innerHTML = figurCarinaStehend("m");
+  $("mSaenger").innerHTML = '<g id="mSaengerFig">' + figurSaenger() + '</g>';
+  $("mNash").innerHTML = '<g id="mNashFig">' + figurRitter("mn", false) +
+    '<circle cx="80" cy="-122" r="5.5" fill="#fff"' + S + '/><circle cx="82" cy="-121" r="2.3" fill="#22183a"/>' +
+    '<path d="M60-140q-4 8 0 11q4-3 0-11z" fill="#8fd3ff" stroke="#22183a" stroke-width="1.2"/></g>';
+  $("mBlasen").innerHTML = blaseHTML("mBS") + denkHTML("mDC") + blaseHTML("mBC") + blaseHTML("mBN");
+  const sag = (wer, text, dauer) => { blasen[wer] = {text, rest: dauer}; };
+  const SZENEN = [
+    [0.4, () => sag("s", FILM1_LIED[0], 2.4)],
+    [2.9, () => sag("s", FILM1_LIED[1], 2.4)],
+    [5.4, () => sag("s", FILM1_LIED[2], 2.4)],
+    [7.9, () => sag("s", FILM1_LIED[3], 2.6)],
+    [10.6, () => sag("s", FILM1_LIED[4], 2.6)],
+    [13.4, () => sag("d", FILM1_DENKT[0], 3.2)],
+    [16.8, () => sag("d", FILM1_DENKT[1], 2.8)],
+    [19.8, () => { blick = -1; sag("c", FILM1_RUFT, 3.4); }],
+    [23.4, () => sag("n", FILM1_NASH, 2.4)]
+  ];
+  const ein = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+  function reset() {
+    t = 0; laeuft = false; warte = 2; naechste = 0; nashX = 60; blick = 1;
+    blasen = {s: {text: "", rest: 0}, d: {text: "", rest: 0}, c: {text: "", rest: 0}, n: {text: "", rest: 0}};
+    $("mNoten").innerHTML = ""; $("mEnde").hidden = true; $("mSkip").hidden = false;
+    zeichne(0);
+  }
+  function tick(dt) {
+    if (!laeuft) { if (warte > 0) { warte -= dt; if (warte <= 0) laeuft = true; } zeichne(dt); return; }
+    t += dt;
+    while (naechste < SZENEN.length && t >= SZENEN[naechste][0]) SZENEN[naechste++][1]();
+    // Noten steigen, solange der Sänger singt
+    if (t < 13.2 && Math.floor(t * 2.5) !== Math.floor((t - dt) * 2.5)) effekt("mNoten", SX - 60 + Math.random() * 80, 250, Math.random() < 0.5 ? "♪" : "♫", "#ffd54a");
+    if (t > 26.2 && $("mEnde").hidden) { $("mEnde").hidden = false; $("mSkip").hidden = true; $("mWeiter").focus(); }
+    zeichne(dt);
+  }
+  function zeichne(dt) {
+    // Sänger wiegt sich beim Singen
+    const singt = laeuft && t < 13.2;
+    $("mSaenger").setAttribute("transform", "translate(" + SX + "," + B + ") scale(1.25) rotate(" + (singt ? Math.sin(t * 3) * 3 : 0).toFixed(1) + ")");
+    // Carina: hört zu, dann dreht sie sich zu Nash um
+    $("mCarina").setAttribute("transform", "translate(" + CX + "," + B + ") scale(" + (1.25 * blick) + ",1.25)");
+    // Nash kommt aus ihrem Versteck und zittert
+    nashX = -200 + 230 * ein(20.6, 22.6, t);   // kommt zögerlich von links ins Bild
+    $("mNash").setAttribute("transform", "translate(" + (nashX + Math.sin((t || 0) * 50) * 1.2).toFixed(1) + "," + B + ") scale(1.05)");
+    // Zuhörer wippen ein wenig
+    zeichneBlase("mBS", blasen.s, SX + 10, B - 190, dt, 560, 1190, SX - 60);
+    zeichneDenk("mDC", blasen.d, CX, B - 200, dt);
+    zeichneBlase("mBC", blasen.c, CX - 10, B - 200, dt, 10, 1190, CX - 120);
+    zeichneBlase("mBN", blasen.n, nashX + 90, B - 160, dt, 10, 1190, nashX + 160);
+  }
+  function zeichneDenk(p, b, kopfX, kopfY, dt) {
+    b.rest -= dt;
+    const an = b.rest > 0 && b.text;
+    $(p).setAttribute("opacity", an ? 1 : 0);
+    if (!an) return;
+    if ($(p + "T").textContent !== b.text) $(p + "T").textContent = b.text;
+    const breite = b.text.length * 10 + 34, bx = Math.min(1190 - breite, Math.max(10, kopfX - breite / 2)), by = kopfY - 70;
+    $(p + "R").setAttribute("x", bx); $(p + "R").setAttribute("y", by); $(p + "R").setAttribute("width", breite);
+    $(p + "T").setAttribute("x", bx + 17); $(p + "T").setAttribute("y", by + 29);
+    $(p + "K1").setAttribute("cx", kopfX + 6); $(p + "K1").setAttribute("cy", by + 58);
+    $(p + "K2").setAttribute("cx", kopfX + 2); $(p + "K2").setAttribute("cy", by + 72);
+  }
+  for (const k of ["mWeiter", "mSkip"]) $(k).addEventListener("click", () => { if (amPC()) vollbild(true); zeige("weg"); });
+  return {reset, tick, taste() { return false; }};
+})();
+// =============== Bild auf dem Abenteuer-Knopf ===============
+$("aReiter").innerHTML = '<g transform="translate(230,248) scale(0.6)">' + figurRitter("a") + '</g>';
+$("aP1").setAttribute("transform", "rotate(25,-40,-56)"); $("aP3").setAttribute("transform", "rotate(25,30,-56)");
+$("aP2").setAttribute("transform", "rotate(-20,-24,-56)"); $("aP4").setAttribute("transform", "rotate(-20,46,-56)");
+$("aSchwert").setAttribute("transform", "rotate(-30,6,-136)");
+// =============== Bild: unterwegs auf Nash ===============
+$("rReiter").innerHTML = '<g transform="translate(150,262) scale(0.62)">' + figurRitter("r") + '</g>';
+$("rP1").setAttribute("transform", "rotate(25,-40,-56)"); $("rP3").setAttribute("transform", "rotate(25,30,-56)");
+$("rP2").setAttribute("transform", "rotate(-20,-24,-56)"); $("rP4").setAttribute("transform", "rotate(-20,46,-56)");
+$("rSchwert").setAttribute("transform", "rotate(-30,6,-136)");
+
+// =============== Seiten und Hauptschleife ===============
+const TITEL = {weg: ["Auf dem Weg", 1], suche: ["Die düstere Burg", 2], kuss: ["Ein tiefer Schlaf", 3], flucht: ["Die Flucht", 4], heim: ["Der Heimweg", 5]};
+const SPIELE = {prinzessin: FILM1, weg: WEG, suche: SUCHE, kuss: KUSS, flucht: S6, heim: HEIM};
+const SPEICHER = "ritter-abenteuer-v1";
+let geschafft = {};
+try { geschafft = JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) {}
+function haekchen() {
+  for (const k in TITEL) $("ok-" + k).textContent = geschafft[k] ? "✓ geschafft" : "";
+}
+function markiere(k) { geschafft[k] = true; try { localStorage.setItem(SPEICHER, JSON.stringify(geschafft)); } catch (e) {} haekchen(); }
+let aktiv = "titel", letzte = 0;
+function zeige(name) {
+  aktiv = name;
+  document.querySelectorAll("[data-v]").forEach(x => x.classList.toggle("an", x.dataset.v === name));
+  $("kopf").hidden = !TITEL[name];
+  if (TITEL[name]) {
+    $("kopfTitel").textContent = TITEL[name][0];
+    $("kopfUnter").textContent = "Ritter Carina und die Prinzessin · Kapitel " + TITEL[name][1] + " von 5";
+    SPIELE[name].reset();
+  }
+  if (name === "prinzessin") FILM1.reset();
+  scrollTo({top: 0});
+}
+$("zurueck").addEventListener("click", () => zeige("reise"));
+$("zurPrinzessin").addEventListener("click", () => zeige("prinzessin"));
+$("zurListe").addEventListener("click", () => zeige("menu"));
+$("zuAbenteuern").addEventListener("click", () => zeige("menu"));
+$("zumTitel").addEventListener("click", () => zeige("titel"));
+document.querySelectorAll("[data-ueber]").forEach(b => b.addEventListener("click", () => zeige("reise")));
+// Vollbild am PC: beim Start automatisch, danach per Knopf ein- und ausschaltbar
+const amPC = () => matchMedia("(pointer:fine)").matches && innerWidth >= 900;
+function vollbild(an) {
+  try {
+    if (an && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    if (!an && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  } catch (e) {}
+}
+if (document.fullscreenEnabled && amPC()) $("vollbild").hidden = false;
+$("vollbild").addEventListener("click", () => vollbild(!document.fullscreenElement));
+document.addEventListener("fullscreenchange", () => { $("vollbild").textContent = document.fullscreenElement ? "Vollbild aus" : "Vollbild"; });
+document.querySelectorAll(".kap[data-ziel]").forEach(b => b.addEventListener("click", () => { if (amPC()) vollbild(true); zeige(b.dataset.ziel); }));
+addEventListener("keydown", e => { if (SPIELE[aktiv] && SPIELE[aktiv].taste(e, true)) e.preventDefault(); });
+addEventListener("keyup", e => { if (SPIELE[aktiv] && SPIELE[aktiv].taste(e, false)) e.preventDefault(); });
+function schleife(t) {
+  const dt = Math.min(0.05, (t - letzte) / 1000 || 0);
+  letzte = t;
+  if (SPIELE[aktiv]) SPIELE[aktiv].tick(dt);
+  requestAnimationFrame(schleife);
+}
+haekchen();
+WEG.reset(); SUCHE.reset(); KUSS.reset(); S6.reset(); HEIM.reset();
+$("sMax").textContent = SUCHE_DAUER;
+requestAnimationFrame(schleife);
+}
+</script>
+</body>
+</html>
