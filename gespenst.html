@@ -1357,7 +1357,7 @@ const WINTER = (() => {
 
 // =============== Besuch melden (erst beim 1. Klick/Tipp) ===============
 // Trage hier deinen Web3Forms Access Key ein (von web3forms.com). Leer = es wird nichts geschickt.
-const BESUCH_KEY = "1135dfae-d494-41ba-8ec0-4c7020f915d2";
+const BESUCH_KEY = "";
 function meldeBesuch() {
   if (!BESUCH_KEY) return;
   try { if (sessionStorage.getItem("besuch_gemeldet")) return; sessionStorage.setItem("besuch_gemeldet", "1"); } catch (e) {}
